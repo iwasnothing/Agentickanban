@@ -118,7 +118,7 @@ class GitHubSync:
     def issue_body(ticket: dict) -> str:
         secs = ticket["sections"]
         parts = []
-        for name in ["Objective", "Context", "Acceptance Criteria", "Attachments", "Execution Log", "Final Review"]:
+        for name in ["Objective", "Context", "Acceptance Criteria", "Attachments", "Visualization", "Execution Log", "Final Review"]:
             if name in secs:
                 parts.append(f"## {name}\n{secs[name].strip() or '_(empty)_'}")
         parts.append(f"---\n_Synced from `{ticket['path']}` (Markdown ticket `{ticket['ticket_id']}` is the source of truth)._")

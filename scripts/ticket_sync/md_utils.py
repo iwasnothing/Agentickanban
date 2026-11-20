@@ -22,7 +22,7 @@ FRONT_MATTER_KEYS = [
     "id", "title", "status", "assignee_bot", "github_issue", "github_project_item_id",
     "priority", "labels", "created_at", "updated_at",
 ]
-SECTION_ORDER = ["Objective", "Requirements", "Context", "Acceptance Criteria", "Attachments", "Execution Log", "Final Review"]
+SECTION_ORDER = ["Objective", "Requirements", "Context", "Acceptance Criteria", "Attachments", "Visualization", "Execution Log", "Final Review"]
 PRIORITIES = ["high", "medium", "low"]
 
 _FM_RE = re.compile(r"\A---\s*\n(.*?)\n---\s*\n?", re.S)
@@ -158,3 +158,8 @@ def count_turns(body: str, bot_id: str | None = None) -> int:
     pat = r"^## Turn (\d+) \((?!superagent)([^)]+)\)" if bot_id is None else rf"^## Turn (\d+) \({re.escape(bot_id)}\)"
     nums = [int(m.group(1)) for m in re.finditer(pat, log, re.M)]
     return max(nums) if nums else 0
+
+def visualization(body: str) -> dict:
+    """Parse the `# Visualization` metadata list. Missing section -> status missing."""
+    from scripts.ticket_sync.visualization import visualization_from_body
+    return visualization_from_body(body)

@@ -79,6 +79,9 @@ def test_build_prompt_asks_superagent_to_expand_and_assign():
     assert "exactly the fields in the JSON" not in prompt
     assert "bot-001" in prompt
     assert "NEVER tick" in prompt or "never tick" in prompt.lower()
+    assert "ticket_submit_visualization" in prompt
+    assert "visualization_prompt" in prompt
+    assert "not an official AC checkbox" in prompt or "not an official acceptance" in prompt.lower()
     assert "bot_send_prompt" in prompt
     assert "run_loop" not in prompt or "Kanban loop" in prompt
     # user AC must not be pre-filled into the ticket JSON

@@ -15,6 +15,15 @@ You are the manager of a team of coding bots. Triage ticket `{ticket_id}`.
    `planning` if it needs to be broken into subtasks (then create child tickets
    with `ticket_create` and reference the parent id in their Context).
 
+
+6. Ensure the ticket has a `# Visualization` section with `status: pending` (new
+   tickets already include it). Add this as a **requirement** (not an official
+   acceptance-criteria checkbox): “As the last step, call `ticket_submit_visualization`
+   with a valid A2UI v1.0 snapshot of the final work, choosing AgGrid, GraphicWalker,
+   or GanttChart, or skip with a reason if there is no natural visual.”
+   Include the `visualization_prompt` catalog instructions and catalog id in the
+   worker brief. Do not pick the component yourself, and do not tick official AC.
+
 Reply with: chosen bot, column, and a one-paragraph rationale.
 
 Never tell the worker that a command, host, or package install "has been

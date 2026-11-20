@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json",
+  "catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Agentic Kanban final-work visualization catalog",
+  "instructions": "Use this catalog only for the ticket's final-work snapshot. Pick exactly one primary widget: AgGrid for structured tables and statuses, GraphicWalker for exploratory charts/aggregations/maps, GanttChart for timelines and dependencies. Bind data with @path into the surface data model; do not embed raw HTML, CSS, or scripts. If the work has no natural visual, skip the visualization and give a reason instead of forcing a chart. Interactive exploration is allowed on a copy of the snapshot; it must not change the ticket.",
+  "components": {
+    "AgGrid": {
+      "type": "object",
+      "description": "Structured task tables, schedules, statuses, and row-oriented results.",
+      "properties": {
+        "component": {
+          "const": "AgGrid"
+        },
+        "columnDefs": {
+          "description": "Column definitions, or a binding to /columnDefs.",
+          "oneOf": [
+            {
+              "$ref": "common_types.json#/$defs/DynamicValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "headerName": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "number",
+                      "date",
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "field"
+                ]
+              }
+            }
+          ]
+        },
+        "rowData": {
+          "description": "Binding to an array of row objects, typically {\"@path\": \"/rows\"}.",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "If true, the reviewer may edit a local copy only. Edits never write back to the ticket or files. Default false."
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "component",
+        "rowData"
+      ]
+    },
+    "GraphicWalker": {
+      "type": "object",
+      "description": "Exploratory data analysis, aggregations, charts, and maps.",
+      "properties": {
+        "component": {
+          "const": "GraphicWalker"
+        },
+        "data": {
+          "description": "Binding to an array of row objects, typically {\"@path\": \"/rows\"}.",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "fields": {
+          "description": "Optional field metadata, or a binding to /fields.",
+          "oneOf": [
+            {
+              "$ref": "common_types.json#/$defs/DynamicValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "nominal",
+                      "ordinal",
+                      "quantitative",
+                      "temporal"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ]
+              }
+            }
+          ]
+        },
+        "chart": {
+          "description": "Optional starting view so the reviewer does not land on a blank explorer.",
+          "type": "object",
+          "properties": {
+            "mark": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "line",
+                "area",
+                "point",
+                "arc",
+                "rect",
+                "map"
+              ]
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            },
+            "size": {
+              "type": "string"
+            },
+            "aggregation": {
+              "type": "string",
+              "enum": [
+                "sum",
+                "mean",
+                "median",
+                "count",
+                "min",
+                "max",
+                "none"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "component",
+        "data"
+      ]
+    },
+    "GanttChart": {
+      "type": "object",
+      "description": "Timelines, start/end bars, milestones, and dependencies.",
+      "properties": {
+        "component": {
+          "const": "GanttChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "tasks": {
+          "description": "Binding to /tasks. Each task: id, name, start, end (ISO-8601 dates), optional milestone (boolean), dependsOn (array of ids), progress (0-100).",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        }
+      },
+      "required": [
+        "component",
+        "tasks"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/AgGrid"
+        },
+        {
+          "$ref": "#/components/GraphicWalker"
+        },
+        {
+          "$ref": "#/components/GanttChart"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

@@ -28,9 +28,9 @@ async def _tools(script):
 def test_ticket_mcp(control):
     names, created = asyncio.run(_tools("ticket_mcp.py"))
     assert {"ticket_create", "ticket_get", "ticket_update", "ticket_move", "ticket_assign",
-            "ticket_add_review_note", "ticket_list"} <= set(names)
+            "ticket_add_review_note", "ticket_submit_visualization", "ticket_list"} <= set(names)
     assert created["ticket_id"].endswith("from-mcp")
-    assert {"triage_prompt", "review_prompt", "gap_analysis_prompt"} <= set(created["prompts"])
+    assert {"triage_prompt", "review_prompt", "gap_analysis_prompt", "visualization_prompt"} <= set(created["prompts"])
 
 
 def test_bots_mcp(control):

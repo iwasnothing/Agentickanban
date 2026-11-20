@@ -32,6 +32,8 @@ Pinned official SHAs, Harness install, secret files, tmux sessions, and verifica
 | `superagent/config/` | `superagent.yaml` (paths, OpenMausBot URL, GitHub env names, loop limits, watchdog), `triage_rules.yaml`, `review_policy.md` |
 | `superagent/prompts/` | `triage.md`, `review.md`, `gap_analysis.md` (also served as MCP prompts by `kanban-tickets`) |
 | `tickets/` | `TEMPLATE.md` + `backlog/ to-do/ planning/ in-progress/ in-review/ done/` |
+| `catalogs/` | Official A2UI v1.0 schemas plus the `kanban-viz/v1` final-work catalog |
+| `docs/a2ui-visualization-addendum.md` | Design contract for ticket Result visualization |
 | `bots/registry.yaml` | Kanban bot → OpenMausBot bot id, worktree, branch |
 | `bots/bot-001/` | `AGENTS.md` (persona), `SKILL.md` (skills, triage keywords), `mcp.json`, `sandbox.config.yaml` (permission-gate policy) |
 | `attachments/<ticket-id>/` | ticket attachments, copied into the bot workspace as `.ticket/attachments/` |
@@ -45,7 +47,7 @@ Pinned official SHAs, Harness install, secret files, tmux sessions, and verifica
 | `mcp_servers/ticket_mcp.py` | Ticket MCP server (stdio, Python MCP SDK FastMCP) |
 | `mcp_servers/bots_mcp.py` | Kanban-bots MCP server (the blueprint's "OpenMausBot MCP"), stdio |
 | `bin/ticket`, `bin/gate`, `bin/watchdog` | CLIs |
-| `webui/` | Local FastAPI board (tmux `kanban-webui`, http://127.0.0.1:8787) |
+| `webui/` | Local FastAPI board (tmux `kanban-webui`, http://127.0.0.1:8787). The ticket drawer has a Result visualization pane that replays a frozen A2UI v1.0 snapshot. |
 | `webui-vercel/` | Leftover from a cancelled Vercel hosting plan. Optional / unused. See `webui-vercel/README.md` if you revive it |
 | `scripts/kanban_bridge.py` | Optional box poller for that unused Vercel path. Do not start it for the local UI |
 | `scripts/e2e_smoke.py` | end-to-end run through both MCP servers |
@@ -60,8 +62,8 @@ The worker project repo and per-bot worktrees default to `/workspace/aibots/proj
 The blueprint names tools with dots. DSH and OpenAI-style tool names don't allow dots, so these use underscores.
 
 **kanban-tickets**: `ticket_create`, `ticket_get`, `ticket_update`, `ticket_move`, `ticket_assign`,
-`ticket_add_review_note`, `ticket_list`, `ticket_triage` (rule-based bot suggestion; `apply=true` assigns and moves the ticket), and
-`ticket_sync_github`. Prompts: `triage_prompt`, `review_prompt`, `gap_analysis_prompt`.
+`ticket_add_review_note`, `ticket_submit_visualization`, `ticket_list`, `ticket_triage` (rule-based bot suggestion; `apply=true` assigns and moves the ticket), and
+`ticket_sync_github`. Prompts: `triage_prompt`, `review_prompt`, `gap_analysis_prompt`, `visualization_prompt`.
 
 **kanban-bots**: `bot_list`, `bot_get_config`, `bot_start_session`, `bot_send_prompt` (waits for the turn by default),
 `bot_get_session_status`, `bot_run_command`, `bot_get_workspace_tree`, `bot_read_file`, `bot_write_file`,
@@ -74,6 +76,10 @@ and replies are read with `openmausbot messages`.
 
 All three servers are registered in `~/.dsh/profiles/superagent/cordis.patch.yml` as `mcp-openmausbot`, `mcp-kanban-tickets`, and
 `mcp-kanban-bots`. An example is `deploy/dsh/cordis.patch.yml.example`. In a DSH session they appear as `mcp__kanban-tickets__ticket_create`, `mcp__kanban-bots__bot_send_prompt`, and so on.
+
+## Final-work visualization
+
+After the substantive work, the worker calls `ticket_submit_visualization` with an [A2UI v1.0](https://a2ui.org/specification/v1.0-a2ui/) message snapshot (or skips with a reason). The tool validates the payload against the official protocol plus `catalogs/kanban-viz/v1/catalog.json`, redacts or rejects secrets, and stores `attachments/<ticket-id>/a2ui-v1.json`. The local board renders it in the ticket drawer (**Result visualization**). Official acceptance criteria stay unchecked; a missing visualization must not by itself mark the ticket done. GitHub Issues sync only the short `# Visualization` section and the attachment file. See `docs/a2ui-visualization-addendum.md` and `webui/static/viz/README.md`.
 
 ## Sandbox and permission gate
 

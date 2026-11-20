@@ -2,8 +2,8 @@
 
 Tools (blueprint `ticket.*`, MCP-legal names with underscores):
   ticket_create, ticket_import_github, ticket_get, ticket_update, ticket_move, ticket_assign,
-  ticket_add_review_note, ticket_list, ticket_triage, ticket_sync_github
-Prompts: triage, review, gap_analysis (from superagent/prompts/).
+  ticket_add_review_note, ticket_submit_visualization, ticket_list, ticket_triage, ticket_sync_github
+Prompts: triage, review, gap_analysis, visualization (from superagent/prompts/).
 
 Markdown files under tickets/<column>/ are the source of truth; every mutation
 runs scripts/ticket_sync/github_sync.py (dry-run without GITHUB_TOKEN).
@@ -80,7 +80,8 @@ def ticket_get(ticket_id: str) -> dict:
 def ticket_update(ticket_id: str, patch: dict) -> dict:
     """Patch a ticket. Allowed keys: title, priority, labels, assignee_bot, objective, requirements, context,
     acceptance_criteria (list -> checkboxes), attachments, final_review, sections ({heading: markdown}).
-    Status cannot be patched: use ticket_move."""
+    Status cannot be patched: use ticket_move. Do not dump A2UI JSON into Visualization; use
+    ticket_submit_visualization."""
     return store().update(ticket_id, patch)
 
 
@@ -117,6 +118,31 @@ def ticket_triage(ticket_id: str, apply: bool = False) -> dict:
     return triage(store(), ticket_id, apply=apply)
 
 
+
+@mcp.tool()
+def ticket_submit_visualization(ticket_id: str, skipped: bool = False, skip_reason: str | None = None,
+                                messages: list | str | None = None, component: str | None = None,
+                                reason: str | None = None) -> dict:
+    """Publish or skip the ticket's A2UI v1.0 final-work visualization.
+
+    If skipped is true, skip_reason is required and no messages are stored.
+    Otherwise messages is a non-empty array of A2UI v1.0 agent_to_renderer
+    messages (or a JSON string of that array). component must be AgGrid,
+    GraphicWalker, or GanttChart and must match the primary widget in the
+    snapshot. reason explains why that widget fits the final work.
+
+    Validates against A2UI v1.0 plus the kanban-viz catalog, redacts or rejects
+    secrets, writes attachments/<ticket-id>/a2ui-v1.json, updates the
+    # Visualization section, and syncs GitHub (dry-run without a token).
+    A failed validation does not overwrite a previously published snapshot.
+    Official acceptance criteria are not changed.
+    """
+    return store().submit_visualization(
+        ticket_id, skipped=skipped, skip_reason=skip_reason,
+        messages=messages, component=component, reason=reason,
+    )
+
+
 @mcp.tool()
 def ticket_sync_github(ticket_id: str) -> dict:
     """Force a GitHub Issue + Projects sync for one ticket (dry-run when GITHUB_TOKEN is not set)."""
@@ -138,6 +164,13 @@ def review_prompt(ticket_id: str, bot_id: str, session_id: str, turn: str = "1")
     """Superagent review prompt for one bot turn."""
     return (_prompt("review").replace("{ticket_id}", ticket_id).replace("{bot_id}", bot_id)
             .replace("{session_id}", session_id).replace("{turn}", turn))
+
+
+
+@mcp.prompt()
+def visualization_prompt(ticket_id: str) -> str:
+    """Catalog instructions and ticket_submit_visualization contract for one ticket."""
+    return _prompt("visualization").replace("{ticket_id}", ticket_id)
 
 
 @mcp.prompt()

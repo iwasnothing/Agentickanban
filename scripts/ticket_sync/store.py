@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fcntl
+import json
 import re
 import shutil
 import subprocess
@@ -11,6 +12,7 @@ from typing import Any, Callable
 
 from scripts.config import Settings, load_settings
 from scripts.ticket_sync import md_utils as md
+from scripts.ticket_sync import visualization as viz
 
 EDITABLE_META = {"title", "priority", "labels", "assignee_bot", "github_issue", "github_project_item_id"}
 SECTION_FIELDS = {
@@ -138,6 +140,7 @@ class TicketStore:
                 "Context": ctx,
                 "Acceptance Criteria": md.bullet_list(acceptance_criteria, checkbox=True, empty="- [ ] (to be defined)"),
                 "Attachments": md.bullet_list(stored),
+                "Visualization": viz.pending_visualization_section(),
                 "Execution Log": "",
                 "Final Review": "- (filled when done)",
             })
@@ -240,6 +243,7 @@ class TicketStore:
                 "Context": ctx,
                 "Acceptance Criteria": md.bullet_list(acceptance_criteria, checkbox=True, empty="- [ ] (to be defined)"),
                 "Attachments": md.bullet_list([]),
+                "Visualization": viz.pending_visualization_section(),
                 "Execution Log": "",
                 "Final Review": "- (filled when done)",
             })
@@ -279,9 +283,11 @@ class TicketStore:
     def get(self, ticket_id: str) -> dict:
         path = self.find(ticket_id)
         meta, body = self._read(path)
+        vmeta = viz.visualization_from_body(body)
         return {
             "ticket_id": ticket_id, "path": str(path.relative_to(self.s.root)), "metadata": meta,
             "sections": md.sections(body), "acceptance_criteria": md.acceptance_criteria(body),
+            "visualization": viz.visualization_summary(vmeta),
             "markdown": path.read_text(encoding="utf-8"),
         }
 
@@ -307,6 +313,11 @@ class TicketStore:
                     body = md.set_section(body, SECTION_FIELDS[k], str(v))
                 elif k == "sections" and isinstance(v, dict):
                     for name, content in v.items():
+                        if str(name) == "Visualization" and viz.looks_like_a2ui_dump(str(content)):
+                            raise TicketError(
+                                "do not dump A2UI JSON into the ticket body; "
+                                "use ticket_submit_visualization"
+                            )
                         body = md.set_section(body, str(name), str(content))
                 else:
                     raise TicketError(f"unknown patch field {k!r}")
@@ -397,3 +408,141 @@ class TicketStore:
             meta, body = self._read(path)
             meta.update(fields)
             self._write(path, meta, body)
+
+    def _append_attachment_line(self, body: str, relpath: str) -> str:
+        secs = md.sections(body)
+        existing = secs.get("Attachments", "")
+        lines = [ln.rstrip() for ln in existing.splitlines()]
+        already = any(relpath in ln for ln in lines)
+        if already:
+            return body
+        cleaned = [ln for ln in lines if ln.strip() and ln.strip() not in ("- (none)", "(none)")]
+        cleaned.append(f"- {relpath}")
+        return md.set_section(body, "Attachments", "\n".join(cleaned) if cleaned else md.bullet_list([]))
+
+    def load_visualization_messages(self, ticket_id: str) -> list | None:
+        path = self.s.attachments_dir / ticket_id / viz.ARTIFACT_NAME
+        if not path.is_file():
+            return None
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return None
+        return data if isinstance(data, list) else None
+
+    def visualization_payload(self, ticket_id: str) -> dict:
+        t = self.get(ticket_id)
+        meta = viz.visualization_from_body(md.parse(t["markdown"])[1])
+        messages = self.load_visualization_messages(ticket_id)
+        error = None
+        if meta.get("status") == "published" and messages is None:
+            error = "published visualization artifact is missing or unreadable"
+            if meta.get("status") == "published":
+                meta = {**meta, "status": meta.get("status"), "error": error}
+        elif meta.get("status") == "invalid" and messages:
+            error = meta.get("error") or "snapshot failed validation"
+        return viz.visualization_api_payload(ticket_id, meta, messages, error=error)
+
+    def submit_visualization(
+        self,
+        ticket_id: str,
+        *,
+        skipped: bool = False,
+        skip_reason: str | None = None,
+        messages=None,
+        component: str | None = None,
+        reason: str | None = None,
+    ) -> dict:
+        """Publish or skip the ticket's A2UI v1.0 final-work snapshot.
+
+        On validation failure the previous published artifact and section are
+        left untouched and errors are returned (the ticket is not marked invalid).
+        """
+        self.find(ticket_id)  # must exist
+        from datetime import date
+        today = date.today().isoformat()
+
+        if skipped:
+            if not (skip_reason or "").strip():
+                return {"ok": False, "ticket_id": ticket_id, "errors": ["skip_reason is required when skipped is true"]}
+            reason_text = skip_reason.strip()
+            errs = []
+            scanned, redacted = viz._scan_text(reason_text, location="skip_reason", errors=errs)
+            if errs:
+                return {"ok": False, "ticket_id": ticket_id, "errors": errs}
+            with self._lock():
+                path = self.find(ticket_id)
+                meta, body = self._read(path)
+                body = md.set_section(body, "Visualization", viz.format_visualization_section({
+                    "status": "skipped",
+                    "skip_reason": scanned,
+                    "published_at": today,
+                }))
+                entry = f"## Visualization\n- Visualization skipped: {scanned}"
+                body = md.append_section(body, "Execution Log", entry)
+                meta["updated_at"] = md.today()
+                self._write(path, meta, body)
+            extra = self._after(ticket_id, "update", f"tickets: visualization skipped {ticket_id}")
+            return {"ok": True, "ticket_id": ticket_id, "status": "skipped", "skip_reason": scanned,
+                    "redacted": redacted, **extra}
+
+        parsed, err = viz.parse_messages(messages)
+        if err:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [err]}
+        path = self.find(ticket_id)
+        tmeta, _ = self._read(path)
+        result = viz.validate_snapshot(
+            parsed,
+            component=component,
+            reason=reason,
+            root=self.s.root,
+            ticket_id=ticket_id,
+            github_issue=tmeta.get("github_issue"),
+        )
+        if not result.ok:
+            return {"ok": False, "ticket_id": ticket_id, "errors": result.errors}
+
+        reason_text = (reason or "").strip()
+        errs = []
+        scanned_reason, r1 = viz._scan_text(reason_text, location="reason", errors=errs)
+        if errs:
+            return {"ok": False, "ticket_id": ticket_id, "errors": errs}
+
+        rel = viz.artifact_relpath(ticket_id)
+        payload = json.dumps(result.messages, ensure_ascii=False, indent=2) + "\n"
+        encoded = payload.encode("utf-8")
+        if len(encoded) > viz.MAX_ARTIFACT_BYTES:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [f"artifact exceeds {viz.MAX_ARTIFACT_BYTES} bytes"]}
+
+        with self._lock():
+            path = self.find(ticket_id)
+            meta, body = self._read(path)
+            dest_dir = self.s.attachments_dir / ticket_id
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            dest = dest_dir / viz.ARTIFACT_NAME
+            tmp = dest.with_suffix(".json.tmp")
+            tmp.write_text(payload, encoding="utf-8")
+            tmp.replace(dest)
+            body = md.set_section(body, "Visualization", viz.format_visualization_section({
+                "status": "published",
+                "component": result.component,
+                "reason": scanned_reason,
+                "catalog_id": viz.KANBAN_VIZ_CATALOG_ID,
+                "protocol_version": viz.PROTOCOL_VERSION,
+                "surface_id": result.surface_id,
+                "artifact": rel,
+                "published_at": today,
+            }))
+            body = self._append_attachment_line(body, rel)
+            entry = f"## Visualization\n- Visualization published: {result.component}"
+            body = md.append_section(body, "Execution Log", entry)
+            meta["updated_at"] = md.today()
+            self._write(path, meta, body)
+        extra = self._after(ticket_id, "update", f"tickets: visualization published {ticket_id}")
+        return {
+            "ok": True, "ticket_id": ticket_id, "status": "published",
+            "component": result.component, "artifact": rel,
+            "surface_id": result.surface_id, "redacted": result.redacted or r1,
+            **extra,
+        }
+

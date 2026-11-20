@@ -26,3 +26,20 @@ license:
   Enterprise License (a license carve-out). This control plane uses the
   open-source / headless path only; it does not require or redistribute
   `enterprise/`. See OpenMausBot's LICENSE, LICENSING.md, and NOTICE.
+
+Vendored and referenced third-party works
+-----------------------------------------
+
+* A2UI v1.0 JSON schemas under `catalogs/a2ui/v1.0/`
+  https://github.com/a2ui-project/a2ui
+  License: Apache License 2.0
+  Vendored unmodified for offline snapshot validation.
+
+* AG Grid Community (loaded at render time from a pinned CDN; not vendored)
+  https://www.ag-grid.com/
+  License: MIT
+  The board uses the Community build only, not AG Grid Enterprise.
+
+* GraphicWalker / `@kanaries/graphic-walker` (loaded at render time from a pinned CDN; not vendored)
+  https://github.com/Kanaries/graphic-walker
+  License: Apache License 2.0

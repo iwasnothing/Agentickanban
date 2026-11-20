@@ -30,6 +30,7 @@ from typing import Any
 import yaml
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from itsdangerous import BadSignature, SignatureExpired, URLSafeTimedSerializer
 
 ROOT = Path(os.environ.get("AIBOTS_CONTROL_ROOT", "/workspace/ai-bot-system")).resolve()
@@ -39,6 +40,7 @@ os.environ.setdefault("AIBOTS_CONTROL_ROOT", str(ROOT))
 
 from scripts.config import COLUMNS  # noqa: E402
 from scripts.ticket_sync import md_utils as md  # noqa: E402
+from scripts.ticket_sync import visualization as viz  # noqa: E402
 from scripts.ticket_sync.store import TicketStore  # noqa: E402
 from task_request import (  # noqa: E402
     build_superagent_prompt, job_watch_seconds, normalize_new_task,
@@ -633,7 +635,18 @@ def ticket_detail(ticket_id: str):
         "acceptance_criteria": t["acceptance_criteria"], "final_review": secs.get("Final Review", ""),
         "log": _parse_log(md.parse(t["markdown"])[1]),
         "github_url": f"https://github.com/{_gh_repo()}/issues/{gi}" if gi else None,
+        "visualization": t.get("visualization") or viz.visualization_summary(
+            viz.visualization_from_body(md.parse(t["markdown"])[1])
+        ),
     }
+
+
+@app.get("/api/tickets/{ticket_id}/visualization")
+def ticket_visualization(ticket_id: str):
+    try:
+        return store().visualization_payload(ticket_id)
+    except Exception as e:
+        raise HTTPException(404, str(e))
 
 
 @app.get("/api/health")
@@ -699,3 +712,6 @@ def _startup():
                 j["status"], j["stage"], j["message"] = "failed", "failed", "Interrupted by a web UI restart"
         _save_jobs(js)
     threading.Thread(target=health_loop, daemon=True).start()
+
+# Auth-gated static assets (visualization host). Registered last so API routes win.
+app.mount("/static", StaticFiles(directory=STATIC), name="static")

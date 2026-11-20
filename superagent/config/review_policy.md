@@ -38,3 +38,11 @@ The permission gate is authoritative. After a worker `needs_approval` stall
   results, tick official acceptance-criteria checkboxes, or mark Done just to
   clear a stall. Do not auto-buy or log in to paid/login-walled sources.
 
+## Visualization
+
+A published or skipped A2UI visualization is a review aid, not official acceptance.
+Do not auto-tick official acceptance-criteria checkboxes because a visualization
+was published. A missing or invalid visualization must not by itself fail the
+ticket or mark it done. Remind the worker once if it is missing, then record
+`status: missing` and continue.
+

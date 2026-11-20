@@ -105,6 +105,10 @@ def build_superagent_prompt(req: dict, marker: str) -> str:
         "   - Context: sources, constraints, and the context_must_include lines VERBATIM "
         "(they contain the request marker — do not drop or rewrite those two lines);",
         "   - Acceptance criteria: concrete unchecked checkboxes (`- [ ] ...`).",
+        "   - Visualization: leave `# Visualization` at status pending (ticket_create already adds it). "
+        "Add a requirement — not an official AC checkbox — that the worker must, as the last step, "
+        "call ticket_submit_visualization with a valid A2UI v1.0 snapshot (AgGrid, GraphicWalker, or "
+        "GanttChart) or skip with a reason if there is no natural visual.",
         "   Official acceptance-criteria boxes are human-in-the-loop: NEVER tick them, even after you "
         "review the work or move the card. Moving to Done is not acceptance.",
         "2. Call mcp__kanban-tickets__ticket_create ONCE with those Superagent-authored fields "
@@ -126,10 +130,15 @@ def build_superagent_prompt(req: dict, marker: str) -> str:
         steps.append(
             "6. Then run the normal Kanban loop for that ticket only: move it to in-progress, start a bot "
             "session (mcp__kanban-bots__bot_start_session), send a clear implementation brief with "
-            "bot_send_prompt (wait for the turn; timeouts are long — do not assume failure from a slow "
+            "bot_send_prompt that includes the visualization_prompt catalog id, catalog instructions, "
+            "and ticket_submit_visualization contract (wait for the turn; timeouts are long — do not assume failure from a slow "
             "turn). For bot-001 the work and tests must run on the existing Simular box VM via "
-            f"OpenMausBot's `box` MCP. Review the result, add a review note (ticket_add_review_note), "
-            "move to in-review, and move to done only if the drafted acceptance criteria are really met "
+            f"OpenMausBot's `box` MCP. Review the result, add a review note (ticket_add_review_note). "
+            "If no visualization was published or skipped, remind the worker once to call "
+            "ticket_submit_visualization (or skip with a reason), then continue; if it is still missing, "
+            "set Visualization status to missing (short metadata only). A missing visualization must not "
+            "by itself mark the ticket done or fail it. "
+            "Move to in-review, and move to done only if the drafted acceptance criteria are really met "
             "(still do not tick official AC boxes). Then ticket_sync_github again. If bot_start_session "
             "fails with 'missing config key GIT_CONFIG_KEY_0', use mcp__openmausbot__send_bot_message "
             f"to MausBot (id {MAUSBOT_OMB_ID}) instead. Do not invent official statistics."

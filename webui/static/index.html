@@ -70,8 +70,16 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 /* drawer */
 .scrim{position:fixed;inset:0;background:rgba(9,30,66,.35);opacity:0;pointer-events:none;transition:.2s;z-index:60}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:620px;max-width:100vw;background:#fff;z-index:61;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(9,30,66,.2)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:620px;max-width:100vw;background:#fff;z-index:61;transform:translateX(100%);transition:width .2s ease,transform .25s ease;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(9,30,66,.2)}
 .drawer.on{transform:none}
+.drawer.wide{width:880px}
+.viz-pane{grid-column:1/-1}
+.viz-pane h3{margin-top:0}
+#viz-root{width:100%}
+#viz-root.published{min-height:360px;border:1px solid var(--line);border-radius:6px;padding:10px;background:#fafbfc;overflow:auto}
+.viz-note{font-size:13px;color:var(--sub);line-height:1.5}
+.viz-note.err{color:var(--red)}
+.viz-reason{font-size:12px;color:var(--sub);margin:0 0 8px}
 .dh{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
 .dh .x{margin-left:auto;font-size:20px;background:none;border:0;cursor:pointer;color:var(--sub);width:32px;height:32px;border-radius:3px}.dh .x:hover{background:#ebecf0}
 .db{flex:1;overflow:auto;padding:18px 20px 30px;display:grid;grid-template-columns:1fr 200px;gap:24px}
@@ -113,7 +121,9 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .act.on{display:flex}.spin{width:14px;height:14px;border:2px solid #c1c7d0;border-top-color:var(--blue);border-radius:50%;animation:sp 1s linear infinite;flex:none}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (max-width:900px){.side{display:none}.health span{display:none}}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="/static/viz/kanban-viz-host.css">
+</head><body>
 <aside class="side">
   <div class="proj"><div class="mark">AK</div><div><b>Agentic Kanban</b><small>Software project</small></div></div>
   <nav class="nav">
@@ -212,14 +222,30 @@ $('#board').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)
 document.querySelectorAll('.toolbar .btn').forEach(x=>x.onclick=()=>{FILTER=x.dataset.f;render()});
 $('#q').oninput=render;
 
+async function teardownViz(){
+  const root=$('#viz-root');
+  if(window.KanbanViz&&window.KanbanViz.teardownVisualization&&root){
+    try{window.KanbanViz.teardownVisualization(root)}catch(e){}
+  }
+}
 async function openTicket(id,quiet){
+  await teardownViz();
   OPEN_ID=id;const r=await api('/api/tickets/'+encodeURIComponent(id));if(!r.ok){if(!quiet)toast('Could not load ticket','err');return}
   const d=await r.json(),m=d.meta||{},bot=(BOARD.bots||[]).find(x=>x.id===m.assignee_bot);
+  const vs=d.visualization||{};
+  const published=vs.status==='published';
+  $('#drawer').classList.toggle('wide',published);
   $('#dh').innerHTML=`<span class="ty">✓</span><span class="small"><b>${esc(d.key)}</b> · ${esc(d.id)}</span>${d.github_url?`<a class="small" target="_blank" rel="noopener" href="${esc(d.github_url)}">Open GitHub issue #${esc(m.github_issue)} ↗</a>`:''}<button class="x" id="dx" aria-label="Close">×</button>`;
   const ac=(d.acceptance_criteria||[]).map(a=>`<div class="chk ${a.done?'on':''}"><span class="box">${a.done?'✓':''}</span><span>${esc(a.text)}</span></div>`).join('')||'<div class="small">No acceptance criteria.</div>';
   const lg=(d.log||[]).slice().reverse().map(x=>`<div class="logi"><b>${esc(x.heading)}</b>${x.lines.slice(0,6).map(l=>`<div>${esc(l.length>400?l.slice(0,400)+'…':l)}</div>`).join('')}</div>`).join('')||'<div class="small">No activity yet.</div>';
   const fr=(d.final_review||'').trim();
-  $('#db').innerHTML=`<div><h2>${esc(m.title||d.id)}</h2>
+  let vizNote='<div class="viz-note">No visualization yet.</div>';
+  if(vs.status==='skipped'){vizNote=`<div class="viz-note">Skipped: ${esc(vs.skip_reason||'no natural visual')}</div>`}
+  else if(vs.status==='invalid'){vizNote=`<div class="viz-note err">The snapshot failed validation.${vs.error?' '+esc(vs.error):''}</div>`}
+  else if(vs.status==='pending'||vs.status==='missing'||!vs.status){vizNote='<div class="viz-note">No visualization yet.</div>'}
+  else if(published){vizNote=vs.reason?`<div class="viz-reason">${esc(vs.component||'')}${vs.component?': ':''}${esc(vs.reason)}</div>`:''}
+  $('#db').innerHTML=`<section class="viz-pane"><h3>Result visualization</h3>${vizNote}<div id="viz-root" class="${published?'published':''}"></div></section>
+   <div><h2>${esc(m.title||d.id)}</h2>
    <h3>Objective</h3><div class="prose">${esc(d.objective)}</div>
    ${d.requirements&&d.requirements.trim()&&d.requirements.trim()!=='- (none)'?`<h3>Requirements</h3><div class="prose">${esc(d.requirements)}</div>`:''}
    ${d.context&&d.context.trim()&&d.context.trim()!=='- (none)'?`<h3>Context</h3><div class="prose">${esc(d.context)}</div>`:''}
@@ -233,9 +259,40 @@ async function openTicket(id,quiet){
    <div class="fld"><label>GitHub</label>${d.github_url?`<a target="_blank" rel="noopener" href="${esc(d.github_url)}">#${esc(m.github_issue)}</a>`:'<span class="small">Not synced yet</span>'}</div>
    <div class="fld"><label>Created</label><span class="small">${esc(m.created_at||'')}</span></div>
    <div class="fld"><label>Updated</label><span class="small">${esc(m.updated_at||'')}</span></div></div>`;
+
   $('#dx').onclick=closeDrawer;$('#drawer').classList.add('on');$('#scrim').classList.add('on');
+  if(published){
+    try{
+      const vr=await api('/api/tickets/'+encodeURIComponent(id)+'/visualization');
+      const vp=await vr.json();
+      const root=$('#viz-root');
+      if(vp.status==='invalid' && !(vp.messages&&vp.messages.length)){
+        root.classList.remove('published');
+        root.innerHTML=`<div class="viz-note err">${esc(vp.error||'The snapshot failed validation.')}</div>`;
+      }else if(vp.status==='published'||(vp.status==='invalid'&&vp.messages&&vp.messages.length)){
+        if(vp.status==='invalid'){
+          const note=document.createElement('div');note.className='viz-note err';
+          note.textContent='The snapshot failed validation; showing the last artifact still on disk.';
+          root.parentNode.insertBefore(note, root);
+        }
+        if(window.KanbanViz&&window.KanbanViz.mountVisualization){
+          await window.KanbanViz.mountVisualization(root,vp);
+        }else{
+          root.innerHTML='<div class="viz-note err">Visualization host failed to load.</div>';
+        }
+      }
+    }catch(e){
+      const root=$('#viz-root');
+      if(root){root.innerHTML='<div class="viz-note err">Could not load the visualization snapshot.</div>'}
+    }
+  }
 }
-function closeDrawer(){OPEN_ID=null;$('#drawer').classList.remove('on');$('#scrim').classList.remove('on')}
+function closeDrawer(){
+  teardownViz();
+  OPEN_ID=null;
+  $('#drawer').classList.remove('on','wide');
+  $('#scrim').classList.remove('on');
+}
 $('#scrim').onclick=closeDrawer;document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#modal').classList.remove('on')}});
 
 async function loadHealth(){
@@ -268,4 +325,6 @@ $('#userBtn').onclick=async()=>{if(confirm('Sign out?')){await fetch('/api/logou
 
 async function tick(){try{await Promise.all([loadBoard(),loadHealth(),loadJobs()])}catch(e){}}
 tick();setInterval(tick,10000);
-</script></body></html>
+</script>
+<script type="module" src="/static/viz/kanban-viz-host.js"></script>
+</body></html>

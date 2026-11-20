@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 def control(tmp_path, monkeypatch):
     """A throwaway copy of the control repo config with an isolated tickets/state dir + project repo."""
     c = tmp_path / "control"
-    for d in ("superagent", "bots", "scripts"):
+    for d in ("superagent", "bots", "scripts", "catalogs"):
         shutil.copytree(ROOT / d, c / d, ignore=shutil.ignore_patterns("__pycache__"))
     (c / "tickets").mkdir(); (c / "attachments").mkdir()
     proj = tmp_path / "project"

@@ -12,6 +12,17 @@ Review turn {turn} of bot `{bot_id}` on ticket `{ticket_id}` (session `{session_
    then `ticket_move` to in-review or done.
    If request changes: `bot_send_prompt` with only the gaps, then review again.
 
+
+7. Visualization is required as the last worker step, but it is **not** an official
+   acceptance-criteria item. If `# Visualization` is still `pending` or missing and
+   you have not already reminded the worker, send one reminder to call
+   `ticket_submit_visualization` (or skip with a reason), then continue. If it is
+   still absent after that reminder, set the short `# Visualization` metadata list
+   to `status: missing` (do not dump JSON; do not use ticket_update to write A2UI
+   messages). A missing or invalid visualization must not by itself fail the ticket
+   or block a move to In Review / Done. Do not treat a published visualization as
+   acceptance of the official criteria. Official AC stay unchecked.
+
 Never tell the worker that a command, host, or package install "has been
 approved" unless the permission gate actually approved it. A watchdog note,
 reject, or deny is not an approval. Do not invent an approval to clear a stall.

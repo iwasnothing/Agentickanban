@@ -1,0 +1,68 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_example_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "chart"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Example district PSF change (illustrative only, not official statistics)"
+        },
+        {
+          "id": "chart",
+          "component": "GraphicWalker",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json",
+          "data": {
+            "@path": "/rows"
+          },
+          "fields": {
+            "@path": "/fields"
+          },
+          "chart": {
+            "mark": "bar",
+            "x": "district",
+            "y": "pct_change",
+            "aggregation": "none"
+          }
+        }
+      ],
+      "dataModel": {
+        "fields": [
+          {
+            "name": "district",
+            "type": "nominal"
+          },
+          {
+            "name": "pct_change",
+            "type": "quantitative"
+          }
+        ],
+        "rows": [
+          {
+            "district": "Central and Western (example)",
+            "pct_change": 1.2
+          },
+          {
+            "district": "Wan Chai (example)",
+            "pct_change": -0.4
+          },
+          {
+            "district": "Yuen Long (example)",
+            "pct_change": 2.1
+          }
+        ]
+      }
+    }
+  }
+]

@@ -27,6 +27,10 @@ What should be achieved, in one or two sentences.
 # Attachments
 - (none)
 
+# Visualization
+- status: pending
+- (worker publishes a catalog snapshot, or skips with a reason)
+
 # Execution Log
 
 # Final Review
