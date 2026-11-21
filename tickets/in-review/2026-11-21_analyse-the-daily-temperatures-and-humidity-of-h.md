@@ -182,5 +182,9 @@ Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong 
 - Note: the report's daily mean temperature and mean RH are computed as (max+min)/2 from official HKO daily max/min values, not HKO-published daily means.
 - Moved back from done to in-review for human review. Official acceptance criteria remain unticked; Final Review is left for the human.
 
+## Turn 3 Review (superagent)
+- Reviewed at 2026-11-21 23:50
+- Rerunning worker for the visualization step only (chart was not published in Turn 3).
+
 # Final Review
 - (filled when done)
