@@ -1,11 +1,15 @@
 # Agentic Kanban A2UI Visualization Addendum
 
-**Status:** design, not implemented  
+**Status:** v1 implemented on the local board; catalog enhancements in §12 are planned, not implemented  
 **Date:** 21 November 2026 (Hong Kong time)  
 **Protocol:** [A2UI v1.0](https://a2ui.org/specification/v1.0-a2ui/) (current; last updated 8 June 2026)  
 **Applies to:** the as-built control plane in this repo (local FastAPI board, Markdown tickets, Superagent, OpenMausBot). This addendum does not replace the system blueprint or the implementation spec.
 
 Superagent requires a final-work visualization as the last worker step. The worker chooses the best catalog component and submits a validated A2UI snapshot. The local board renders it on the ticket. Official acceptance criteria stay unchecked until a human reviews them. A missing or invalid visualization must not, by itself, mark the ticket done.
+
+**v1 (shipped locally).** The catalog at `catalogs/kanban-viz/v1/catalog.json`, the `ticket_submit_visualization` MCP tool, Superagent triage/review wiring, and the board Result visualization pane are implemented on the local FastAPI board. The host is the first-party `webui/static/viz/kanban-viz-host.js` (not `@a2ui/web_core`). Widgets are AgGrid (Community), GraphicWalker, and a first-party GanttChart. Snapshots are frozen; `sendDataModel` is false; there is no write-back API. Interactive exploration stays on an in-memory copy and does not write back. Official acceptance criteria stay unchecked pending human review. A later local host fix registers AG Grid Community modules so column filters render (commit `c7cf909`, not pushed). The 10-second board poll currently remounts an open ticket drawer and can clear in-memory sort, filter, and exploration; §12.4 requires this to be fixed before interactive editing is usable.
+
+**Planned enhancement (§12).** Add a first-class `GeoMap` for regional data, make `GanttChart` an interactive project-planning tool with an explicit Save path, and add an editable `MermaidDiagram` for process and architecture diagrams. These are specified in §12 and are not implemented yet. Sections 1–11 remain the v1 contract.
 
 ## 1. Goals and non-goals
 
@@ -67,6 +71,8 @@ The `catalogId` is a stable identifier. The file in this repo is authoritative; 
 | Basic `Text` (skip or summary) | A small code change or investigation with no natural visual | A dataset or timeline *is* the deliverable |
 
 The worker chooses. Superagent may later criticize a clearly wrong choice in Final Review; it must not override the choice in the submit tool.
+
+v2 adds `GeoMap` and `MermaidDiagram`, and turns `GanttChart` into an editable planning tool, under a new catalog id. The table above remains the contract for existing v1 snapshots. See §12.
 
 ### 3.3 Draft `catalog.json`
 
@@ -406,7 +412,9 @@ Markdown remains authoritative. Sync maps the new section like the other body se
 
 ## 10. Implementation plan
 
-Do not start this work from the addendum alone; implement when asked.
+v1 steps 1–4 are implemented on the local board (catalog, submit tool, board renderer, Superagent wiring). Official acceptance criteria remain for a human to check. Step 5 is superseded by the planned v2 enhancement in §12.
+
+The original v1 plan, preserved for history. Do not start v2 work from the addendum alone; implement when asked (see §12.10).
 
 1. **Catalog and ticket model** — add `catalogs/kanban-viz/v1/catalog.json`, `Visualization` in `SECTION_ORDER` and `TEMPLATE.md`, parser helpers for the short metadata list.
 2. **Submit tool** — `ticket_submit_visualization` with schema validation, redaction, size limits, tests (valid GraphicWalker, unknown component, oversized payload, secret in a cell, skip path, resubmit does not clobber on validation failure).
@@ -419,3 +427,233 @@ Do not start this work from the addendum alone; implement when asked.
 - Exact official `$ref` names in `common_types.json` for dynamic bindings (the draft catalog uses `DynamicString` / `DynamicValue` and should be aligned to the pinned schema).
 - Which A2UI web host package and version to pin (`@a2ui/web_core` or successor).
 - Whether `attachment_paths()` should later recurse into subfolders (v1 avoids this by storing `a2ui-v1.json` as a flat file).
+
+## 12. Planned catalog enhancement (kanban-viz/v2)
+
+**Status:** planned, not implemented. Do not start this work from the addendum alone; implement when asked.  
+**Date:** 21 November 2026 (Hong Kong time)
+
+This section extends, and does not replace, the v1 contract in §1–11. Existing v1 snapshots remain valid and must keep rendering. Official acceptance criteria still stay unchecked until a human reviews them. GitHub Issues still do not render these widgets; the local board remains the renderer. Skip remains allowed when the work has no natural visual. Example or fixture figures must not be presented as official statistics.
+
+The enhancement adds three capabilities:
+
+1. **`GeoMap`** — a first-class geographical map when the final work is data across regions or point locations.
+2. **Interactive `GanttChart`** — the reviewer can modify a project plan (dates, progress, dependencies, add/rename/delete tasks) and re-display the chart. An explicit Save commits the plan.
+3. **`MermaidDiagram`** — process-flow and architecture diagrams from Mermaid source text. The reviewer can edit the wording and re-display the diagram. The same Save model as the Gantt applies.
+
+### 12.1 Catalog versioning
+
+**Recommendation: mint `kanban-viz/v2` with a new `catalogId`.** Do not enrich the existing v1 catalog in place.
+
+| Field | Value |
+| --- | --- |
+| File | `catalogs/kanban-viz/v2/catalog.json` |
+| `catalogId` | `https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json` |
+| `protocolVersion` | `1.0` (A2UI protocol stays at v1.0) |
+| Artifact filename | still `attachments/<ticket-id>/a2ui-v1.json` (the `v1` refers to the A2UI protocol, not the catalog) |
+
+Reasons:
+
+- The v1 addendum already says breaking catalog changes get a new path (`v2/`) and a new `catalogId`, and that additive types may keep the same id **only if existing widgets stay unchanged**. Interactive Gantt plus an explicit write-back API is a deliberate change from v1’s frozen snapshot and “no write-back” non-goal.
+- New component types (`GeoMap`, `MermaidDiagram`) would be rejected by a v1-only host. A new id lets the board advertise both catalogs in `supportedCatalogIds`: v1 snapshots keep their original contract; v2 snapshots require the updated host.
+- Protocol, ticket section, and artifact path stay stable, so existing published tickets (including the local AgGrid, GraphicWalker, and Gantt fixtures) do not need to be rewritten.
+
+The v2 catalog includes `AgGrid` and `GraphicWalker` with the same v1 property contracts (exploration remains in-memory only; no Save for those widgets). It includes an enhanced `GanttChart` (see §12.6) plus new `GeoMap` and `MermaidDiagram` types. Workers on a v2-capable board set `@catalogId` (and the `# Visualization` `catalog_id`) to the v2 URI. v1 snapshots continue to point at the v1 URI and stay read-only, including Gantt.
+
+### 12.2 Component choice
+
+The worker still chooses. Superagent still does not pick the component at triage and must not override the choice in the submit tool. It may later criticize a clearly wrong choice in Final Review. The user may name a preferred type in the ticket to steer the worker.
+
+| Component | Use when the final work is… | Do not use when… |
+| --- | --- | --- |
+| `AgGrid` | Structured rows: statuses, schedules, file or test lists, tabular results | The point of the work is a chart, map, timeline, or diagram |
+| `GraphicWalker` | Exploratory analysis: aggregations and charts, including a map as one of several possible views the reviewer may pivot among | The primary deliverable is a regional or location map (use `GeoMap`), a project plan (use `GanttChart`), or a process/architecture diagram (use `MermaidDiagram`); or a simple table is enough |
+| `GeoMap` | Data whose meaning is geographic distribution: choropleth by region, or markers at coordinates | The dataset has no region codes or coordinates; the reviewer needs to explore non-geographic encodings (use `GraphicWalker`); or no supported atlas covers the regions (use `AgGrid` or `GraphicWalker`, or skip) |
+| `GanttChart` | A project plan or schedule the reviewer may adjust: start/end bars, milestones, dependencies, progress | The work is not a schedule or sequenced plan |
+| `MermaidDiagram` | A process flow, sequence, state machine, ER model, or architecture/class diagram expressed as diagram source | The work is a data table, statistical chart, map, or project timeline (use the widgets above); or there is no natural diagram (skip) |
+| Basic `Text` (skip or summary) | A small code change or investigation with no natural visual | A dataset, plan, map, or diagram *is* the deliverable |
+
+**`GeoMap` vs `GraphicWalker`.** GraphicWalker’s explorer can include a map mark, and that remains valid for exploratory analysis. `GeoMap` is the first-class choice when the *primary* result is “this value by region” or “these points on a map.” Do not publish both as the primary widget; pick one. Do not treat GraphicWalker’s map mark as a substitute for `GeoMap` in the worker brief once v2 is enabled.
+
+### 12.3 Persistence model for interactive widgets
+
+`GeoMap` is view-only except for pan, zoom, hover, and legend toggles (in-memory, discarded on reload). `AgGrid` and `GraphicWalker` stay as in v1: exploration or optional grid edits are in-memory only and have no Save.
+
+`GanttChart` (v2 snapshots) and `MermaidDiagram` share **one** persistence model:
+
+- All reviewer edits run on an in-memory **copy** of the bound data (`/tasks` or `/source`). The chart or diagram re-renders from that copy immediately (or on a short debounce for Mermaid).
+- Closing the drawer, discarding, or reloading the committed snapshot restores the last saved artifact. Unsaved work is not written to disk, git, or GitHub.
+- An explicit **Save** in the Result visualization pane is the only reviewer path that commits edits. A **Discard** reloads the committed snapshot.
+- Save does **not** auto-tick official acceptance criteria, does not change ticket status, and does not count as Superagent Final Review.
+- Validation and redaction are the same as `ticket_submit_visualization` (plus the widget-specific rules in §12.6–12.7). A failed Save leaves the previous artifact in place (no clobber).
+- `sendDataModel` remains absent or false. Save is a first-party board HTTP API, not an A2UI agent data-model stream.
+
+**Save API (board, invite-gated session only):**
+
+`PUT /api/tickets/{ticket_id}/visualization`
+
+```json
+{
+  "revision": "<sha256 of the current a2ui-v1.json bytes>",
+  "component": "GanttChart",
+  "tasks": [ ]
+}
+```
+
+or `{ "revision", "component": "MermaidDiagram", "source": "..." }`.
+
+The server loads the published snapshot, confirms `component` matches the published primary widget, substitutes only the editable bound data, re-validates the full message list against A2UI v1.0 plus the snapshot’s `catalogId`, redacts, and overwrites `a2ui-v1.json`. It must **not** accept a new surface, a different widget type, arbitrary extra messages, HTML/CSS/JS, or remote URLs. Workers continue to publish or replace a whole snapshot only through `ticket_submit_visualization`.
+
+**Concurrency.** The client sends the `revision` it loaded (also acceptable as an `If-Match` hash). If the artifact on disk has a different hash — worker resubmit or another Save — the server returns `409` with the current revision and does not write. The drawer shows that a newer snapshot exists and asks the reviewer to discard local edits and reload, or to copy their changes elsewhere. No silent merge and no silent clobber.
+
+**Audit.** On success, append an Execution Log line such as `Visualization updated by reviewer: GanttChart` with a timestamp, update `# Visualization` with `updated_at` (status stays `published`), auto-commit tickets/attachments when that control-repo setting is enabled, and sync the short markdown plus artifact to GitHub as today. Revert remains an ordinary git revert of the ticket + `a2ui-v1.json` change.
+
+**Who can save.** Any authenticated invite-gated board session, the same audience that can already open the ticket. There is no anonymous write. The worker MCP tool is not this endpoint.
+
+### 12.4 Board auto-refresh (prerequisite)
+
+The board poll (`tick()` every 10 seconds in `webui/static/index.html`) currently calls `openTicket(OPEN_ID, true)`, which tears down the visualization host and rewrites the drawer DOM. That already clears in-memory AgGrid sort/filter and GraphicWalker exploration, and it would make Gantt or Mermaid editing unusable.
+
+Required host behavior, implemented before or with the interactive widgets:
+
+1. The 10-second poll may refresh the board cards and, if needed, non-visualization drawer fields. It must **not** remount `#viz-root` when the open ticket’s visualization `revision` is unchanged.
+2. Keep a dirty flag while the in-memory copy differs from the committed snapshot. If the drawer is dirty, the poll must not tear down the host.
+3. If the committed revision changed while the drawer is dirty, show a banner: a newer published snapshot is available; Save is rejected with `409` until the reviewer discards and reloads, or otherwise deals with the conflict. Do not silently remount.
+4. If the revision changed and the drawer is clean, remount from the new snapshot.
+5. Closing the drawer or opening another ticket still tears down the previous `surfaceId` as in v1.
+
+This fix applies to v1 widgets as well (AgGrid / GraphicWalker), not only v2.
+
+### 12.5 `GeoMap`
+
+**Purpose.** Display a regional or location-valued result on a map: a choropleth of values by region, and/or markers at WGS84 coordinates.
+
+**When the worker should choose it.** See §12.2. Prefer ISO region codes over free-text names. If the work uses an unsupported atlas (for example a city-district layer that v2 does not vendor), do not invent boundaries; use `AgGrid` or `GraphicWalker`, or skip with that reason.
+
+**Properties (draft contract).**
+
+| Property | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `component` | const `GeoMap` | yes | Widget type |
+| `title` | `DynamicString` | no | Chart title. Must not present illustrative or fixture data as official statistics. |
+| `caption` | `DynamicString` | no | Source or caveat line (unit, date range, “illustrative example data”). |
+| `mode` | `"choropleth"` \| `"markers"` \| `"both"` | yes | How to draw the bound data. |
+| `atlas` | string enum | if choropleth or `both` | Region boundary set. v2 increment-1 supports only `countries-iso3166-1`. |
+| `regions` | `DynamicValue` binding, typically `{"@path":"/regions"}` | if choropleth or `both` | Tabular region rows. |
+| `points` | `DynamicValue` binding, typically `{"@path":"/points"}` | if markers or `both` | Tabular point rows. |
+| `valueLegend` | `DynamicString` | no | Short unit label for the color scale or marker size. |
+| `colorScheme` | enum `blues` \| `oranges` \| `purples` \| `greens` \| `reds` \| `viridis` | no | Named first-party scale only; no CSS or color arrays from the payload. |
+
+**Data shape.**
+
+Choropleth row: `{ "regionCode": "HK", "value": 12.3, "regionName"?: "Hong Kong", "label"?: "…" }`.  
+Marker row: `{ "lat": 22.3, "lon": 114.2, "label"?: "…", "value"?: 12.3, "regionCode"?: "HK" }`.
+
+Region identity, in order: ISO 3166-1 alpha-2 (`HK`); ISO 3166-1 alpha-3 (`HKG`), mapped through a first-party table; then a case-insensitive English name match against the vendored atlas. Unmatched or ambiguous rows appear in an **Unmapped** list beside the map. The host must not invent polygons or guess official statistics. Values come only from the worker’s ticket artifacts.
+
+**Renderer.** First-party wrapper around **Leaflet 1.9.x** loaded from a pinned jsDelivr CDN only when this widget is in the snapshot, consistent with today’s no-build static FastAPI board. Leaflet is BSD-2-Clause (OSI-permissive; no paid or Enterprise build). Country polygons are a **vendored** Natural Earth 110m admin-0 dataset (public domain / CC0) under `webui/static/viz/`, keyed for `countries-iso3166-1`. The renderer must not fetch GeoJSON, tile URLs, or other resources named in the snapshot. Optional raster basemap tiles (for example Carto Positron or OSM) may be used from a **host-pinned** tile endpoint with required attribution; if tiles fail, the choropleth still draws on the vendored land polygons. Popups and labels are plain text (escaped), never HTML.
+
+**Limits and security.**
+
+- Agents still must not emit raw HTML, CSS, or JS. No custom GeoJSON, TopoJSON, KML, or shapefiles from the worker.
+- No payload URLs, `javascript:` links, or iframe embeds. Unknown `atlas` or `colorScheme` values are rejected.
+- ≤ 2,000 region rows and ≤ 2,000 markers, still inside the 2 MiB artifact and 10,000-row caps. Latitude ∈ [-90, 90], longitude ∈ [-180, 180].
+- Redaction and cell-length rules in §5 apply to names, labels, and captions.
+- Pan/zoom/hover stay in-memory. There is no Save for `GeoMap` in this increment.
+
+**Follow-on (out of this increment).** Subnational atlases (ISO 3166-2, or a curated Hong Kong district layer) would be new `atlas` enum values in a later catalog revision, still vendored first-party, never fetched from the payload.
+
+### 12.6 Interactive `GanttChart` (project planning)
+
+**Purpose.** A project-planning tool: the published plan is shown as a Gantt, the reviewer can change it, the chart re-displays, and an explicit Save commits the plan into the ticket artifact.
+
+**When the worker should choose it.** Unchanged in spirit from v1: timelines, start/end bars, milestones, and dependencies. In v2 this is also the right choice when the ticket *is* a plan the reviewer may adjust.
+
+**Properties.** Keep the v1 shape and add optional flags (v2 catalog only):
+
+| Property | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `component` | const `GanttChart` | yes | Widget type |
+| `title` | `DynamicString` | no | Plan title. Must not present fixture data as a real project. |
+| `tasks` | `DynamicValue`, typically `{"@path":"/tasks"}` | yes | Task array (see below). |
+| `editable` | boolean | no | Reviewer may edit the in-memory plan. Default **true** in v2. v1 snapshots have no this flag and stay read-only. |
+| `allowAddTasks` | boolean | no | Allow add/delete. Default true when `editable` is true. |
+
+Each task: `id` (stable string, UAX #31-safe or a slug), `name`, `start`, `end` (ISO-8601 dates), optional `milestone` (boolean), `dependsOn` (array of ids), `progress` (0–100), optional `owner`, `notes`. Milestones use `start` (and `end` equal to `start` if present).
+
+**Editor behavior (when `editable` is true).**
+
+- Drag a bar to move it (preserve duration); drag either edge to change start or end; snap to whole days unless a time component is present.
+- Edit name, dates, progress, milestone flag, owner, notes, and dependencies in an inspector or a side table. The Gantt re-renders from the in-memory task list after each valid change.
+- Add a task (new unique `id` minted by the host), rename, or delete (confirm first; refuse delete while other tasks still depend on it, until those dependencies are cleared).
+- Client-side validation before re-display and again on Save: `end` ≥ `start`, unique ids, non-empty names, progress in 0–100, `dependsOn` ids exist, no dependency cycles, ISO-8601 dates, size limits. Invalid edits are rejected with a visible error and do not update the copy.
+
+**Renderer.** Keep the first-party SVG/HTML Gantt in `kanban-viz-host.js` (MIT, this repo). No new paid library. Extend it with pointer handlers and the inspector; do not replace it with Mermaid `gantt` (use this widget for plans). Persistence follows §12.3. Task count in this increment ≤ 500.
+
+### 12.7 `MermaidDiagram`
+
+**Purpose.** Render a process flow or architecture diagram from **Mermaid source text**, then let the reviewer edit that text and re-display the diagram.
+
+**When the worker should choose it.** The deliverable is a flowchart, sequence, state, class, ER, or architecture diagram. The worker emits source text, not an image, not HTML.
+
+**Properties (draft contract).**
+
+| Property | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `component` | const `MermaidDiagram` | yes | Widget type |
+| `title` | `DynamicString` | no | Diagram title. |
+| `source` | `DynamicString` or binding `{"@path":"/source"}` | yes | Mermaid source text only. |
+| `diagramType` | enum, optional hint | no | One of the allowlisted types below. The host still parses the source; a mismatch is a warning, not a bypass of the allowlist. |
+| `editable` | boolean | no | Show the source editor. Default **true**. |
+
+**Allowlisted leading keywords:** `flowchart`, `graph`, `sequenceDiagram`, `classDiagram`, `stateDiagram`, `stateDiagram-v2`, `erDiagram`, `architecture-beta`. Reject Mermaid `gantt` (use `GanttChart`), `pie`, `xychart-beta`, `gitGraph`, `mindmap`, `quadrantChart`, `sankey`, `packet`, `radar`, and any other type not on the allowlist. Unknown or disallowed types fail validation and Save, and the host shows an error instead of rendering.
+
+**Renderer and safe Mermaid render.** First-party wrapper around **mermaid.js 11.x** (MIT) from a pinned CDN, loaded only when this widget is in the snapshot. No frontend build. Initialize with `securityLevel: "strict"`, `htmlLabels: false`, and `startOnLoad: false`. Do not enable click callbacks, `loose` security, or runtime `mermaid.initialize` values taken from the payload.
+
+Mermaid source is **text**, not a script-injection path. Before parse (submit, Save, and re-display):
+
+- Reject `%%{init …}%%` / frontmatter `config` that changes security, loads themes from URLs, or otherwise reconfigures the library.
+- Reject HTML tags, `javascript:`, `data:text/html`, `vbscript:`, and Mermaid `click` statements.
+- Reject remote includes, `@import`, and any URL the renderer would fetch.
+- Maximum `source` length: **64 KiB** and 400 lines. This field must be exempt from the v1 4,096-character cell truncation so diagrams are not silently chopped; other strings still use the 4,096 cap.
+- A parse or render failure shows the error next to the editor and keeps the last good on-screen diagram when one exists. Do not execute recovered source that failed the checks above.
+
+The drawer shows the diagram and, when `editable` is true, a text editor. Re-display on an explicit Apply or a short debounce after the source passes the checks. Persistence follows §12.3 (in-memory until Save).
+
+### 12.8 Superagent, ticket, and board wiring
+
+- **Triage** is unchanged in shape: Superagent adds `# Visualization` with `status: pending` and a requirement to publish or skip. It does not pick the component and does not add an official AC checkbox.
+- **Worker brief**, once the v2 host is enabled, includes the v2 `catalogId`, the updated `instructions` (the §12.2 choice table, including `GeoMap` vs `GraphicWalker`), and the submit-tool contract. Until then, briefs stay on v1.
+- **`ticket_submit_visualization`:** extend the allowed `component` values with `GeoMap` and `MermaidDiagram`. `GanttChart` remains valid. Validate against the catalog id actually declared in the snapshot (`kanban-viz/v1` or `v2`). Apply §12.5–12.7 rules for the new types. Skip with a reason remains allowed. Resubmit still overwrites the artifact only after validation succeeds.
+- **GET `/api/tickets/{id}/visualization`:** advertise both catalog ids in `supportedCatalogIds` once the host can render v2; include a `revision` hash so the drawer can implement §12.4 and §12.3. Widen the drawer as today; Mermaid’s editor and GeoMap should use the same ~880px drawer and a minimum height of about 360px (taller is fine for the editor split view).
+- **PUT Save** as in §12.3. v1’s “do not expose a write-back endpoint” remains true for v1 snapshots and for `AgGrid` / `GraphicWalker` / `GeoMap`.
+- **GitHub** still syncs only the short markdown section and the artifact file. The issue page does not render maps, Gantt editors, or Mermaid.
+
+### 12.9 Security and limits (additions to §8)
+
+All of §8 still applies: no raw HTML/CSS/JS from agents, validate before write and before render, redaction on the data model, self-contained snapshots, no arbitrary URL following, 2 MiB artifact cap, invite-gated board, no Simular box from this feature. Additions:
+
+- Catalogs remain the contract. New types are accepted only when the snapshot’s `catalogId` is the v2 catalog and the host lists that id.
+- `GeoMap` never accepts worker-supplied geography files or tile/resource URLs.
+- Mermaid is parsed as text under `securityLevel: "strict"` with the rejections in §12.7. It is not a path to `eval`, inline HTML, or network fetches.
+- Save and submit share validation and redaction. Failed writes do not clobber a good artifact.
+- Health checks and this enhancement must not introduce a paid dependency. Allowed libraries are OSS / Community builds: Leaflet (BSD-2-Clause), mermaid.js (MIT), existing AG Grid Community (MIT), GraphicWalker (Apache-2.0), first-party Gantt and map wrapper (MIT, this repo), vendored Natural Earth (public domain).
+
+### 12.10 Implementation sequence
+
+Do not start this work from the addendum alone; implement when asked.
+
+1. **Drawer refresh fix (§12.4)** — stop remounting an unchanged or dirty visualization host. This also repairs in-memory AgGrid / GraphicWalker state.
+2. **v2 catalog and validation** — add `catalogs/kanban-viz/v2/catalog.json`, extend submit-tool allowed types and Mermaid/`GeoMap` limits (including the 64 KiB `source` cap), advertise both catalog ids.
+3. **`GeoMap` host** — Leaflet pin, vendored ISO country atlas, choropleth and markers, unmapped list, attribution, tests (valid ISO codes, unmatched region, rejected custom GeoJSON / payload URL).
+4. **Shared Save path + dirty/conflict UX** — `PUT` with revision, Execution Log, no official-AC change, 409 on mismatch, tests for clobber and redaction.
+5. **`MermaidDiagram` host** — safe mermaid render, allowlist, editor, re-display, Save; tests for rejected `click` / `init` / HTML and for a valid flowchart round-trip.
+6. **Interactive `GanttChart`** — drag/resize, inspector, add/rename/delete, dependency and cycle checks, re-display, same Save path; tests for cycle rejection and conflict.
+7. **Superagent / worker briefs** — switch new tickets to the v2 catalog instructions once the host is in place. Leave existing v1 snapshots on v1.
+
+### 12.11 Open points to settle at implementation time
+
+- Exact Leaflet and mermaid.js patch versions to pin (use current OSS releases on the implementation date).
+- Whether a later v2.1 atlas for ISO 3166-2 or Hong Kong districts is justified by real tickets.
+- Whether `architecture-beta` is stable enough in the pinned mermaid.js; if not, drop it from the allowlist and use `flowchart` / `classDiagram` instead.
+- Whether reviewer identity on the invite-gated board is rich enough to record a display name in the Execution Log, or only a generic “reviewer” plus timestamp.
