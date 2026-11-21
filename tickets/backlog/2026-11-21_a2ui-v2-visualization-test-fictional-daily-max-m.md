@@ -29,13 +29,21 @@ This is an A2UI v2 board-visualization test ticket, not a real climate-research 
 - [ ] (to be defined)
 
 # Attachments
-- (none)
+- attachments/2026-11-21_a2ui-v2-visualization-test-fictional-daily-max-m/a2ui-v1.json
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: published
+- component: GraphicWalker
+- reason: Illustrative GraphicWalker time series of a fictional 2027 daily max/mean/min temperature fixture for Hong Kong (365 days, °C). Not official HKO or government statistics; 2027 has not occurred as of 21 November 2026.
+- catalog_id: https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json
+- protocol_version: 1.0
+- surface_id: viz_2026_11_21_a2ui_v2_visualization_test_fictional_daily_max_m_final
+- artifact: attachments/2026-11-21_a2ui-v2-visualization-test-fictional-daily-max-m/a2ui-v1.json
+- published_at: 2026-11-21
 
 # Execution Log
+## Visualization
+- Visualization published: GraphicWalker
 
 # Final Review
 - (filled when done)
