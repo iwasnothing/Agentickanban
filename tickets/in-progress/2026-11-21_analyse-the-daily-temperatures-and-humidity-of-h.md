@@ -231,5 +231,12 @@ Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong 
 ## Visualization
 - Visualization published: GraphicWalker
 
+## Turn 4 Review (superagent)
+- Reviewed at 2026-11-22 00:05
+- Visualization published: GraphicWalker via ticket_submit_visualization (validated; artifact attachments/2026-11-21_analyse-the-daily-temperatures-and-humidity-of-h/a2ui-v1.json, surface viz_ak_12_final). Snapshot built and validated by bot-001 in Turn 4 from the existing official HKO RYES data (324 days, 2026-01-01..2026-11-20; means are (max+min)/2).
+- Superagent read the worker file but its free model timed out repeatedly while passing the 43 KB snapshot into the tool call; the operator stopped that session and submitted the worker's exact validated file through the same ticket_submit_visualization store path.
+- The github.com host request in Turn 5 was denied by the watchdog and was not needed.
+- Moved back to in-review for human review. Official acceptance criteria remain unticked; Final Review is left for the human.
+
 # Final Review
 - (filled when done)
