@@ -1,15 +1,15 @@
 # Agentic Kanban A2UI Visualization Addendum
 
-**Status:** v1 implemented on the local board; catalog enhancements in §12 are planned, not implemented  
+**Status:** v1 and kanban-viz/v2 implemented on the local board (not pushed to the public repo)  
 **Date:** 21 November 2026 (Hong Kong time)  
 **Protocol:** [A2UI v1.0](https://a2ui.org/specification/v1.0-a2ui/) (current; last updated 8 June 2026)  
 **Applies to:** the as-built control plane in this repo (local FastAPI board, Markdown tickets, Superagent, OpenMausBot). This addendum does not replace the system blueprint or the implementation spec.
 
 Superagent requires a final-work visualization as the last worker step. The worker chooses the best catalog component and submits a validated A2UI snapshot. The local board renders it on the ticket. Official acceptance criteria stay unchecked until a human reviews them. A missing or invalid visualization must not, by itself, mark the ticket done.
 
-**v1 (shipped locally).** The catalog at `catalogs/kanban-viz/v1/catalog.json`, the `ticket_submit_visualization` MCP tool, Superagent triage/review wiring, and the board Result visualization pane are implemented on the local FastAPI board. The host is the first-party `webui/static/viz/kanban-viz-host.js` (not `@a2ui/web_core`). Widgets are AgGrid (Community), GraphicWalker, and a first-party GanttChart. Snapshots are frozen; `sendDataModel` is false; there is no write-back API. Interactive exploration stays on an in-memory copy and does not write back. Official acceptance criteria stay unchecked pending human review. A later local host fix registers AG Grid Community modules so column filters render (commit `c7cf909`, not pushed). The 10-second board poll currently remounts an open ticket drawer and can clear in-memory sort, filter, and exploration; §12.4 requires this to be fixed before interactive editing is usable.
+**v1 (shipped locally).** The catalog at `catalogs/kanban-viz/v1/catalog.json`, the `ticket_submit_visualization` MCP tool, Superagent triage/review wiring, and the board Result visualization pane are implemented on the local FastAPI board. The host is the first-party `webui/static/viz/kanban-viz-host.js` (not `@a2ui/web_core`). Widgets are AgGrid (Community), GraphicWalker, and a first-party GanttChart. v1 snapshots are frozen; `sendDataModel` is false; there is no write-back API for v1 snapshots. Interactive exploration stays on an in-memory copy and does not write back. Official acceptance criteria stay unchecked pending human review. A later local host fix registers AG Grid Community modules so column filters render (commit `c7cf909`, not pushed). The 10-second board poll no longer remounts `#viz-root` when the open ticket’s visualization `revision` is unchanged; that remount fix shipped with v2 (see §12.4, commit `40a9b6c`).
 
-**Planned enhancement (§12).** Add a first-class `GeoMap` for regional data, make `GanttChart` an interactive project-planning tool with an explicit Save path, and add an editable `MermaidDiagram` for process and architecture diagrams. These are specified in §12 and are not implemented yet. Sections 1–11 remain the v1 contract.
+**v2 (shipped locally).** The catalog at `catalogs/kanban-viz/v2/catalog.json` (`catalogId` `https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json`), a first-class `GeoMap`, an interactive `GanttChart` with an explicit Save path, an editable `MermaidDiagram`, a `PUT` visualization Save API, and the drawer remount / conflict behavior in §12.4 are implemented on the local FastAPI board. AgGrid and GraphicWalker keep their v1 contracts (in-memory only, no Save). The artifact path stays `attachments/<ticket-id>/a2ui-v1.json`. A2UI protocol remains 1.0. `sendDataModel` is false. Implementation commit `40a9b6c` (local only, not pushed). Tests: 95 passed (`pytest -q`). Example fictional tickets for GeoMap, interactive Gantt, and Mermaid exist on the local board (GitHub sync disabled); their figures are illustrative only, not official statistics. Sections 1–11 remain the v1 contract for v1 snapshots. Details are in §12.
 
 ## 1. Goals and non-goals
 
@@ -412,9 +412,9 @@ Markdown remains authoritative. Sync maps the new section like the other body se
 
 ## 10. Implementation plan
 
-v1 steps 1–4 are implemented on the local board (catalog, submit tool, board renderer, Superagent wiring). Official acceptance criteria remain for a human to check. Step 5 is superseded by the planned v2 enhancement in §12.
+v1 steps 1–4 are implemented on the local board (catalog, submit tool, board renderer, Superagent wiring). Official acceptance criteria remain for a human to check. Step 5 is superseded by the v2 enhancement in §12, which is implemented on the local board (not pushed).
 
-The original v1 plan, preserved for history. Do not start v2 work from the addendum alone; implement when asked (see §12.10).
+The original v1 plan, preserved for history.
 
 1. **Catalog and ticket model** — add `catalogs/kanban-viz/v1/catalog.json`, `Visualization` in `SECTION_ORDER` and `TEMPLATE.md`, parser helpers for the short metadata list.
 2. **Submit tool** — `ticket_submit_visualization` with schema validation, redaction, size limits, tests (valid GraphicWalker, unknown component, oversized payload, secret in a cell, skip path, resubmit does not clobber on validation failure).
@@ -428,9 +428,9 @@ The original v1 plan, preserved for history. Do not start v2 work from the adden
 - Which A2UI web host package and version to pin (`@a2ui/web_core` or successor).
 - Whether `attachment_paths()` should later recurse into subfolders (v1 avoids this by storing `a2ui-v1.json` as a flat file).
 
-## 12. Planned catalog enhancement (kanban-viz/v2)
+## 12. Catalog enhancement (kanban-viz/v2)
 
-**Status:** planned, not implemented. Do not start this work from the addendum alone; implement when asked.  
+**Status:** implemented on the local board (not pushed to the public repo). Implementation commit `40a9b6c`. Tests: 95 passed (`pytest -q`).  
 **Date:** 21 November 2026 (Hong Kong time)
 
 This section extends, and does not replace, the v1 contract in §1–11. Existing v1 snapshots remain valid and must keep rendering. Official acceptance criteria still stay unchecked until a human reviews them. GitHub Issues still do not render these widgets; the local board remains the renderer. Skip remains allowed when the work has no natural visual. Example or fixture figures must not be presented as official statistics.
@@ -443,7 +443,7 @@ The enhancement adds three capabilities:
 
 ### 12.1 Catalog versioning
 
-**Recommendation: mint `kanban-viz/v2` with a new `catalogId`.** Do not enrich the existing v1 catalog in place.
+**Decision: minted `kanban-viz/v2` with a new `catalogId`.** The existing v1 catalog was not enriched in place.
 
 | Field | Value |
 | --- | --- |
@@ -473,7 +473,7 @@ The worker still chooses. Superagent still does not pick the component at triage
 | `MermaidDiagram` | A process flow, sequence, state machine, ER model, or architecture/class diagram expressed as diagram source | The work is a data table, statistical chart, map, or project timeline (use the widgets above); or there is no natural diagram (skip) |
 | Basic `Text` (skip or summary) | A small code change or investigation with no natural visual | A dataset, plan, map, or diagram *is* the deliverable |
 
-**`GeoMap` vs `GraphicWalker`.** GraphicWalker’s explorer can include a map mark, and that remains valid for exploratory analysis. `GeoMap` is the first-class choice when the *primary* result is “this value by region” or “these points on a map.” Do not publish both as the primary widget; pick one. Do not treat GraphicWalker’s map mark as a substitute for `GeoMap` in the worker brief once v2 is enabled.
+**`GeoMap` vs `GraphicWalker`.** GraphicWalker’s explorer can include a map mark, and that remains valid for exploratory analysis. `GeoMap` is the first-class choice when the *primary* result is “this value by region” or “these points on a map.” Do not publish both as the primary widget; pick one. Do not treat GraphicWalker’s map mark as a substitute for `GeoMap` in the worker brief now that v2 is enabled.
 
 ### 12.3 Persistence model for interactive widgets
 
@@ -504,22 +504,22 @@ or `{ "revision", "component": "MermaidDiagram", "source": "..." }`.
 
 The server loads the published snapshot, confirms `component` matches the published primary widget, substitutes only the editable bound data, re-validates the full message list against A2UI v1.0 plus the snapshot’s `catalogId`, redacts, and overwrites `a2ui-v1.json`. It must **not** accept a new surface, a different widget type, arbitrary extra messages, HTML/CSS/JS, or remote URLs. Workers continue to publish or replace a whole snapshot only through `ticket_submit_visualization`.
 
-**Concurrency.** The client sends the `revision` it loaded (also acceptable as an `If-Match` hash). If the artifact on disk has a different hash — worker resubmit or another Save — the server returns `409` with the current revision and does not write. The drawer shows that a newer snapshot exists and asks the reviewer to discard local edits and reload, or to copy their changes elsewhere. No silent merge and no silent clobber.
+**Concurrency.** The client sends the SHA-256 `revision` it loaded (also acceptable as an `If-Match` hash). If the artifact on disk has a different hash — worker resubmit or another Save — the server returns `409` with the current revision and does not write. The drawer shows that a newer snapshot exists and asks the reviewer to discard local edits and reload, or to copy their changes elsewhere. No silent merge and no silent clobber.
 
-**Audit.** On success, append an Execution Log line such as `Visualization updated by reviewer: GanttChart` with a timestamp, update `# Visualization` with `updated_at` (status stays `published`), auto-commit tickets/attachments when that control-repo setting is enabled, and sync the short markdown plus artifact to GitHub as today. Revert remains an ordinary git revert of the ticket + `a2ui-v1.json` change.
+**Audit.** On success, append an Execution Log line such as `Visualization updated by reviewer: GanttChart` (or `MermaidDiagram`) with a timestamp. The invite-gated board session has no display name, so the log uses a generic “reviewer”. Update `# Visualization` with `updated_at` (status stays `published`; official acceptance criteria are not ticked), auto-commit tickets/attachments when that control-repo setting is enabled, and sync the short markdown plus artifact to GitHub as today. Revert remains an ordinary git revert of the ticket + `a2ui-v1.json` change.
 
 **Who can save.** Any authenticated invite-gated board session, the same audience that can already open the ticket. There is no anonymous write. The worker MCP tool is not this endpoint.
 
-### 12.4 Board auto-refresh (prerequisite)
+### 12.4 Board auto-refresh (implemented)
 
-The board poll (`tick()` every 10 seconds in `webui/static/index.html`) currently calls `openTicket(OPEN_ID, true)`, which tears down the visualization host and rewrites the drawer DOM. That already clears in-memory AgGrid sort/filter and GraphicWalker exploration, and it would make Gantt or Mermaid editing unusable.
+The board poll (`tick()` every 10 seconds in `webui/static/index.html`) previously called `openTicket(OPEN_ID, true)`, which tore down the visualization host and rewrote the drawer DOM. That cleared in-memory AgGrid sort/filter and GraphicWalker exploration, and would have made Gantt or Mermaid editing unusable.
 
-Required host behavior, implemented before or with the interactive widgets:
+As-built host behavior:
 
-1. The 10-second poll may refresh the board cards and, if needed, non-visualization drawer fields. It must **not** remount `#viz-root` when the open ticket’s visualization `revision` is unchanged.
-2. Keep a dirty flag while the in-memory copy differs from the committed snapshot. If the drawer is dirty, the poll must not tear down the host.
-3. If the committed revision changed while the drawer is dirty, show a banner: a newer published snapshot is available; Save is rejected with `409` until the reviewer discards and reloads, or otherwise deals with the conflict. Do not silently remount.
-4. If the revision changed and the drawer is clean, remount from the new snapshot.
+1. The 10-second poll refreshes the board cards and, if needed, non-visualization drawer fields. It does **not** remount `#viz-root` when the open ticket’s visualization `revision` is unchanged.
+2. A dirty flag is kept while the in-memory copy differs from the committed snapshot. Dirty in-memory state is kept; the poll does not tear down the host.
+3. If the committed revision changes while the drawer is dirty, a conflict banner is shown: a newer published snapshot is available; Save is rejected with `409` until the reviewer discards and reloads, or otherwise deals with the conflict. The host is not silently remounted.
+4. If the revision changed and the drawer is clean, the host remounts from the new snapshot.
 5. Closing the drawer or opening another ticket still tears down the previous `surfaceId` as in v1.
 
 This fix applies to v1 widgets as well (AgGrid / GraphicWalker), not only v2.
@@ -551,7 +551,9 @@ Marker row: `{ "lat": 22.3, "lon": 114.2, "label"?: "…", "value"?: 12.3, "regi
 
 Region identity, in order: ISO 3166-1 alpha-2 (`HK`); ISO 3166-1 alpha-3 (`HKG`), mapped through a first-party table; then a case-insensitive English name match against the vendored atlas. Unmatched or ambiguous rows appear in an **Unmapped** list beside the map. The host must not invent polygons or guess official statistics. Values come only from the worker’s ticket artifacts.
 
-**Renderer.** First-party wrapper around **Leaflet 1.9.x** loaded from a pinned jsDelivr CDN only when this widget is in the snapshot, consistent with today’s no-build static FastAPI board. Leaflet is BSD-2-Clause (OSI-permissive; no paid or Enterprise build). Country polygons are a **vendored** Natural Earth 110m admin-0 dataset (public domain / CC0) under `webui/static/viz/`, keyed for `countries-iso3166-1`. The renderer must not fetch GeoJSON, tile URLs, or other resources named in the snapshot. Optional raster basemap tiles (for example Carto Positron or OSM) may be used from a **host-pinned** tile endpoint with required attribution; if tiles fail, the choropleth still draws on the vendored land polygons. Popups and labels are plain text (escaped), never HTML.
+**Renderer.** First-party wrapper around **Leaflet 1.9.4** loaded from a pinned jsDelivr CDN only when this widget is in the snapshot, consistent with today’s no-build static FastAPI board. Leaflet is BSD-2-Clause (OSI-permissive; no paid or Enterprise build). Country polygons are a **vendored** Natural Earth 110m admin-0 dataset (public domain / CC0) at `webui/static/viz/atlas/countries-iso3166-1.geojson`, keyed for `countries-iso3166-1`. The renderer must not fetch GeoJSON, tile URLs, or other resources named in the snapshot. Optional raster basemap tiles use a **host-pinned** Carto Positron tile endpoint with required attribution; if tiles fail, the choropleth still draws on the vendored land polygons. Popups and labels are plain text (escaped), never HTML. Attribution is shown.
+
+**Atlas caveat.** Natural Earth 110m admin-0 has no polygons for Hong Kong, Macao, or Singapore. Those ISO codes appear in the Unmapped list; no boundaries were invented. ISO 3166-2 and Hong Kong district atlases were left out of this increment.
 
 **Limits and security.**
 
@@ -608,24 +610,23 @@ Each task: `id` (stable string, UAX #31-safe or a slug), `name`, `start`, `end` 
 
 **Allowlisted leading keywords:** `flowchart`, `graph`, `sequenceDiagram`, `classDiagram`, `stateDiagram`, `stateDiagram-v2`, `erDiagram`, `architecture-beta`. Reject Mermaid `gantt` (use `GanttChart`), `pie`, `xychart-beta`, `gitGraph`, `mindmap`, `quadrantChart`, `sankey`, `packet`, `radar`, and any other type not on the allowlist. Unknown or disallowed types fail validation and Save, and the host shows an error instead of rendering.
 
-**Renderer and safe Mermaid render.** First-party wrapper around **mermaid.js 11.x** (MIT) from a pinned CDN, loaded only when this widget is in the snapshot. No frontend build. Initialize with `securityLevel: "strict"`, `htmlLabels: false`, and `startOnLoad: false`. Do not enable click callbacks, `loose` security, or runtime `mermaid.initialize` values taken from the payload.
+**Renderer and safe Mermaid render.** First-party wrapper around **mermaid.js 11.17.2** (MIT; 11.x as specified, not 12.x) from a pinned CDN, loaded only when this widget is in the snapshot. No frontend build. Initialize with `securityLevel: "strict"`, `htmlLabels: false`, and `startOnLoad: false`. Do not enable click callbacks, `loose` security, or runtime `mermaid.initialize` values taken from the payload. `architecture-beta` is on the allowlist for this pinned version.
 
 Mermaid source is **text**, not a script-injection path. Before parse (submit, Save, and re-display):
 
-- Reject `%%{init …}%%` / frontmatter `config` that changes security, loads themes from URLs, or otherwise reconfigures the library.
-- Reject HTML tags, `javascript:`, `data:text/html`, `vbscript:`, and Mermaid `click` statements.
-- Reject remote includes, `@import`, and any URL the renderer would fetch.
+- Reject `%%{init}` / `%%{` directives, YAML frontmatter, `click` statements, HTML, and URLs (including remote includes, `@import`, and any URL the renderer would fetch).
+- Also reject `javascript:`, `data:text/html`, and `vbscript:`.
 - Maximum `source` length: **64 KiB** and 400 lines. This field must be exempt from the v1 4,096-character cell truncation so diagrams are not silently chopped; other strings still use the 4,096 cap.
 - A parse or render failure shows the error next to the editor and keeps the last good on-screen diagram when one exists. Do not execute recovered source that failed the checks above.
 
-The drawer shows the diagram and, when `editable` is true, a text editor. Re-display on an explicit Apply or a short debounce after the source passes the checks. Persistence follows §12.3 (in-memory until Save).
+The drawer shows a split editor + diagram when `editable` is true. Re-display on an explicit Apply or a 400ms debounce after the source passes the checks. Persistence follows §12.3 (in-memory until Save).
 
 ### 12.8 Superagent, ticket, and board wiring
 
 - **Triage** is unchanged in shape: Superagent adds `# Visualization` with `status: pending` and a requirement to publish or skip. It does not pick the component and does not add an official AC checkbox.
-- **Worker brief**, once the v2 host is enabled, includes the v2 `catalogId`, the updated `instructions` (the §12.2 choice table, including `GeoMap` vs `GraphicWalker`), and the submit-tool contract. Until then, briefs stay on v1.
-- **`ticket_submit_visualization`:** extend the allowed `component` values with `GeoMap` and `MermaidDiagram`. `GanttChart` remains valid. Validate against the catalog id actually declared in the snapshot (`kanban-viz/v1` or `v2`). Apply §12.5–12.7 rules for the new types. Skip with a reason remains allowed. Resubmit still overwrites the artifact only after validation succeeds.
-- **GET `/api/tickets/{id}/visualization`:** advertise both catalog ids in `supportedCatalogIds` once the host can render v2; include a `revision` hash so the drawer can implement §12.4 and §12.3. Widen the drawer as today; Mermaid’s editor and GeoMap should use the same ~880px drawer and a minimum height of about 360px (taller is fine for the editor split view).
+- **Worker brief.** Now that the v2 host is enabled, Superagent and worker briefs use the v2 `catalogId`, the updated `instructions` (the §12.2 choice table, including `GeoMap` vs `GraphicWalker`), and the submit-tool contract. Existing v1 snapshots stay on the v1 catalog id. Skip remains allowed.
+- **`ticket_submit_visualization`:** the allowed `component` values include `GeoMap` and `MermaidDiagram`. `GanttChart` remains valid. Validation is against the catalog id actually declared in the snapshot (`kanban-viz/v1` or `v2`). §12.5–12.7 rules apply for the new types. Skip with a reason remains allowed. Resubmit still overwrites the artifact only after validation succeeds. Workers still publish a whole snapshot only through this tool, not through the Save API.
+- **GET `/api/tickets/{id}/visualization`:** advertises the basic catalog plus the v1 and v2 kanban-viz catalog ids in `supportedCatalogIds`, and a SHA-256 `revision` of the artifact so the drawer can implement §12.4 and §12.3. Widen the drawer as today; Mermaid’s editor and GeoMap use the same ~880px drawer and a minimum height of about 360px (taller is fine for the editor split view).
 - **PUT Save** as in §12.3. v1’s “do not expose a write-back endpoint” remains true for v1 snapshots and for `AgGrid` / `GraphicWalker` / `GeoMap`.
 - **GitHub** still syncs only the short markdown section and the artifact file. The issue page does not render maps, Gantt editors, or Mermaid.
 
@@ -639,21 +640,26 @@ All of §8 still applies: no raw HTML/CSS/JS from agents, validate before write 
 - Save and submit share validation and redaction. Failed writes do not clobber a good artifact.
 - Health checks and this enhancement must not introduce a paid dependency. Allowed libraries are OSS / Community builds: Leaflet (BSD-2-Clause), mermaid.js (MIT), existing AG Grid Community (MIT), GraphicWalker (Apache-2.0), first-party Gantt and map wrapper (MIT, this repo), vendored Natural Earth (public domain).
 
-### 12.10 Implementation sequence
+### 12.10 Implementation sequence (completed on the local board)
 
-Do not start this work from the addendum alone; implement when asked.
+The sequence below was implemented on the local FastAPI board in commit `40a9b6c` (local only, not pushed). Tests: 95 passed (`pytest -q`). It has not been pushed to the public repo.
 
 1. **Drawer refresh fix (§12.4)** — stop remounting an unchanged or dirty visualization host. This also repairs in-memory AgGrid / GraphicWalker state.
-2. **v2 catalog and validation** — add `catalogs/kanban-viz/v2/catalog.json`, extend submit-tool allowed types and Mermaid/`GeoMap` limits (including the 64 KiB `source` cap), advertise both catalog ids.
-3. **`GeoMap` host** — Leaflet pin, vendored ISO country atlas, choropleth and markers, unmapped list, attribution, tests (valid ISO codes, unmatched region, rejected custom GeoJSON / payload URL).
-4. **Shared Save path + dirty/conflict UX** — `PUT` with revision, Execution Log, no official-AC change, 409 on mismatch, tests for clobber and redaction.
-5. **`MermaidDiagram` host** — safe mermaid render, allowlist, editor, re-display, Save; tests for rejected `click` / `init` / HTML and for a valid flowchart round-trip.
-6. **Interactive `GanttChart`** — drag/resize, inspector, add/rename/delete, dependency and cycle checks, re-display, same Save path; tests for cycle rejection and conflict.
-7. **Superagent / worker briefs** — switch new tickets to the v2 catalog instructions once the host is in place. Leave existing v1 snapshots on v1.
+2. **v2 catalog and validation** — add `catalogs/kanban-viz/v2/catalog.json`, extend submit-tool allowed types and Mermaid/`GeoMap` limits (including the 64 KiB `source` cap), advertise the basic catalog plus the v1 and v2 kanban-viz catalog ids.
+3. **`GeoMap` host** — Leaflet 1.9.4, vendored ISO country atlas, choropleth and markers, unmapped list, attribution, tests (valid ISO codes, unmatched region, rejected custom GeoJSON / payload URL).
+4. **Shared Save path + dirty/conflict UX** — `PUT` with revision (also `If-Match`), Execution Log, no official-AC change, 409 on mismatch, tests for clobber and redaction.
+5. **`MermaidDiagram` host** — mermaid.js 11.17.2, safe mermaid render, allowlist, editor, re-display, Save; tests for rejected `click` / `init` / HTML and for a valid flowchart round-trip.
+6. **Interactive `GanttChart`** — drag/resize, inspector, add/rename/delete, dependency and cycle checks, re-display, same Save path; tests for cycle rejection and conflict. v1 Gantt snapshots stay read-only.
+7. **Superagent / worker briefs** — new tickets use the v2 catalog instructions now that the host is in place. Existing v1 snapshots stay on v1.
 
-### 12.11 Open points to settle at implementation time
+### 12.11 Open points
 
-- Exact Leaflet and mermaid.js patch versions to pin (use current OSS releases on the implementation date).
-- Whether a later v2.1 atlas for ISO 3166-2 or Hong Kong districts is justified by real tickets.
-- Whether `architecture-beta` is stable enough in the pinned mermaid.js; if not, drop it from the allowlist and use `flowchart` / `classDiagram` instead.
-- Whether reviewer identity on the invite-gated board is rich enough to record a display name in the Execution Log, or only a generic “reviewer” plus timestamp.
+**Resolved at implementation.**
+
+- Pinned library versions: Leaflet 1.9.4 (jsDelivr) and mermaid.js 11.17.2 (11.x as specified, not 12.x).
+- `architecture-beta` is included on the allowlist for mermaid.js 11.17.2.
+- Reviewer identity on the invite-gated board is not rich enough for a display name; the Execution Log records a generic “reviewer” plus a timestamp.
+
+**Remaining follow-on.**
+
+- Whether a later v2.1 atlas for ISO 3166-2 or Hong Kong districts is justified by real tickets. Subnational atlases were left out of this increment. Natural Earth 110m admin-0 has no polygons for Hong Kong, Macao, or Singapore; those codes are Unmapped, and no boundaries were invented.
