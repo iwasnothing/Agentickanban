@@ -65,5 +65,9 @@ Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong 
 - Acceptance criteria: 6 concrete unchecked checkboxes covering data completeness, no invented values, monthly aggregates, event identification, report quality, and visualization publication
 - Intended assignee: bot-001 (already assigned, triage score 0).
 
+## Triage (superagent)
+- Assigned to bot-001: highest score 2 (hits: api)
+- Moved to to-do
+
 # Final Review
 - (filled when done)
