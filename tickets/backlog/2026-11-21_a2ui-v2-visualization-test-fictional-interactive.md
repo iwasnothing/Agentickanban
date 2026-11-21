@@ -24,13 +24,21 @@ Local board test of the kanban-viz/v2 GanttChart widget. All figures and names a
 - [ ] (to be defined)
 
 # Attachments
-- (none)
+- attachments/2026-11-21_a2ui-v2-visualization-test-fictional-interactive/a2ui-v1.json
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: published
+- component: GanttChart
+- reason: Illustrative project-planning Gantt of a fictional sprint; reviewers may edit and Save.
+- catalog_id: https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json
+- protocol_version: 1.0
+- surface_id: viz_2026_11_21_a2ui_v2_visualization_test_fictional_interactive_final
+- artifact: attachments/2026-11-21_a2ui-v2-visualization-test-fictional-interactive/a2ui-v1.json
+- published_at: 2026-11-21
 
 # Execution Log
+## Visualization
+- Visualization published: GanttChart
 
 # Final Review
 - (filled when done)

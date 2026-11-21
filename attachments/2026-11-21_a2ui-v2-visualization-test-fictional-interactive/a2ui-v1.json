@@ -1,0 +1,92 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_2026_11_21_a2ui_v2_visualization_test_fictional_interactive_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "chart"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Illustrative example data only — not official statistics or a real project.",
+          "variant": "caption"
+        },
+        {
+          "id": "chart",
+          "component": "GanttChart",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json",
+          "title": "Illustrative Meadowlight Notes sprint (fixture plan, not a real project)",
+          "tasks": {
+            "@path": "/tasks"
+          },
+          "editable": true,
+          "allowAddTasks": true
+        }
+      ],
+      "dataModel": {
+        "tasks": [
+          {
+            "id": "brief",
+            "name": "Write brief",
+            "start": "2026-12-01",
+            "end": "2026-12-03",
+            "progress": 100,
+            "dependsOn": [],
+            "owner": "Alex"
+          },
+          {
+            "id": "design",
+            "name": "Design review",
+            "start": "2026-12-04",
+            "end": "2026-12-06",
+            "progress": 40,
+            "dependsOn": [
+              "brief"
+            ],
+            "owner": "Blair"
+          },
+          {
+            "id": "build",
+            "name": "Implement",
+            "start": "2026-12-07",
+            "end": "2026-12-12",
+            "progress": 10,
+            "dependsOn": [
+              "design"
+            ],
+            "owner": "Chris"
+          },
+          {
+            "id": "test",
+            "name": "Verify",
+            "start": "2026-12-13",
+            "end": "2026-12-15",
+            "progress": 0,
+            "dependsOn": [
+              "build"
+            ]
+          },
+          {
+            "id": "ship",
+            "name": "Ship",
+            "start": "2026-12-16",
+            "end": "2026-12-16",
+            "milestone": true,
+            "dependsOn": [
+              "test"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
