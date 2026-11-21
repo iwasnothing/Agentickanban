@@ -598,3 +598,22 @@ def test_redaction_applied_on_save(control):
     assert any("secret" in e.lower() for e in secret["errors"])
     original = (control["root"] / pub["artifact"]).read_text(encoding="utf-8")
     assert "sk-or-v1-" not in original
+
+
+
+def test_graphic_walker_host_applies_catalog_chart_via_normalize():
+    """Regression: a catalog `chart` must be passed as GraphicWalker `chart[]`,
+    not as a Vega-Lite object on the deprecated `spec` prop (that opens blank).
+    """
+    src = (ROOT / "webui/static/viz/kanban-viz-host.js").read_text(encoding="utf-8")
+    css = (ROOT / "webui/static/viz/kanban-viz-host.css").read_text(encoding="utf-8")
+    board = (ROOT / "webui/static/index.html").read_text(encoding="utf-8")
+    assert "function startingTerseSpec" in src
+    assert "normalize(terse, mapped)" in src
+    assert "defaultUIConfig" in src
+    assert "autoViz" in src
+    assert "expanded: false" in src
+    assert "spec: startingSpec" not in src
+    assert "min-height:640px" in css.replace(" ", "")
+    assert "wide-walker" in board
+    assert "1280px" in board

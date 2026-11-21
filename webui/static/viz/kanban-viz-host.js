@@ -659,17 +659,68 @@ function mapGwFields(fields) {
   });
 }
 
-function startingSpec(chart, fields) {
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}(?:[T\s].*)?$/;
+const GW_MARKS = { bar: "bar", line: "line", area: "area", point: "point", arc: "arc", rect: "rect", map: "choropleth" };
+
+function looksLikeIsoDate(v) {
+  return typeof v === "string" && ISO_DATE_RE.test(v);
+}
+
+/** If a field is still nominal/ordinal but values are ISO dates, treat it as temporal. */
+function promoteTemporalFields(fields, data, chart) {
+  const prefer = new Set();
+  if (chart && chart.x) prefer.add(chart.x);
+  return (fields || []).map((f) => {
+    if (!f || f.semanticType === "temporal" || f.semanticType === "quantitative") return f;
+    const name = f.fid || f.name;
+    if (!prefer.has(name) && String(name).toLowerCase() !== "date") return f;
+    const samples = (data || []).map((r) => r && r[name]).filter((v) => v != null).slice(0, 24);
+    if (!samples.length || !samples.every(looksLikeIsoDate)) return f;
+    return Object.assign({}, f, { semanticType: "temporal", analyticType: "dimension" });
+  });
+}
+
+/**
+ * Catalog `chart` ({mark, x, y, color, size, aggregation}) as GraphicWalker 0.6
+ * TerseSpec. The deprecated `spec` prop is a different {position, geomType}
+ * shape; a Vega-Lite {mark, encoding} object passed as `spec` is ignored and
+ * the explorer opens blank.
+ */
+function startingTerseSpec(chart) {
   if (!chart || !chart.mark) return undefined;
+  const geom = GW_MARKS[chart.mark] || chart.mark;
+  const agg = (chart.aggregation && chart.aggregation !== "none") ? chart.aggregation : null;
+  const spec = {
+    mark: geom,
+    name: "Chart 1",
+    aggregate: !!agg,
+    layout: { size: { mode: "full", width: 0, height: 0 } },
+  };
+  if (chart.x) spec.x = chart.x;
+  if (chart.y) spec.y = agg ? { field: chart.y, aggregate: agg } : chart.y;
+  if (chart.color) spec.color = chart.color;
+  if (chart.size) spec.size = chart.size;
+  if (geom === "choropleth" || geom === "poi") {
+    spec.config = { coordSystem: "geographic" };
+  }
+  return spec;
+}
+
+function vlSpecFromChart(chart, fields) {
+  if (!chart || !chart.mark) return undefined;
+  const typeOf = (name, fallback) => {
+    const f = (fields || []).find((x) => (x.name || x.fid) === name) || {};
+    return f.semanticType || fallback;
+  };
   const encoding = {};
-  if (chart.x) encoding.x = { field: chart.x, type: (fields.find((f) => (f.name || f.fid) === chart.x) || {}).semanticType || "nominal" };
+  if (chart.x) encoding.x = { field: chart.x, type: typeOf(chart.x, "nominal") };
   if (chart.y) {
-    encoding.y = { field: chart.y, type: (fields.find((f) => (f.name || f.fid) === chart.y) || {}).semanticType || "quantitative" };
+    encoding.y = { field: chart.y, type: typeOf(chart.y, "quantitative") };
     if (chart.aggregation && chart.aggregation !== "none") encoding.y.aggregate = chart.aggregation;
   }
-  if (chart.color) encoding.color = { field: chart.color };
-  if (chart.size) encoding.size = { field: chart.size };
-  return { mark: chart.mark === "map" ? "geoshape" : chart.mark, encoding };
+  if (chart.color) encoding.color = { field: chart.color, type: typeOf(chart.color, "nominal") };
+  if (chart.size) encoding.size = { field: chart.size, type: typeOf(chart.size, "quantitative") };
+  return { mark: GW_MARKS[chart.mark] || chart.mark, encoding };
 }
 
 async function renderGraphicWalker(comp, model, mount, teardowns, root) {
@@ -688,22 +739,43 @@ async function renderGraphicWalker(comp, model, mount, teardowns, root) {
   } else {
     fields = deepcopy(fields);
   }
-  const mapped = mapGwFields(fields);
-  const host = el("div", { class: "kviz-walker" });
+  const mapped = promoteTemporalFields(mapGwFields(fields), data, comp.chart);
+  const terse = startingTerseSpec(comp.chart);
+  const host = el("div", { class: "kviz-walker" + (terse ? " has-spec" : "") });
   mount.appendChild(host);
+  if (ctxRoot) ctxRoot.classList.add("has-walker");
   try {
     const mod = await import(PINNED.graphicWalker);
     const embed = mod.embedGraphicWalker || mod.default?.embedGraphicWalker;
     if (!embed) throw new Error("embedGraphicWalker not found");
-    const api = embed(host, {
+    const embedOpts = {
       data,
       dataSource: data,
       fields: mapped,
       rawFields: mapped,
-      spec: startingSpec(comp.chart, mapped),
       appearance: "light",
       vizThemeConfig: "vega",
-    });
+      defaultTab: "visualization",
+      hideChartNav: !!terse,
+      defaultUIConfig: { panels: { autoViz: { expanded: false } } },
+      defaultConfig: { layout: { size: { mode: "full", width: 0, height: 0 } } },
+    };
+    if (terse) {
+      const normalize = mod.normalize || mod.default?.normalize;
+      try {
+        if (typeof normalize === "function") {
+          embedOpts.chart = [normalize(terse, mapped)];
+        }
+      } catch (_) {
+        embedOpts.chart = undefined;
+      }
+      if (!embedOpts.chart) {
+        // vlSpec is the supported Vega-Lite entry; do not use the deprecated `spec` prop.
+        const vl = vlSpecFromChart(comp.chart, mapped);
+        if (vl) embedOpts.vlSpec = vl;
+      }
+    }
+    const api = embed(host, embedOpts);
     const onInteract = () => { markDirty(ctxRoot); host.removeEventListener("pointerdown", onInteract); host.removeEventListener("change", onInteract, true); };
     host.addEventListener("pointerdown", onInteract);
     host.addEventListener("change", onInteract, true);

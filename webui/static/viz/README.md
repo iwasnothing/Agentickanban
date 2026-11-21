@@ -22,6 +22,8 @@ The host JS and CSS in this folder are committed and served from `/static/viz/` 
 
 After importing AG Grid Community, the host registers `AllCommunityModule` once with `ModuleRegistry.registerModules` before `createGrid`. That is required for the 33+/36 ESM build; without it, header filter menus do not appear. Catalog column `type` values (`text`, `number`, `date`) are mapped to the matching community text, number, or date filter.
 
+A published GraphicWalker `chart` (`mark`, `x`, `y`, `color`, `size`, `aggregation`) is converted to GraphicWalker 0.6 TerseSpec and passed as `chart: [normalize(...)]` so the starting view is drawn on load. The deprecated `spec` prop is a different shape and must not receive a Vega-Lite `{mark, encoding}` object — that leaves the explorer blank. Auto Viz starts collapsed (`defaultUIConfig.panels.autoViz.expanded: false`); reviewers can still expand it and use Field List / Filters. The ticket drawer widens to 1280px for GraphicWalker so the plot area stays readable.
+
 The renderer does not follow URLs from the snapshot payload. Reviewer edits in GraphicWalker or an editable AgGrid stay in an in-memory copy; reloading the ticket restores the committed snapshot.
 
 There is no `node_modules` or frontend build step for v1. If you later vendor the libraries, add a `webui/viz/` package and a documented esbuild step, keep `node_modules/` gitignored, and point the import map at the local bundle.
