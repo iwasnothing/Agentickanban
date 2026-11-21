@@ -1,0 +1,170 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_2026_11_21_a2ui_v1_visualization_test_fictional_task_table_aggrid_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "grid"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Illustrative Cedarlane Workshop sprint board (example fixture data only, not a real project)"
+        },
+        {
+          "id": "grid",
+          "component": "AgGrid",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json",
+          "columnDefs": {
+            "@path": "/columnDefs"
+          },
+          "rowData": {
+            "@path": "/rows"
+          },
+          "editable": false,
+          "pageSize": 15
+        }
+      ],
+      "dataModel": {
+        "columnDefs": [
+          {
+            "field": "task",
+            "headerName": "Task",
+            "type": "text"
+          },
+          {
+            "field": "owner",
+            "headerName": "Owner",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "headerName": "Status",
+            "type": "text"
+          },
+          {
+            "field": "priority",
+            "headerName": "Priority",
+            "type": "text"
+          },
+          {
+            "field": "due_date",
+            "headerName": "Due date",
+            "type": "date"
+          },
+          {
+            "field": "story_points",
+            "headerName": "Story points",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          {
+            "task": "Draft workshop intake form (example)",
+            "owner": "Mira Chen",
+            "status": "Done",
+            "priority": "Medium",
+            "due_date": "2026-12-02",
+            "story_points": 3
+          },
+          {
+            "task": "Design session room calendar (example)",
+            "owner": "Omar Reyes",
+            "status": "In progress",
+            "priority": "High",
+            "due_date": "2026-12-05",
+            "story_points": 8
+          },
+          {
+            "task": "Add waitlist for overbooked studios (example)",
+            "owner": "Priya Nair",
+            "status": "To do",
+            "priority": "High",
+            "due_date": "2026-12-09",
+            "story_points": 5
+          },
+          {
+            "task": "Write facilitator briefing notes (example)",
+            "owner": "Jonah Hale",
+            "status": "In review",
+            "priority": "Low",
+            "due_date": "2026-12-04",
+            "story_points": 2
+          },
+          {
+            "task": "Build attendee check-in kiosk (example)",
+            "owner": "Elise Voss",
+            "status": "In progress",
+            "priority": "Critical",
+            "due_date": "2026-12-07",
+            "story_points": 13
+          },
+          {
+            "task": "Fix double-booking on shared rooms (example)",
+            "owner": "Omar Reyes",
+            "status": "Blocked",
+            "priority": "Critical",
+            "due_date": "2026-12-03",
+            "story_points": 5
+          },
+          {
+            "task": "Export attendance CSV for hosts (example)",
+            "owner": "Mira Chen",
+            "status": "To do",
+            "priority": "Medium",
+            "due_date": "2026-12-11",
+            "story_points": 3
+          },
+          {
+            "task": "Record sample orientation video (example)",
+            "owner": "Priya Nair",
+            "status": "Done",
+            "priority": "Low",
+            "due_date": "2026-12-01",
+            "story_points": 2
+          },
+          {
+            "task": "Wire payment hold for deposits (example)",
+            "owner": "Elise Voss",
+            "status": "To do",
+            "priority": "High",
+            "due_date": "2026-12-14",
+            "story_points": 8
+          },
+          {
+            "task": "QA mobile schedule on small screens (example)",
+            "owner": "Jonah Hale",
+            "status": "In progress",
+            "priority": "Medium",
+            "due_date": "2026-12-08",
+            "story_points": 5
+          },
+          {
+            "task": "Prep weekend overflow staffing plan (example)",
+            "owner": "Mira Chen",
+            "status": "Blocked",
+            "priority": "High",
+            "due_date": "2026-12-06",
+            "story_points": 3
+          },
+          {
+            "task": "Publish example end-of-sprint recap (example)",
+            "owner": "Omar Reyes",
+            "status": "To do",
+            "priority": "Low",
+            "due_date": "2026-12-16",
+            "story_points": 1
+          }
+        ]
+      }
+    }
+  }
+]

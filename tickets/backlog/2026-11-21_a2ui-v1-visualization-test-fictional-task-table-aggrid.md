@@ -27,13 +27,21 @@ This is an A2UI v1 board-visualization test ticket, not a real project assignmen
 - [ ] (to be defined)
 
 # Attachments
-- (none)
+- attachments/2026-11-21_a2ui-v1-visualization-test-fictional-task-table-aggrid/a2ui-v1.json
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: published
+- component: AgGrid
+- reason: Illustrative AgGrid of an example Cedarlane Workshop sprint (fixture table only, not a real project) so reviewers can filter and sort columns.
+- catalog_id: https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json
+- protocol_version: 1.0
+- surface_id: viz_2026_11_21_a2ui_v1_visualization_test_fictional_task_table_aggrid_final
+- artifact: attachments/2026-11-21_a2ui-v1-visualization-test-fictional-task-table-aggrid/a2ui-v1.json
+- published_at: 2026-11-21
 
 # Execution Log
+## Visualization
+- Visualization published: AgGrid
 
 # Final Review
 - (filled when done)
