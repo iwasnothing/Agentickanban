@@ -1,7 +1,7 @@
 ---
 id: 2026-11-21_analyse-the-daily-temperatures-and-humidity-of-h
 title: Analyse the daily Temperatures and humidity of Hong Kong in 2026, and give insight
-status: backlog
+status: to-do
 assignee_bot: bot-001
 github_issue: 12
 github_project_item_id: PVTI_lAHOAlPnVM4BrZECzhKt1Ak
