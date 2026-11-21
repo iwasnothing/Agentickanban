@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json",
+  "catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Agentic Kanban final-work visualization catalog v2",
+  "instructions": "Use this catalog only for the ticket's final-work snapshot. Pick exactly one primary widget: AgGrid for structured tables and statuses; GraphicWalker for exploratory charts and aggregations (including a map as one of several views the reviewer may pivot among); GeoMap when the primary result is geographic distribution (choropleth by region or markers at coordinates) \u2014 do not treat GraphicWalker's map mark as a substitute for GeoMap; GanttChart for project plans and schedules the reviewer may adjust; MermaidDiagram for process-flow, sequence, state, ER, class, or architecture diagrams expressed as Mermaid source text. Bind data with @path into the surface data model; do not embed raw HTML, CSS, or scripts, custom GeoJSON, or resource URLs. If the work has no natural visual, skip the visualization and give a reason instead of forcing a chart. AgGrid, GraphicWalker, and GeoMap exploration (including pan/zoom) stay on an in-memory copy and must not change the ticket. For GanttChart and MermaidDiagram, reviewer edits also start on an in-memory copy; only an explicit Save on the board writes the bound data back to the artifact. Do not present illustrative or fixture data as official statistics.",
+  "components": {
+    "AgGrid": {
+      "type": "object",
+      "description": "Structured task tables, schedules, statuses, and row-oriented results.",
+      "properties": {
+        "component": {
+          "const": "AgGrid"
+        },
+        "columnDefs": {
+          "description": "Column definitions, or a binding to /columnDefs.",
+          "oneOf": [
+            {
+              "$ref": "common_types.json#/$defs/DynamicValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string"
+                  },
+                  "headerName": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "number",
+                      "date",
+                      "boolean"
+                    ]
+                  }
+                },
+                "required": [
+                  "field"
+                ]
+              }
+            }
+          ]
+        },
+        "rowData": {
+          "description": "Binding to an array of row objects, typically {\"@path\": \"/rows\"}.",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "If true, the reviewer may edit a local copy only. Edits never write back to the ticket or files. Default false."
+        },
+        "pageSize": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "component",
+        "rowData"
+      ]
+    },
+    "GraphicWalker": {
+      "type": "object",
+      "description": "Exploratory data analysis, aggregations, charts, and maps.",
+      "properties": {
+        "component": {
+          "const": "GraphicWalker"
+        },
+        "data": {
+          "description": "Binding to an array of row objects, typically {\"@path\": \"/rows\"}.",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "fields": {
+          "description": "Optional field metadata, or a binding to /fields.",
+          "oneOf": [
+            {
+              "$ref": "common_types.json#/$defs/DynamicValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "nominal",
+                      "ordinal",
+                      "quantitative",
+                      "temporal"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "type"
+                ]
+              }
+            }
+          ]
+        },
+        "chart": {
+          "description": "Optional starting view so the reviewer does not land on a blank explorer.",
+          "type": "object",
+          "properties": {
+            "mark": {
+              "type": "string",
+              "enum": [
+                "bar",
+                "line",
+                "area",
+                "point",
+                "arc",
+                "rect",
+                "map"
+              ]
+            },
+            "x": {
+              "type": "string"
+            },
+            "y": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            },
+            "size": {
+              "type": "string"
+            },
+            "aggregation": {
+              "type": "string",
+              "enum": [
+                "sum",
+                "mean",
+                "median",
+                "count",
+                "min",
+                "max",
+                "none"
+              ]
+            }
+          }
+        }
+      },
+      "required": [
+        "component",
+        "data"
+      ]
+    },
+    "GanttChart": {
+      "type": "object",
+      "description": "Timelines, start/end bars, milestones, and dependencies. In v2 the reviewer may edit the plan on an in-memory copy and Save it back to the ticket artifact.",
+      "properties": {
+        "component": {
+          "const": "GanttChart"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "tasks": {
+          "description": "Binding to /tasks. Each task: id (UAX #31-safe or slug), name, start, end (ISO-8601 dates), optional milestone (boolean), dependsOn (array of ids), progress (0-100), optional owner, notes. Milestones use start (and end equal to start if present).",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "If true, the reviewer may edit the in-memory plan (drag/resize, inspector, add/rename/delete). Default true in v2. Edits are not written until an explicit Save. v1 snapshots ignore this flag and stay read-only."
+        },
+        "allowAddTasks": {
+          "type": "boolean",
+          "description": "Allow add/delete. Default true when editable is true."
+        }
+      },
+      "required": [
+        "component",
+        "tasks"
+      ]
+    },
+    "GeoMap": {
+      "type": "object",
+      "description": "Geographical distribution: choropleth by ISO 3166-1 region and/or markers at WGS84 coordinates. First-class choice when the primary result is regional or location data.",
+      "properties": {
+        "component": {
+          "const": "GeoMap"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "caption": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "choropleth",
+            "markers",
+            "both"
+          ],
+          "description": "How to draw the bound data."
+        },
+        "atlas": {
+          "type": "string",
+          "enum": [
+            "countries-iso3166-1"
+          ],
+          "description": "Region boundary set. v2 increment-1 supports only countries-iso3166-1 (vendored Natural Earth 110m admin-0)."
+        },
+        "regions": {
+          "description": "Binding to /regions. Each row: regionCode (ISO 3166-1 alpha-2 or alpha-3), value, optional regionName, label.",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "points": {
+          "description": "Binding to /points. Each row: lat, lon (WGS84), optional label, value, regionCode.",
+          "$ref": "common_types.json#/$defs/DynamicValue"
+        },
+        "valueLegend": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "colorScheme": {
+          "type": "string",
+          "enum": [
+            "blues",
+            "oranges",
+            "purples",
+            "greens",
+            "reds",
+            "viridis"
+          ],
+          "description": "Named first-party scale only; no CSS or color arrays from the payload."
+        }
+      },
+      "required": [
+        "component",
+        "mode"
+      ]
+    },
+    "MermaidDiagram": {
+      "type": "object",
+      "description": "Process-flow or architecture diagram from Mermaid source text. The reviewer may edit the wording and re-display, then Save.",
+      "properties": {
+        "component": {
+          "const": "MermaidDiagram"
+        },
+        "title": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "source": {
+          "description": "Mermaid source text only, or a binding typically {\"@path\": \"/source\"}. Maximum 64 KiB and 400 lines.",
+          "$ref": "common_types.json#/$defs/DynamicString"
+        },
+        "diagramType": {
+          "type": "string",
+          "enum": [
+            "flowchart",
+            "graph",
+            "sequenceDiagram",
+            "classDiagram",
+            "stateDiagram",
+            "stateDiagram-v2",
+            "erDiagram",
+            "architecture-beta"
+          ],
+          "description": "Optional hint. The host still parses the source; a mismatch is a warning, not a bypass of the allowlist."
+        },
+        "editable": {
+          "type": "boolean",
+          "description": "Show the source editor. Default true."
+        }
+      },
+      "required": [
+        "component",
+        "source"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/AgGrid"
+        },
+        {
+          "$ref": "#/components/GraphicWalker"
+        },
+        {
+          "$ref": "#/components/GanttChart"
+        },
+        {
+          "$ref": "#/components/GeoMap"
+        },
+        {
+          "$ref": "#/components/MermaidDiagram"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    }
+  }
+}

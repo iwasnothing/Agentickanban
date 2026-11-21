@@ -80,6 +80,16 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .viz-note{font-size:13px;color:var(--sub);line-height:1.5}
 .viz-note.err{color:var(--red)}
 .viz-reason{font-size:12px;color:var(--sub);margin:0 0 8px}
+.viz-banner{font-size:13px;background:#fff7e6;border:1px solid #ffe0a3;color:#172b4d;border-radius:4px;padding:8px 10px;margin:0 0 8px;line-height:1.4}
+.viz-banner.err{background:#ffebe6;border-color:#ffbdad;color:#de350b}
+.viz-toolbar{display:flex;gap:8px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+.viz-toolbar[hidden]{display:none}
+.viz-toolbar button{border:1px solid #dfe1e6;background:#fff;border-radius:3px;padding:4px 10px;cursor:pointer;font-size:12px;color:#172b4d}
+.viz-toolbar button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.viz-toolbar button:disabled{opacity:.5;cursor:not-allowed}
+.viz-save-status{font-size:12px;color:var(--sub)}
+#drawer-fields{min-width:0}
+
 .dh{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line)}
 .dh .x{margin-left:auto;font-size:20px;background:none;border:0;cursor:pointer;color:var(--sub);width:32px;height:32px;border-radius:3px}.dh .x:hover{background:#ebecf0}
 .db{flex:1;overflow:auto;padding:18px 20px 30px;display:grid;grid-template-columns:1fr 200px;gap:24px}
@@ -222,30 +232,64 @@ $('#board').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)
 document.querySelectorAll('.toolbar .btn').forEach(x=>x.onclick=()=>{FILTER=x.dataset.f;render()});
 $('#q').oninput=render;
 
+
+let VIZ_STATE={ticketId:null,revision:null,dirty:false,conflict:false};
+
+function vizHost(){return window.KanbanViz||null}
+
 async function teardownViz(){
   const root=$('#viz-root');
-  if(window.KanbanViz&&window.KanbanViz.teardownVisualization&&root){
-    try{window.KanbanViz.teardownVisualization(root)}catch(e){}
+  if(vizHost()&&vizHost().teardownVisualization&&root){
+    try{vizHost().teardownVisualization(root)}catch(e){}
   }
+  VIZ_STATE={ticketId:null,revision:null,dirty:false,conflict:false};
 }
-async function openTicket(id,quiet){
-  await teardownViz();
-  OPEN_ID=id;const r=await api('/api/tickets/'+encodeURIComponent(id));if(!r.ok){if(!quiet)toast('Could not load ticket','err');return}
-  const d=await r.json(),m=d.meta||{},bot=(BOARD.bots||[]).find(x=>x.id===m.assignee_bot);
-  const vs=d.visualization||{};
-  const published=vs.status==='published';
-  $('#drawer').classList.toggle('wide',published);
-  $('#dh').innerHTML=`<span class="ty">✓</span><span class="small"><b>${esc(d.key)}</b> · ${esc(d.id)}</span>${d.github_url?`<a class="small" target="_blank" rel="noopener" href="${esc(d.github_url)}">Open GitHub issue #${esc(m.github_issue)} ↗</a>`:''}<button class="x" id="dx" aria-label="Close">×</button>`;
+
+function vizBannerHtml(kind,text){
+  return text?`<div class="viz-banner ${kind||''}" id="viz-banner">${esc(text)}</div>`:'<div id="viz-banner" hidden></div>';
+}
+
+function setVizBanner(text,kind){
+  const b=$('#viz-banner');
+  if(!b)return;
+  if(!text){b.hidden=true;b.textContent='';b.className='viz-banner';return}
+  b.hidden=false;b.textContent=text;b.className='viz-banner '+(kind||'');
+}
+
+function setVizToolbarVisible(on){
+  const tb=$('#viz-toolbar');
+  if(tb)tb.hidden=!on;
+}
+
+function onVizDirty(dirty){
+  VIZ_STATE.dirty=!!dirty;
+  const st=$('#viz-save-status');
+  if(st)st.textContent=VIZ_STATE.conflict?'Newer snapshot available — discard to reload.':(VIZ_STATE.dirty?'Unsaved changes':'');
+  const save=$('#viz-save');
+  if(save)save.disabled=!!VIZ_STATE.conflict||!VIZ_STATE.dirty;
+}
+
+function renderVizChrome(vs,published){
+  let vizNote='<div class="viz-note" id="viz-note">No visualization yet.</div>';
+  if(vs.status==='skipped'){vizNote=`<div class="viz-note" id="viz-note">Skipped: ${esc(vs.skip_reason||'no natural visual')}</div>`}
+  else if(vs.status==='invalid'){vizNote=`<div class="viz-note err" id="viz-note">The snapshot failed validation.${vs.error?' '+esc(vs.error):''}</div>`}
+  else if(vs.status==='pending'||vs.status==='missing'||!vs.status){vizNote='<div class="viz-note" id="viz-note">No visualization yet.</div>'}
+  else if(published){vizNote=vs.reason?`<div class="viz-reason" id="viz-note">${esc(vs.component||'')}${vs.component?': ':''}${esc(vs.reason)}</div>`:'<div id="viz-note"></div>'}
+  const banner=vizBannerHtml('', '');
+  const toolbar=`<div class="viz-toolbar" id="viz-toolbar" hidden>
+    <button type="button" class="primary" id="viz-save" disabled>Save</button>
+    <button type="button" id="viz-discard">Discard</button>
+    <span class="viz-save-status" id="viz-save-status"></span>
+  </div>`;
+  return `${vizNote}${banner}${toolbar}`;
+}
+
+function renderDrawerFields(d){
+  const m=d.meta||{},bot=(BOARD&&BOARD.bots||[]).find(x=>x.id===m.assignee_bot);
   const ac=(d.acceptance_criteria||[]).map(a=>`<div class="chk ${a.done?'on':''}"><span class="box">${a.done?'✓':''}</span><span>${esc(a.text)}</span></div>`).join('')||'<div class="small">No acceptance criteria.</div>';
   const lg=(d.log||[]).slice().reverse().map(x=>`<div class="logi"><b>${esc(x.heading)}</b>${x.lines.slice(0,6).map(l=>`<div>${esc(l.length>400?l.slice(0,400)+'…':l)}</div>`).join('')}</div>`).join('')||'<div class="small">No activity yet.</div>';
   const fr=(d.final_review||'').trim();
-  let vizNote='<div class="viz-note">No visualization yet.</div>';
-  if(vs.status==='skipped'){vizNote=`<div class="viz-note">Skipped: ${esc(vs.skip_reason||'no natural visual')}</div>`}
-  else if(vs.status==='invalid'){vizNote=`<div class="viz-note err">The snapshot failed validation.${vs.error?' '+esc(vs.error):''}</div>`}
-  else if(vs.status==='pending'||vs.status==='missing'||!vs.status){vizNote='<div class="viz-note">No visualization yet.</div>'}
-  else if(published){vizNote=vs.reason?`<div class="viz-reason">${esc(vs.component||'')}${vs.component?': ':''}${esc(vs.reason)}</div>`:''}
-  $('#db').innerHTML=`<section class="viz-pane"><h3>Result visualization</h3>${vizNote}<div id="viz-root" class="${published?'published':''}"></div></section>
-   <div><h2>${esc(m.title||d.id)}</h2>
+  return `<div><h2>${esc(m.title||d.id)}</h2>
    <h3>Objective</h3><div class="prose">${esc(d.objective)}</div>
    ${d.requirements&&d.requirements.trim()&&d.requirements.trim()!=='- (none)'?`<h3>Requirements</h3><div class="prose">${esc(d.requirements)}</div>`:''}
    ${d.context&&d.context.trim()&&d.context.trim()!=='- (none)'?`<h3>Context</h3><div class="prose">${esc(d.context)}</div>`:''}
@@ -259,34 +303,154 @@ async function openTicket(id,quiet){
    <div class="fld"><label>GitHub</label>${d.github_url?`<a target="_blank" rel="noopener" href="${esc(d.github_url)}">#${esc(m.github_issue)}</a>`:'<span class="small">Not synced yet</span>'}</div>
    <div class="fld"><label>Created</label><span class="small">${esc(m.created_at||'')}</span></div>
    <div class="fld"><label>Updated</label><span class="small">${esc(m.updated_at||'')}</span></div></div>`;
+}
 
-  $('#dx').onclick=closeDrawer;$('#drawer').classList.add('on');$('#scrim').classList.add('on');
-  if(published){
-    try{
-      const vr=await api('/api/tickets/'+encodeURIComponent(id)+'/visualization');
-      const vp=await vr.json();
-      const root=$('#viz-root');
-      if(vp.status==='invalid' && !(vp.messages&&vp.messages.length)){
-        root.classList.remove('published');
-        root.innerHTML=`<div class="viz-note err">${esc(vp.error||'The snapshot failed validation.')}</div>`;
-      }else if(vp.status==='published'||(vp.status==='invalid'&&vp.messages&&vp.messages.length)){
-        if(vp.status==='invalid'){
-          const note=document.createElement('div');note.className='viz-note err';
-          note.textContent='The snapshot failed validation; showing the last artifact still on disk.';
-          root.parentNode.insertBefore(note, root);
-        }
-        if(window.KanbanViz&&window.KanbanViz.mountVisualization){
-          await window.KanbanViz.mountVisualization(root,vp);
-        }else{
-          root.innerHTML='<div class="viz-note err">Visualization host failed to load.</div>';
-        }
-      }
-    }catch(e){
-      const root=$('#viz-root');
-      if(root){root.innerHTML='<div class="viz-note err">Could not load the visualization snapshot.</div>'}
+function renderDrawerHeader(d){
+  const m=d.meta||{};
+  return `<span class="ty">✓</span><span class="small"><b>${esc(d.key)}</b> · ${esc(d.id)}</span>${d.github_url?`<a class="small" target="_blank" rel="noopener" href="${esc(d.github_url)}">Open GitHub issue #${esc(m.github_issue)} ↗</a>`:''}<button class="x" id="dx" aria-label="Close">×</button>`;
+}
+
+function bindVizToolbar(id){
+  const save=$('#viz-save'), disc=$('#viz-discard');
+  if(save)save.onclick=()=>saveVisualization(id);
+  if(disc)disc.onclick=()=>discardVisualization(id);
+}
+
+async function mountViz(id, vp){
+  const root=$('#viz-root');
+  if(!root)return;
+  if(vp.status==='invalid' && !(vp.messages&&vp.messages.length)){
+    root.classList.remove('published');
+    root.innerHTML=`<div class="viz-note err">${esc(vp.error||'The snapshot failed validation.')}</div>`;
+    setVizToolbarVisible(false);
+    return;
+  }
+  if(vp.status==='published'||(vp.status==='invalid'&&vp.messages&&vp.messages.length)){
+    if(vp.status==='invalid'){
+      setVizBanner('The snapshot failed validation; showing the last artifact still on disk.','err');
+    }
+    if(vizHost()&&vizHost().mountVisualization){
+      await vizHost().mountVisualization(root,vp,{onDirtyChange:onVizDirty});
+      VIZ_STATE={ticketId:id,revision:vp.revision||null,dirty:false,conflict:false};
+      const canSave=!!(vizHost().collectSavePayload&&vizHost().collectSavePayload(root));
+      setVizToolbarVisible(canSave);
+      onVizDirty(false);
+    }else{
+      root.innerHTML='<div class="viz-note err">Visualization host failed to load.</div>';
     }
   }
 }
+
+async function saveVisualization(id){
+  if(VIZ_STATE.conflict){setVizBanner('A newer published snapshot is available. Discard local edits to reload, or copy your changes elsewhere. Save is blocked until you reload.','err');return}
+  const host=vizHost();
+  const root=$('#viz-root');
+  if(!host||!host.collectSavePayload||!root)return;
+  const body=host.collectSavePayload(root);
+  if(!body){toast('This widget does not support Save','err');return}
+  body.revision=VIZ_STATE.revision;
+  const btn=$('#viz-save');if(btn)btn.disabled=true;
+  try{
+    const r=await api('/api/tickets/'+encodeURIComponent(id)+'/visualization',{
+      method:'PUT',headers:{'Content-Type':'application/json','If-Match':body.revision||''},
+      body:JSON.stringify(body)
+    });
+    const d=await r.json().catch(()=>({}));
+    if(r.status===409){
+      VIZ_STATE.conflict=true;
+      if(d.revision)VIZ_STATE.conflictRevision=d.revision;
+      setVizBanner('A newer published snapshot is available. Discard local edits to reload, or copy your changes elsewhere. Save was rejected so the newer snapshot was not overwritten.','err');
+      onVizDirty(VIZ_STATE.dirty);
+      toast('Save conflict — a newer snapshot exists','err');
+      return;
+    }
+    if(!r.ok){
+      const msg=(d.errors&&d.errors.join('; '))||d.error||d.detail||'Save failed';
+      setVizBanner(msg,'err');
+      toast(msg,'err');
+      onVizDirty(VIZ_STATE.dirty);
+      return;
+    }
+    VIZ_STATE.revision=d.revision||VIZ_STATE.revision;
+    VIZ_STATE.dirty=false;VIZ_STATE.conflict=false;
+    if(host.markClean)host.markClean(root,VIZ_STATE.revision);
+    setVizBanner('');
+    onVizDirty(false);
+    toast('Visualization saved','ok');
+  }catch(e){
+    setVizBanner('Could not save the visualization.','err');
+    toast('Could not save the visualization','err');
+  }finally{
+    onVizDirty(VIZ_STATE.dirty);
+  }
+}
+
+async function discardVisualization(id){
+  const root=$('#viz-root');
+  try{
+    const vr=await api('/api/tickets/'+encodeURIComponent(id)+'/visualization');
+    const vp=await vr.json();
+    setVizBanner('');
+    await mountViz(id,vp);
+  }catch(e){
+    if(root)root.innerHTML='<div class="viz-note err">Could not reload the visualization snapshot.</div>';
+  }
+}
+
+async function openTicket(id,quiet){
+  const same=!!(quiet&&OPEN_ID===id&&$('#viz-root')&&VIZ_STATE.ticketId===id);
+  OPEN_ID=id;
+  const r=await api('/api/tickets/'+encodeURIComponent(id));if(!r.ok){if(!quiet)toast('Could not load ticket','err');return}
+  const d=await r.json(),vs=d.visualization||{};
+  const published=vs.status==='published';
+  $('#drawer').classList.toggle('wide',published||vs.status==='invalid');
+  if(!same){
+    if($('#viz-root'))await teardownViz();
+    $('#dh').innerHTML=renderDrawerHeader(d);
+    const chrome=renderVizChrome(vs,published);
+    $('#db').innerHTML=`<section class="viz-pane"><h3>Result visualization</h3>${chrome}<div id="viz-root" class="${published?'published':''}"></div></section>
+   <div id="drawer-fields">${renderDrawerFields(d)}</div>`;
+    $('#dx').onclick=closeDrawer;$('#drawer').classList.add('on');$('#scrim').classList.add('on');
+    bindVizToolbar(id);
+    if(published){
+      try{
+        const vr=await api('/api/tickets/'+encodeURIComponent(id)+'/visualization');
+        const vp=await vr.json();
+        await mountViz(id,vp);
+      }catch(e){
+        const root=$('#viz-root');
+        if(root){root.innerHTML='<div class="viz-note err">Could not load the visualization snapshot.</div>'}
+      }
+    }
+    return;
+  }
+  // Quiet poll: refresh non-visualization fields; do not remount #viz-root unless revision changed and the host is clean.
+  $('#dh').innerHTML=renderDrawerHeader(d);
+  $('#dx').onclick=closeDrawer;
+  const fields=$('#drawer-fields');
+  if(fields)fields.innerHTML=renderDrawerFields(d);
+  const note=$('#viz-note');
+  if(note&&published&&vs.reason){note.className='viz-reason';note.textContent=(vs.component?vs.component+': ':'')+vs.reason}
+  if(!published)return;
+  let vp=null;
+  try{
+    const vr=await api('/api/tickets/'+encodeURIComponent(id)+'/visualization');
+    vp=await vr.json();
+  }catch(e){return}
+  const incoming=vp.revision||null;
+  const dirty=VIZ_STATE.dirty||(vizHost()&&vizHost().isDirty&&vizHost().isDirty($('#viz-root')));
+  const action=(vizHost()&&vizHost().shouldRefreshHost)?vizHost().shouldRefreshHost(VIZ_STATE.revision,incoming,dirty):((VIZ_STATE.revision===incoming)?'keep':(dirty?'conflict':'remount'));
+  if(action==='keep')return;
+  if(action==='conflict'){
+    VIZ_STATE.conflict=true;
+    setVizBanner('A newer published snapshot is available. Discard local edits to reload, or copy your changes elsewhere. Save will be rejected until you reload.','err');
+    onVizDirty(true);
+    return;
+  }
+  setVizBanner('');
+  await mountViz(id,vp);
+}
+
 function closeDrawer(){
   teardownViz();
   OPEN_ID=null;

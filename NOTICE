@@ -43,3 +43,18 @@ Vendored and referenced third-party works
 * GraphicWalker / `@kanaries/graphic-walker` (loaded at render time from a pinned CDN; not vendored)
   https://github.com/Kanaries/graphic-walker
   License: Apache License 2.0
+
+* Leaflet 1.9.4 (loaded at render time from a pinned CDN; not vendored)
+  https://github.com/Leaflet/Leaflet
+  License: BSD-2-Clause
+
+* mermaid.js 11.17.2 (loaded at render time from a pinned CDN; not vendored)
+  https://github.com/mermaid-js/mermaid
+  License: MIT
+
+* Natural Earth 110m admin-0 countries (vendored, slimmed) under
+  `webui/static/viz/atlas/countries-iso3166-1.geojson` and the properties-only
+  index at `catalogs/kanban-viz/v2/atlas/countries-iso3166-1.index.json`
+  https://www.naturalearthdata.com/
+  License: public domain / CC0
+  ISO_A2_EH is used when ISO_A2 is not a two-letter code. No boundaries were invented.

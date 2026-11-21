@@ -41,6 +41,7 @@ os.environ.setdefault("AIBOTS_CONTROL_ROOT", str(ROOT))
 from scripts.config import COLUMNS  # noqa: E402
 from scripts.ticket_sync import md_utils as md  # noqa: E402
 from scripts.ticket_sync import visualization as viz  # noqa: E402
+from scripts.ticket_sync.store import TicketError  # noqa: E402
 from scripts.ticket_sync.store import TicketStore  # noqa: E402
 from task_request import (  # noqa: E402
     build_superagent_prompt, job_watch_seconds, normalize_new_task,
@@ -618,6 +619,20 @@ def board():
             "repo": _gh_repo(), "project_url": "https://github.com/users/iwasnothing/projects/2"}
 
 
+
+def _ticket_visualization_summary(ticket_id: str, t: dict) -> dict:
+    summary = t.get("visualization") or viz.visualization_summary(
+        viz.visualization_from_body(md.parse(t["markdown"])[1])
+    )
+    try:
+        rev = store().visualization_revision(ticket_id)
+    except Exception:
+        rev = None
+    if rev:
+        summary = {**summary, "revision": rev}
+    return summary
+
+
 @app.get("/api/tickets/{ticket_id}")
 def ticket_detail(ticket_id: str):
     try:
@@ -635,9 +650,7 @@ def ticket_detail(ticket_id: str):
         "acceptance_criteria": t["acceptance_criteria"], "final_review": secs.get("Final Review", ""),
         "log": _parse_log(md.parse(t["markdown"])[1]),
         "github_url": f"https://github.com/{_gh_repo()}/issues/{gi}" if gi else None,
-        "visualization": t.get("visualization") or viz.visualization_summary(
-            viz.visualization_from_body(md.parse(t["markdown"])[1])
-        ),
+        "visualization": _ticket_visualization_summary(ticket_id, t),
     }
 
 
@@ -647,6 +660,44 @@ def ticket_visualization(ticket_id: str):
         return store().visualization_payload(ticket_id)
     except Exception as e:
         raise HTTPException(404, str(e))
+
+
+@app.put("/api/tickets/{ticket_id}/visualization")
+async def ticket_visualization_save(ticket_id: str, request: Request):
+    """Invite-gated reviewer Save for v2 GanttChart / MermaidDiagram bound data."""
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "invalid JSON")
+    if not isinstance(body, dict):
+        raise HTTPException(400, "invalid JSON")
+    revision = body.get("revision") or request.headers.get("if-match") or request.headers.get("If-Match")
+    component = body.get("component")
+    try:
+        result = store().update_visualization(
+            ticket_id,
+            revision=revision,
+            component=component,
+            tasks=body.get("tasks"),
+            source=body.get("source"),
+        )
+    except TicketError as e:
+        raise HTTPException(404, str(e)) from e
+    if result.get("conflict"):
+        return JSONResponse({
+            "ok": False,
+            "conflict": True,
+            "ticket_id": ticket_id,
+            "revision": result.get("revision"),
+            "errors": result.get("errors") or ["revision does not match the current artifact"],
+        }, status_code=409)
+    if not result.get("ok"):
+        return JSONResponse({
+            "ok": False,
+            "ticket_id": ticket_id,
+            "errors": result.get("errors") or ["save failed"],
+        }, status_code=400)
+    return result
 
 
 @app.get("/api/health")

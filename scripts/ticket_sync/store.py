@@ -430,6 +430,18 @@ class TicketStore:
             return None
         return data if isinstance(data, list) else None
 
+    def visualization_artifact_path(self, ticket_id: str) -> "Path":
+        return self.s.attachments_dir / ticket_id / viz.ARTIFACT_NAME
+
+    def visualization_revision(self, ticket_id: str) -> str | None:
+        path = self.visualization_artifact_path(ticket_id)
+        if not path.is_file():
+            return None
+        try:
+            return viz.artifact_revision(path)
+        except OSError:
+            return None
+
     def visualization_payload(self, ticket_id: str) -> dict:
         t = self.get(ticket_id)
         meta = viz.visualization_from_body(md.parse(t["markdown"])[1])
@@ -441,7 +453,8 @@ class TicketStore:
                 meta = {**meta, "status": meta.get("status"), "error": error}
         elif meta.get("status") == "invalid" and messages:
             error = meta.get("error") or "snapshot failed validation"
-        return viz.visualization_api_payload(ticket_id, meta, messages, error=error)
+        revision = self.visualization_revision(ticket_id) if messages is not None else None
+        return viz.visualization_api_payload(ticket_id, meta, messages, error=error, revision=revision)
 
     def submit_visualization(
         self,
@@ -514,6 +527,14 @@ class TicketStore:
         if len(encoded) > viz.MAX_ARTIFACT_BYTES:
             return {"ok": False, "ticket_id": ticket_id, "errors": [f"artifact exceeds {viz.MAX_ARTIFACT_BYTES} bytes"]}
 
+        surface_catalog = viz._surface_default_catalog(result.messages or [])
+        comps = []
+        for msg in result.messages or []:
+            typ = viz._message_type(msg) if isinstance(msg, dict) else None
+            if typ in {"createSurface", "updateComponents"} and isinstance(msg.get(typ), dict):
+                comps.extend(c for c in (msg[typ].get("components") or []) if isinstance(c, dict))
+        catalog_id = viz.declared_kanban_catalog_id(comps, surface_catalog) or viz.KANBAN_VIZ_CATALOG_ID_V1
+
         with self._lock():
             path = self.find(ticket_id)
             meta, body = self._read(path)
@@ -527,7 +548,7 @@ class TicketStore:
                 "status": "published",
                 "component": result.component,
                 "reason": scanned_reason,
-                "catalog_id": viz.KANBAN_VIZ_CATALOG_ID,
+                "catalog_id": catalog_id,
                 "protocol_version": viz.PROTOCOL_VERSION,
                 "surface_id": result.surface_id,
                 "artifact": rel,
@@ -543,6 +564,143 @@ class TicketStore:
             "ok": True, "ticket_id": ticket_id, "status": "published",
             "component": result.component, "artifact": rel,
             "surface_id": result.surface_id, "redacted": result.redacted or r1,
+            **extra,
+        }
+
+    def update_visualization(
+        self,
+        ticket_id: str,
+        *,
+        revision: str | None,
+        component: str | None,
+        tasks=None,
+        source: str | None = None,
+    ) -> dict:
+        """Reviewer Save: replace only the bound Gantt tasks or Mermaid source.
+
+        v1 snapshots and AgGrid / GraphicWalker / GeoMap are rejected. A
+        revision mismatch returns conflict=True without writing. Official
+        acceptance criteria are not changed.
+        """
+        self.find(ticket_id)
+        t = self.get(ticket_id)
+        meta = viz.visualization_from_body(md.parse(t["markdown"])[1])
+        if meta.get("status") != "published":
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["visualization is not published"]}
+        published_component = meta.get("component")
+        if component != published_component:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [
+                f"component {component!r} does not match the published widget {published_component!r}"
+            ]}
+        if component not in viz.SAVEABLE_WIDGETS:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [
+                f"{component} does not support Save (in-memory only)"
+            ]}
+        catalog_id = meta.get("catalog_id") or ""
+        if catalog_id != viz.KANBAN_VIZ_CATALOG_ID_V2:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [
+                "Save is only allowed for kanban-viz v2 snapshots; v1 snapshots stay read-only"
+            ]}
+
+        current_rev = self.visualization_revision(ticket_id)
+        expected = (revision or "").strip().strip('"')
+        if not expected:
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["revision is required"]}
+        if current_rev is None:
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["published visualization artifact is missing or unreadable"]}
+        if expected != current_rev:
+            return {
+                "ok": False,
+                "conflict": True,
+                "ticket_id": ticket_id,
+                "revision": current_rev,
+                "errors": ["revision does not match the current artifact"],
+            }
+
+        messages = self.load_visualization_messages(ticket_id)
+        if messages is None:
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["published visualization artifact is missing or unreadable"]}
+
+        patched, err = viz.substitute_bound_data(
+            messages, component=component, tasks=tasks, source=source,
+        )
+        if err or patched is None:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [err or "could not apply edits"]}
+
+        path = self.find(ticket_id)
+        tmeta, _ = self._read(path)
+        result = viz.validate_snapshot(
+            patched,
+            component=component,
+            reason=meta.get("reason") or "Reviewer update",
+            root=self.s.root,
+            ticket_id=ticket_id,
+            github_issue=tmeta.get("github_issue"),
+            require_reason=False,
+        )
+        if not result.ok:
+            return {"ok": False, "ticket_id": ticket_id, "errors": result.errors}
+
+        rel = viz.artifact_relpath(ticket_id)
+        payload = json.dumps(result.messages, ensure_ascii=False, indent=2) + "\n"
+        encoded = payload.encode("utf-8")
+        if len(encoded) > viz.MAX_ARTIFACT_BYTES:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [f"artifact exceeds {viz.MAX_ARTIFACT_BYTES} bytes"]}
+
+        from datetime import date, datetime
+        today = date.today().isoformat()
+        updated_at = datetime.now().strftime("%Y-%m-%d %H:%M")
+
+        # Re-check revision under the lock so a racing Save cannot clobber.
+        with self._lock():
+            latest = self.visualization_revision(ticket_id)
+            if latest != expected:
+                return {
+                    "ok": False,
+                    "conflict": True,
+                    "ticket_id": ticket_id,
+                    "revision": latest,
+                    "errors": ["revision does not match the current artifact"],
+                }
+            path = self.find(ticket_id)
+            tmeta, body = self._read(path)
+            # Confirm official AC are left untouched by operating only on
+            # Visualization, Attachments (already listed), and Execution Log.
+            dest_dir = self.s.attachments_dir / ticket_id
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            dest = dest_dir / viz.ARTIFACT_NAME
+            tmp = dest.with_suffix(".json.tmp")
+            tmp.write_text(payload, encoding="utf-8")
+            tmp.replace(dest)
+            section = {
+                "status": "published",
+                "component": result.component,
+                "reason": meta.get("reason") or "",
+                "catalog_id": catalog_id,
+                "protocol_version": viz.PROTOCOL_VERSION,
+                "surface_id": result.surface_id,
+                "artifact": rel,
+            }
+            if meta.get("published_at"):
+                section["published_at"] = meta["published_at"]
+            section["updated_at"] = updated_at
+            body = md.set_section(body, "Visualization", viz.format_visualization_section(section))
+            entry = f"## Visualization\n- Visualization updated by reviewer: {result.component}"
+            body = md.append_section(body, "Execution Log", entry)
+            tmeta["updated_at"] = md.today()
+            self._write(path, tmeta, body)
+
+        new_rev = viz.artifact_revision(self.visualization_artifact_path(ticket_id))
+        extra = self._after(ticket_id, "update", f"tickets: visualization updated {ticket_id}")
+        return {
+            "ok": True,
+            "ticket_id": ticket_id,
+            "status": "published",
+            "component": result.component,
+            "artifact": rel,
+            "surface_id": result.surface_id,
+            "revision": new_rev,
+            "redacted": result.redacted,
             **extra,
         }
 

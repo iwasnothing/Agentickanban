@@ -20,7 +20,7 @@ You are the manager of a team of coding bots. Triage ticket `{ticket_id}`.
    tickets already include it). Add this as a **requirement** (not an official
    acceptance-criteria checkbox): “As the last step, call `ticket_submit_visualization`
    with a valid A2UI v1.0 snapshot of the final work, choosing AgGrid, GraphicWalker,
-   or GanttChart, or skip with a reason if there is no natural visual.”
+   GeoMap, GanttChart, or MermaidDiagram, or skip with a reason if there is no natural visual.”
    Include the `visualization_prompt` catalog instructions and catalog id in the
    worker brief. Do not pick the component yourself, and do not tick official AC.
 

@@ -1,4 +1,4 @@
-# Kanban A2UI visualization host (v1)
+# Kanban A2UI visualization host (v1 + v2)
 
 The local board uses a **thin custom A2UI v1.0 host** (`kanban-viz-host.js`), not `@a2ui/web_core`.
 
@@ -25,3 +25,22 @@ After importing AG Grid Community, the host registers `AllCommunityModule` once 
 The renderer does not follow URLs from the snapshot payload. Reviewer edits in GraphicWalker or an editable AgGrid stay in an in-memory copy; reloading the ticket restores the committed snapshot.
 
 There is no `node_modules` or frontend build step for v1. If you later vendor the libraries, add a `webui/viz/` package and a documented esbuild step, keep `node_modules/` gitignored, and point the import map at the local bundle.
+
+## v2 widgets
+
+The host also renders `kanban-viz/v2` snapshots. v1 snapshots keep rendering and stay read-only.
+
+| Widget | Build | License |
+| --- | --- | --- |
+| GeoMap (Leaflet 1.9.4) | OSS, pinned CDN + vendored Natural Earth 110m admin-0 atlas | BSD-2-Clause (Leaflet), public domain (Natural Earth) |
+| MermaidDiagram (mermaid.js 11.17.2) | OSS, pinned CDN, `securityLevel: "strict"`, `htmlLabels: false` | MIT |
+| GanttChart (interactive on v2 only) | First-party SVG/HTML in this host | MIT (this repo) |
+
+### CDN pins (loaded only when that widget is in the snapshot)
+
+- `https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js` plus official `leaflet.css`
+- `https://cdn.jsdelivr.net/npm/mermaid@11.17.2/+esm`
+
+Country polygons are served from `/static/viz/atlas/countries-iso3166-1.geojson` (vendored). The renderer does not fetch GeoJSON, tile URLs, or other resources named in the snapshot. Optional Carto Positron tiles are host-pinned; if they fail, the choropleth still draws on the vendored polygons.
+
+v2 `GanttChart` and `MermaidDiagram` support an explicit Save (`PUT /api/tickets/{id}/visualization`) that writes only the bound `/tasks` or `/source` after the same validation and redaction as submit. A `revision` SHA-256 of the artifact bytes is required; a mismatch returns 409. AgGrid, GraphicWalker, and GeoMap have no write-back. Official acceptance criteria are not changed by Save.

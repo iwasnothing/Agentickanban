@@ -128,10 +128,12 @@ def ticket_submit_visualization(ticket_id: str, skipped: bool = False, skip_reas
     If skipped is true, skip_reason is required and no messages are stored.
     Otherwise messages is a non-empty array of A2UI v1.0 agent_to_renderer
     messages (or a JSON string of that array). component must be AgGrid,
-    GraphicWalker, or GanttChart and must match the primary widget in the
-    snapshot. reason explains why that widget fits the final work.
+    GraphicWalker, GeoMap, GanttChart, or MermaidDiagram and must match the
+    primary widget in the snapshot. reason explains why that widget fits the
+    final work. GeoMap and MermaidDiagram require the kanban-viz v2 catalog.
 
-    Validates against A2UI v1.0 plus the kanban-viz catalog, redacts or rejects
+    Validates against A2UI v1.0 plus the catalog id declared in the snapshot,
+    redacts or rejects
     secrets, writes attachments/<ticket-id>/a2ui-v1.json, updates the
     # Visualization section, and syncs GitHub (dry-run without a token).
     A failed validation does not overwrite a previously published snapshot.

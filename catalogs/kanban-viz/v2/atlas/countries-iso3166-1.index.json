@@ -1,0 +1,1744 @@
+{
+  "name": "countries-iso3166-1",
+  "source": "Derived from Natural Earth 110m admin-0 countries (public domain). Keyed by ISO 3166-1; ISO_A2_EH is used when ISO_A2 is not a two-letter code. No boundaries were invented.",
+  "license": "Natural Earth data is public domain. This derived subset is also offered as public domain / CC0.",
+  "regions": [
+    {
+      "isoA2": "FJ",
+      "isoA3": "FJI",
+      "name": "Fiji",
+      "names": [
+        "Fiji",
+        "Republic of Fiji"
+      ]
+    },
+    {
+      "isoA2": "TZ",
+      "isoA3": "TZA",
+      "name": "Tanzania",
+      "names": [
+        "Tanzania",
+        "United Republic of Tanzania",
+        "Tanz."
+      ]
+    },
+    {
+      "isoA2": "EH",
+      "isoA3": "ESH",
+      "name": "Western Sahara",
+      "names": [
+        "Western Sahara",
+        "W. Sahara",
+        "Sahrawi Arab Democratic Republic",
+        "W. Sah."
+      ]
+    },
+    {
+      "isoA2": "CA",
+      "isoA3": "CAN",
+      "name": "Canada",
+      "names": [
+        "Canada",
+        "Can."
+      ]
+    },
+    {
+      "isoA2": "US",
+      "isoA3": "USA",
+      "name": "United States of America",
+      "names": [
+        "United States of America",
+        "United States",
+        "U.S.A."
+      ]
+    },
+    {
+      "isoA2": "KZ",
+      "isoA3": "KAZ",
+      "name": "Kazakhstan",
+      "names": [
+        "Kazakhstan",
+        "Republic of Kazakhstan",
+        "Kaz."
+      ]
+    },
+    {
+      "isoA2": "UZ",
+      "isoA3": "UZB",
+      "name": "Uzbekistan",
+      "names": [
+        "Uzbekistan",
+        "Republic of Uzbekistan",
+        "Uzb."
+      ]
+    },
+    {
+      "isoA2": "PG",
+      "isoA3": "PNG",
+      "name": "Papua New Guinea",
+      "names": [
+        "Papua New Guinea",
+        "Independent State of Papua New Guinea",
+        "P.N.G."
+      ]
+    },
+    {
+      "isoA2": "ID",
+      "isoA3": "IDN",
+      "name": "Indonesia",
+      "names": [
+        "Indonesia",
+        "Republic of Indonesia",
+        "Indo."
+      ]
+    },
+    {
+      "isoA2": "AR",
+      "isoA3": "ARG",
+      "name": "Argentina",
+      "names": [
+        "Argentina",
+        "Argentine Republic",
+        "Arg."
+      ]
+    },
+    {
+      "isoA2": "CL",
+      "isoA3": "CHL",
+      "name": "Chile",
+      "names": [
+        "Chile",
+        "Republic of Chile"
+      ]
+    },
+    {
+      "isoA2": "CD",
+      "isoA3": "COD",
+      "name": "Democratic Republic of the Congo",
+      "names": [
+        "Democratic Republic of the Congo",
+        "Dem. Rep. Congo",
+        "D.R.C.",
+        "Congo, Dem. Rep."
+      ]
+    },
+    {
+      "isoA2": "SO",
+      "isoA3": "SOM",
+      "name": "Somalia",
+      "names": [
+        "Somalia",
+        "Federal Republic of Somalia",
+        "Som."
+      ]
+    },
+    {
+      "isoA2": "KE",
+      "isoA3": "KEN",
+      "name": "Kenya",
+      "names": [
+        "Kenya",
+        "Republic of Kenya",
+        "Ken."
+      ]
+    },
+    {
+      "isoA2": "SD",
+      "isoA3": "SDN",
+      "name": "Sudan",
+      "names": [
+        "Sudan",
+        "Republic of the Sudan"
+      ]
+    },
+    {
+      "isoA2": "TD",
+      "isoA3": "TCD",
+      "name": "Chad",
+      "names": [
+        "Chad",
+        "Republic of Chad"
+      ]
+    },
+    {
+      "isoA2": "HT",
+      "isoA3": "HTI",
+      "name": "Haiti",
+      "names": [
+        "Haiti",
+        "Republic of Haiti"
+      ]
+    },
+    {
+      "isoA2": "DO",
+      "isoA3": "DOM",
+      "name": "Dominican Republic",
+      "names": [
+        "Dominican Republic",
+        "Dominican Rep.",
+        "Dom. Rep."
+      ]
+    },
+    {
+      "isoA2": "RU",
+      "isoA3": "RUS",
+      "name": "Russia",
+      "names": [
+        "Russia",
+        "Russian Federation",
+        "Rus."
+      ]
+    },
+    {
+      "isoA2": "BS",
+      "isoA3": "BHS",
+      "name": "The Bahamas",
+      "names": [
+        "The Bahamas",
+        "Bahamas",
+        "Commonwealth of the Bahamas",
+        "Bhs.",
+        "Bahamas, The"
+      ]
+    },
+    {
+      "isoA2": "FK",
+      "isoA3": "FLK",
+      "name": "Falkland Islands",
+      "names": [
+        "Falkland Islands",
+        "Falkland Is.",
+        "Falkland Islands / Malvinas",
+        "Flk. Is."
+      ]
+    },
+    {
+      "isoA2": "NO",
+      "isoA3": "NOR",
+      "name": "Norway",
+      "names": [
+        "Norway",
+        "Kingdom of Norway",
+        "Nor."
+      ]
+    },
+    {
+      "isoA2": "GL",
+      "isoA3": "GRL",
+      "name": "Greenland",
+      "names": [
+        "Greenland",
+        "Grlnd."
+      ]
+    },
+    {
+      "isoA2": "TF",
+      "isoA3": "ATF",
+      "name": "French Southern and Antarctic Lands",
+      "names": [
+        "French Southern and Antarctic Lands",
+        "Fr. S. Antarctic Lands",
+        "Territory of the French Southern and Antarctic Lands",
+        "Fr. S.A.L."
+      ]
+    },
+    {
+      "isoA2": "TL",
+      "isoA3": "TLS",
+      "name": "East Timor",
+      "names": [
+        "East Timor",
+        "Timor-Leste",
+        "Democratic Republic of Timor-Leste",
+        "T.L."
+      ]
+    },
+    {
+      "isoA2": "ZA",
+      "isoA3": "ZAF",
+      "name": "South Africa",
+      "names": [
+        "South Africa",
+        "Republic of South Africa",
+        "S.Af."
+      ]
+    },
+    {
+      "isoA2": "LS",
+      "isoA3": "LSO",
+      "name": "Lesotho",
+      "names": [
+        "Lesotho",
+        "Kingdom of Lesotho",
+        "Les."
+      ]
+    },
+    {
+      "isoA2": "MX",
+      "isoA3": "MEX",
+      "name": "Mexico",
+      "names": [
+        "Mexico",
+        "United Mexican States",
+        "Mex."
+      ]
+    },
+    {
+      "isoA2": "UY",
+      "isoA3": "URY",
+      "name": "Uruguay",
+      "names": [
+        "Uruguay",
+        "Oriental Republic of Uruguay",
+        "Ury."
+      ]
+    },
+    {
+      "isoA2": "BR",
+      "isoA3": "BRA",
+      "name": "Brazil",
+      "names": [
+        "Brazil",
+        "Federative Republic of Brazil"
+      ]
+    },
+    {
+      "isoA2": "BO",
+      "isoA3": "BOL",
+      "name": "Bolivia",
+      "names": [
+        "Bolivia",
+        "Plurinational State of Bolivia"
+      ]
+    },
+    {
+      "isoA2": "PE",
+      "isoA3": "PER",
+      "name": "Peru",
+      "names": [
+        "Peru",
+        "Republic of Peru"
+      ]
+    },
+    {
+      "isoA2": "CO",
+      "isoA3": "COL",
+      "name": "Colombia",
+      "names": [
+        "Colombia",
+        "Republic of Colombia",
+        "Col."
+      ]
+    },
+    {
+      "isoA2": "PA",
+      "isoA3": "PAN",
+      "name": "Panama",
+      "names": [
+        "Panama",
+        "Republic of Panama",
+        "Pan."
+      ]
+    },
+    {
+      "isoA2": "CR",
+      "isoA3": "CRI",
+      "name": "Costa Rica",
+      "names": [
+        "Costa Rica",
+        "Republic of Costa Rica",
+        "C.R."
+      ]
+    },
+    {
+      "isoA2": "NI",
+      "isoA3": "NIC",
+      "name": "Nicaragua",
+      "names": [
+        "Nicaragua",
+        "Republic of Nicaragua",
+        "Nic."
+      ]
+    },
+    {
+      "isoA2": "HN",
+      "isoA3": "HND",
+      "name": "Honduras",
+      "names": [
+        "Honduras",
+        "Republic of Honduras",
+        "Hond."
+      ]
+    },
+    {
+      "isoA2": "SV",
+      "isoA3": "SLV",
+      "name": "El Salvador",
+      "names": [
+        "El Salvador",
+        "Republic of El Salvador",
+        "El. S."
+      ]
+    },
+    {
+      "isoA2": "GT",
+      "isoA3": "GTM",
+      "name": "Guatemala",
+      "names": [
+        "Guatemala",
+        "Republic of Guatemala",
+        "Guat."
+      ]
+    },
+    {
+      "isoA2": "BZ",
+      "isoA3": "BLZ",
+      "name": "Belize",
+      "names": [
+        "Belize"
+      ]
+    },
+    {
+      "isoA2": "VE",
+      "isoA3": "VEN",
+      "name": "Venezuela",
+      "names": [
+        "Venezuela",
+        "Bolivarian Republic of Venezuela",
+        "Ven.",
+        "Venezuela, RB"
+      ]
+    },
+    {
+      "isoA2": "GY",
+      "isoA3": "GUY",
+      "name": "Guyana",
+      "names": [
+        "Guyana",
+        "Co-operative Republic of Guyana",
+        "Guy."
+      ]
+    },
+    {
+      "isoA2": "SR",
+      "isoA3": "SUR",
+      "name": "Suriname",
+      "names": [
+        "Suriname",
+        "Republic of Suriname",
+        "Sur."
+      ]
+    },
+    {
+      "isoA2": "FR",
+      "isoA3": "FRA",
+      "name": "France",
+      "names": [
+        "France",
+        "French Republic",
+        "Fr."
+      ]
+    },
+    {
+      "isoA2": "EC",
+      "isoA3": "ECU",
+      "name": "Ecuador",
+      "names": [
+        "Ecuador",
+        "Republic of Ecuador",
+        "Ecu."
+      ]
+    },
+    {
+      "isoA2": "PR",
+      "isoA3": "PRI",
+      "name": "Puerto Rico",
+      "names": [
+        "Puerto Rico",
+        "Commonwealth of Puerto Rico",
+        "P.R."
+      ]
+    },
+    {
+      "isoA2": "JM",
+      "isoA3": "JAM",
+      "name": "Jamaica",
+      "names": [
+        "Jamaica",
+        "Jam."
+      ]
+    },
+    {
+      "isoA2": "CU",
+      "isoA3": "CUB",
+      "name": "Cuba",
+      "names": [
+        "Cuba",
+        "Republic of Cuba"
+      ]
+    },
+    {
+      "isoA2": "ZW",
+      "isoA3": "ZWE",
+      "name": "Zimbabwe",
+      "names": [
+        "Zimbabwe",
+        "Republic of Zimbabwe",
+        "Zimb."
+      ]
+    },
+    {
+      "isoA2": "BW",
+      "isoA3": "BWA",
+      "name": "Botswana",
+      "names": [
+        "Botswana",
+        "Republic of Botswana",
+        "Bwa."
+      ]
+    },
+    {
+      "isoA2": "NA",
+      "isoA3": "NAM",
+      "name": "Namibia",
+      "names": [
+        "Namibia",
+        "Republic of Namibia",
+        "Nam."
+      ]
+    },
+    {
+      "isoA2": "SN",
+      "isoA3": "SEN",
+      "name": "Senegal",
+      "names": [
+        "Senegal",
+        "Republic of Senegal",
+        "Sen."
+      ]
+    },
+    {
+      "isoA2": "ML",
+      "isoA3": "MLI",
+      "name": "Mali",
+      "names": [
+        "Mali",
+        "Republic of Mali"
+      ]
+    },
+    {
+      "isoA2": "MR",
+      "isoA3": "MRT",
+      "name": "Mauritania",
+      "names": [
+        "Mauritania",
+        "Islamic Republic of Mauritania",
+        "Mrt."
+      ]
+    },
+    {
+      "isoA2": "BJ",
+      "isoA3": "BEN",
+      "name": "Benin",
+      "names": [
+        "Benin",
+        "Republic of Benin"
+      ]
+    },
+    {
+      "isoA2": "NE",
+      "isoA3": "NER",
+      "name": "Niger",
+      "names": [
+        "Niger",
+        "Republic of Niger"
+      ]
+    },
+    {
+      "isoA2": "NG",
+      "isoA3": "NGA",
+      "name": "Nigeria",
+      "names": [
+        "Nigeria",
+        "Federal Republic of Nigeria"
+      ]
+    },
+    {
+      "isoA2": "CM",
+      "isoA3": "CMR",
+      "name": "Cameroon",
+      "names": [
+        "Cameroon",
+        "Republic of Cameroon",
+        "Cam."
+      ]
+    },
+    {
+      "isoA2": "TG",
+      "isoA3": "TGO",
+      "name": "Togo",
+      "names": [
+        "Togo",
+        "Togolese Republic"
+      ]
+    },
+    {
+      "isoA2": "GH",
+      "isoA3": "GHA",
+      "name": "Ghana",
+      "names": [
+        "Ghana",
+        "Republic of Ghana"
+      ]
+    },
+    {
+      "isoA2": "CI",
+      "isoA3": "CIV",
+      "name": "Ivory Coast",
+      "names": [
+        "Ivory Coast",
+        "Côte d'Ivoire",
+        "Republic of Ivory Coast",
+        "I.C."
+      ]
+    },
+    {
+      "isoA2": "GN",
+      "isoA3": "GIN",
+      "name": "Guinea",
+      "names": [
+        "Guinea",
+        "Republic of Guinea",
+        "Gin."
+      ]
+    },
+    {
+      "isoA2": "GW",
+      "isoA3": "GNB",
+      "name": "Guinea-Bissau",
+      "names": [
+        "Guinea-Bissau",
+        "Republic of Guinea-Bissau",
+        "GnB."
+      ]
+    },
+    {
+      "isoA2": "LR",
+      "isoA3": "LBR",
+      "name": "Liberia",
+      "names": [
+        "Liberia",
+        "Republic of Liberia"
+      ]
+    },
+    {
+      "isoA2": "SL",
+      "isoA3": "SLE",
+      "name": "Sierra Leone",
+      "names": [
+        "Sierra Leone",
+        "Republic of Sierra Leone",
+        "S.L."
+      ]
+    },
+    {
+      "isoA2": "BF",
+      "isoA3": "BFA",
+      "name": "Burkina Faso",
+      "names": [
+        "Burkina Faso",
+        "B.F."
+      ]
+    },
+    {
+      "isoA2": "CF",
+      "isoA3": "CAF",
+      "name": "Central African Republic",
+      "names": [
+        "Central African Republic",
+        "Central African Rep.",
+        "C.A.R."
+      ]
+    },
+    {
+      "isoA2": "CG",
+      "isoA3": "COG",
+      "name": "Republic of the Congo",
+      "names": [
+        "Republic of the Congo",
+        "Congo",
+        "Rep. Congo",
+        "Congo, Rep."
+      ]
+    },
+    {
+      "isoA2": "GA",
+      "isoA3": "GAB",
+      "name": "Gabon",
+      "names": [
+        "Gabon",
+        "Gabonese Republic"
+      ]
+    },
+    {
+      "isoA2": "GQ",
+      "isoA3": "GNQ",
+      "name": "Equatorial Guinea",
+      "names": [
+        "Equatorial Guinea",
+        "Eq. Guinea",
+        "Republic of Equatorial Guinea",
+        "Eq. G."
+      ]
+    },
+    {
+      "isoA2": "ZM",
+      "isoA3": "ZMB",
+      "name": "Zambia",
+      "names": [
+        "Zambia",
+        "Republic of Zambia"
+      ]
+    },
+    {
+      "isoA2": "MW",
+      "isoA3": "MWI",
+      "name": "Malawi",
+      "names": [
+        "Malawi",
+        "Republic of Malawi",
+        "Mal."
+      ]
+    },
+    {
+      "isoA2": "MZ",
+      "isoA3": "MOZ",
+      "name": "Mozambique",
+      "names": [
+        "Mozambique",
+        "Republic of Mozambique",
+        "Moz."
+      ]
+    },
+    {
+      "isoA2": "SZ",
+      "isoA3": "SWZ",
+      "name": "Eswatini",
+      "names": [
+        "Eswatini",
+        "eSwatini",
+        "Kingdom of eSwatini",
+        "eSw."
+      ]
+    },
+    {
+      "isoA2": "AO",
+      "isoA3": "AGO",
+      "name": "Angola",
+      "names": [
+        "Angola",
+        "People's Republic of Angola",
+        "Ang."
+      ]
+    },
+    {
+      "isoA2": "BI",
+      "isoA3": "BDI",
+      "name": "Burundi",
+      "names": [
+        "Burundi",
+        "Republic of Burundi",
+        "Bur."
+      ]
+    },
+    {
+      "isoA2": "IL",
+      "isoA3": "ISR",
+      "name": "Israel",
+      "names": [
+        "Israel",
+        "State of Israel",
+        "Isr."
+      ]
+    },
+    {
+      "isoA2": "LB",
+      "isoA3": "LBN",
+      "name": "Lebanon",
+      "names": [
+        "Lebanon",
+        "Lebanese Republic",
+        "Leb."
+      ]
+    },
+    {
+      "isoA2": "MG",
+      "isoA3": "MDG",
+      "name": "Madagascar",
+      "names": [
+        "Madagascar",
+        "Republic of Madagascar",
+        "Mad."
+      ]
+    },
+    {
+      "isoA2": "PS",
+      "isoA3": "PSE",
+      "name": "Palestine",
+      "names": [
+        "Palestine",
+        "West Bank and Gaza",
+        "Pal.",
+        "Palestine (West Bank and Gaza)"
+      ]
+    },
+    {
+      "isoA2": "GM",
+      "isoA3": "GMB",
+      "name": "The Gambia",
+      "names": [
+        "The Gambia",
+        "Gambia",
+        "Republic of the Gambia",
+        "Gambia, The"
+      ]
+    },
+    {
+      "isoA2": "TN",
+      "isoA3": "TUN",
+      "name": "Tunisia",
+      "names": [
+        "Tunisia",
+        "Republic of Tunisia",
+        "Tun."
+      ]
+    },
+    {
+      "isoA2": "DZ",
+      "isoA3": "DZA",
+      "name": "Algeria",
+      "names": [
+        "Algeria",
+        "People's Democratic Republic of Algeria",
+        "Alg."
+      ]
+    },
+    {
+      "isoA2": "JO",
+      "isoA3": "JOR",
+      "name": "Jordan",
+      "names": [
+        "Jordan",
+        "Hashemite Kingdom of Jordan",
+        "Jord."
+      ]
+    },
+    {
+      "isoA2": "AE",
+      "isoA3": "ARE",
+      "name": "United Arab Emirates",
+      "names": [
+        "United Arab Emirates",
+        "U.A.E."
+      ]
+    },
+    {
+      "isoA2": "QA",
+      "isoA3": "QAT",
+      "name": "Qatar",
+      "names": [
+        "Qatar",
+        "State of Qatar"
+      ]
+    },
+    {
+      "isoA2": "KW",
+      "isoA3": "KWT",
+      "name": "Kuwait",
+      "names": [
+        "Kuwait",
+        "State of Kuwait",
+        "Kwt."
+      ]
+    },
+    {
+      "isoA2": "IQ",
+      "isoA3": "IRQ",
+      "name": "Iraq",
+      "names": [
+        "Iraq",
+        "Republic of Iraq"
+      ]
+    },
+    {
+      "isoA2": "OM",
+      "isoA3": "OMN",
+      "name": "Oman",
+      "names": [
+        "Oman",
+        "Sultanate of Oman"
+      ]
+    },
+    {
+      "isoA2": "VU",
+      "isoA3": "VUT",
+      "name": "Vanuatu",
+      "names": [
+        "Vanuatu",
+        "Republic of Vanuatu",
+        "Van."
+      ]
+    },
+    {
+      "isoA2": "KH",
+      "isoA3": "KHM",
+      "name": "Cambodia",
+      "names": [
+        "Cambodia",
+        "Kingdom of Cambodia",
+        "Camb."
+      ]
+    },
+    {
+      "isoA2": "TH",
+      "isoA3": "THA",
+      "name": "Thailand",
+      "names": [
+        "Thailand",
+        "Kingdom of Thailand",
+        "Thai."
+      ]
+    },
+    {
+      "isoA2": "LA",
+      "isoA3": "LAO",
+      "name": "Laos",
+      "names": [
+        "Laos",
+        "Lao PDR",
+        "Lao People's Democratic Republic"
+      ]
+    },
+    {
+      "isoA2": "MM",
+      "isoA3": "MMR",
+      "name": "Myanmar",
+      "names": [
+        "Myanmar",
+        "Republic of the Union of Myanmar",
+        "Myan."
+      ]
+    },
+    {
+      "isoA2": "VN",
+      "isoA3": "VNM",
+      "name": "Vietnam",
+      "names": [
+        "Vietnam",
+        "Socialist Republic of Vietnam",
+        "Viet."
+      ]
+    },
+    {
+      "isoA2": "KP",
+      "isoA3": "PRK",
+      "name": "North Korea",
+      "names": [
+        "North Korea",
+        "Dem. Rep. Korea",
+        "Democratic People's Republic of Korea",
+        "N.K.",
+        "Korea, Dem. Rep."
+      ]
+    },
+    {
+      "isoA2": "KR",
+      "isoA3": "KOR",
+      "name": "South Korea",
+      "names": [
+        "South Korea",
+        "Republic of Korea",
+        "S.K.",
+        "Korea, Rep."
+      ]
+    },
+    {
+      "isoA2": "MN",
+      "isoA3": "MNG",
+      "name": "Mongolia",
+      "names": [
+        "Mongolia",
+        "Mong."
+      ]
+    },
+    {
+      "isoA2": "IN",
+      "isoA3": "IND",
+      "name": "India",
+      "names": [
+        "India",
+        "Republic of India"
+      ]
+    },
+    {
+      "isoA2": "BD",
+      "isoA3": "BGD",
+      "name": "Bangladesh",
+      "names": [
+        "Bangladesh",
+        "People's Republic of Bangladesh",
+        "Bang."
+      ]
+    },
+    {
+      "isoA2": "BT",
+      "isoA3": "BTN",
+      "name": "Bhutan",
+      "names": [
+        "Bhutan",
+        "Kingdom of Bhutan"
+      ]
+    },
+    {
+      "isoA2": "NP",
+      "isoA3": "NPL",
+      "name": "Nepal",
+      "names": [
+        "Nepal"
+      ]
+    },
+    {
+      "isoA2": "PK",
+      "isoA3": "PAK",
+      "name": "Pakistan",
+      "names": [
+        "Pakistan",
+        "Islamic Republic of Pakistan",
+        "Pak."
+      ]
+    },
+    {
+      "isoA2": "AF",
+      "isoA3": "AFG",
+      "name": "Afghanistan",
+      "names": [
+        "Afghanistan",
+        "Islamic State of Afghanistan",
+        "Afg."
+      ]
+    },
+    {
+      "isoA2": "TJ",
+      "isoA3": "TJK",
+      "name": "Tajikistan",
+      "names": [
+        "Tajikistan",
+        "Republic of Tajikistan",
+        "Tjk."
+      ]
+    },
+    {
+      "isoA2": "KG",
+      "isoA3": "KGZ",
+      "name": "Kyrgyzstan",
+      "names": [
+        "Kyrgyzstan",
+        "Kyrgyz Republic",
+        "Kgz."
+      ]
+    },
+    {
+      "isoA2": "TM",
+      "isoA3": "TKM",
+      "name": "Turkmenistan",
+      "names": [
+        "Turkmenistan",
+        "Turkm."
+      ]
+    },
+    {
+      "isoA2": "IR",
+      "isoA3": "IRN",
+      "name": "Iran",
+      "names": [
+        "Iran",
+        "Islamic Republic of Iran",
+        "Iran, Islamic Rep."
+      ]
+    },
+    {
+      "isoA2": "SY",
+      "isoA3": "SYR",
+      "name": "Syria",
+      "names": [
+        "Syria",
+        "Syrian Arab Republic"
+      ]
+    },
+    {
+      "isoA2": "AM",
+      "isoA3": "ARM",
+      "name": "Armenia",
+      "names": [
+        "Armenia",
+        "Republic of Armenia",
+        "Arm."
+      ]
+    },
+    {
+      "isoA2": "SE",
+      "isoA3": "SWE",
+      "name": "Sweden",
+      "names": [
+        "Sweden",
+        "Kingdom of Sweden",
+        "Swe."
+      ]
+    },
+    {
+      "isoA2": "BY",
+      "isoA3": "BLR",
+      "name": "Belarus",
+      "names": [
+        "Belarus",
+        "Republic of Belarus",
+        "Bela."
+      ]
+    },
+    {
+      "isoA2": "UA",
+      "isoA3": "UKR",
+      "name": "Ukraine",
+      "names": [
+        "Ukraine",
+        "Ukr."
+      ]
+    },
+    {
+      "isoA2": "PL",
+      "isoA3": "POL",
+      "name": "Poland",
+      "names": [
+        "Poland",
+        "Republic of Poland",
+        "Pol."
+      ]
+    },
+    {
+      "isoA2": "AT",
+      "isoA3": "AUT",
+      "name": "Austria",
+      "names": [
+        "Austria",
+        "Republic of Austria",
+        "Aust."
+      ]
+    },
+    {
+      "isoA2": "HU",
+      "isoA3": "HUN",
+      "name": "Hungary",
+      "names": [
+        "Hungary",
+        "Republic of Hungary",
+        "Hun."
+      ]
+    },
+    {
+      "isoA2": "MD",
+      "isoA3": "MDA",
+      "name": "Moldova",
+      "names": [
+        "Moldova",
+        "Republic of Moldova",
+        "Mda."
+      ]
+    },
+    {
+      "isoA2": "RO",
+      "isoA3": "ROU",
+      "name": "Romania",
+      "names": [
+        "Romania",
+        "Rom."
+      ]
+    },
+    {
+      "isoA2": "LT",
+      "isoA3": "LTU",
+      "name": "Lithuania",
+      "names": [
+        "Lithuania",
+        "Republic of Lithuania",
+        "Lith."
+      ]
+    },
+    {
+      "isoA2": "LV",
+      "isoA3": "LVA",
+      "name": "Latvia",
+      "names": [
+        "Latvia",
+        "Republic of Latvia",
+        "Lat."
+      ]
+    },
+    {
+      "isoA2": "EE",
+      "isoA3": "EST",
+      "name": "Estonia",
+      "names": [
+        "Estonia",
+        "Republic of Estonia",
+        "Est."
+      ]
+    },
+    {
+      "isoA2": "DE",
+      "isoA3": "DEU",
+      "name": "Germany",
+      "names": [
+        "Germany",
+        "Federal Republic of Germany",
+        "Ger."
+      ]
+    },
+    {
+      "isoA2": "BG",
+      "isoA3": "BGR",
+      "name": "Bulgaria",
+      "names": [
+        "Bulgaria",
+        "Republic of Bulgaria",
+        "Bulg."
+      ]
+    },
+    {
+      "isoA2": "GR",
+      "isoA3": "GRC",
+      "name": "Greece",
+      "names": [
+        "Greece",
+        "Hellenic Republic"
+      ]
+    },
+    {
+      "isoA2": "TR",
+      "isoA3": "TUR",
+      "name": "Turkey",
+      "names": [
+        "Turkey",
+        "Republic of Turkey",
+        "Tur."
+      ]
+    },
+    {
+      "isoA2": "AL",
+      "isoA3": "ALB",
+      "name": "Albania",
+      "names": [
+        "Albania",
+        "Republic of Albania",
+        "Alb."
+      ]
+    },
+    {
+      "isoA2": "HR",
+      "isoA3": "HRV",
+      "name": "Croatia",
+      "names": [
+        "Croatia",
+        "Republic of Croatia",
+        "Cro."
+      ]
+    },
+    {
+      "isoA2": "CH",
+      "isoA3": "CHE",
+      "name": "Switzerland",
+      "names": [
+        "Switzerland",
+        "Swiss Confederation",
+        "Switz."
+      ]
+    },
+    {
+      "isoA2": "LU",
+      "isoA3": "LUX",
+      "name": "Luxembourg",
+      "names": [
+        "Luxembourg",
+        "Grand Duchy of Luxembourg",
+        "Lux."
+      ]
+    },
+    {
+      "isoA2": "BE",
+      "isoA3": "BEL",
+      "name": "Belgium",
+      "names": [
+        "Belgium",
+        "Kingdom of Belgium",
+        "Belg."
+      ]
+    },
+    {
+      "isoA2": "NL",
+      "isoA3": "NLD",
+      "name": "Netherlands",
+      "names": [
+        "Netherlands",
+        "Kingdom of the Netherlands",
+        "Neth."
+      ]
+    },
+    {
+      "isoA2": "PT",
+      "isoA3": "PRT",
+      "name": "Portugal",
+      "names": [
+        "Portugal",
+        "Portuguese Republic",
+        "Port."
+      ]
+    },
+    {
+      "isoA2": "ES",
+      "isoA3": "ESP",
+      "name": "Spain",
+      "names": [
+        "Spain",
+        "Kingdom of Spain",
+        "Sp."
+      ]
+    },
+    {
+      "isoA2": "IE",
+      "isoA3": "IRL",
+      "name": "Ireland",
+      "names": [
+        "Ireland",
+        "Ire."
+      ]
+    },
+    {
+      "isoA2": "NC",
+      "isoA3": "NCL",
+      "name": "New Caledonia",
+      "names": [
+        "New Caledonia",
+        "New C."
+      ]
+    },
+    {
+      "isoA2": "SB",
+      "isoA3": "SLB",
+      "name": "Solomon Islands",
+      "names": [
+        "Solomon Islands",
+        "Solomon Is.",
+        "S. Is."
+      ]
+    },
+    {
+      "isoA2": "NZ",
+      "isoA3": "NZL",
+      "name": "New Zealand",
+      "names": [
+        "New Zealand",
+        "N.Z."
+      ]
+    },
+    {
+      "isoA2": "AU",
+      "isoA3": "AUS",
+      "name": "Australia",
+      "names": [
+        "Australia",
+        "Commonwealth of Australia",
+        "Auz."
+      ]
+    },
+    {
+      "isoA2": "LK",
+      "isoA3": "LKA",
+      "name": "Sri Lanka",
+      "names": [
+        "Sri Lanka",
+        "Democratic Socialist Republic of Sri Lanka",
+        "Sri L."
+      ]
+    },
+    {
+      "isoA2": "CN",
+      "isoA3": "CHN",
+      "name": "People's Republic of China",
+      "names": [
+        "People's Republic of China",
+        "China"
+      ]
+    },
+    {
+      "isoA2": "TW",
+      "isoA3": "TWN",
+      "name": "Taiwan",
+      "names": [
+        "Taiwan"
+      ]
+    },
+    {
+      "isoA2": "IT",
+      "isoA3": "ITA",
+      "name": "Italy",
+      "names": [
+        "Italy",
+        "Italian Republic"
+      ]
+    },
+    {
+      "isoA2": "DK",
+      "isoA3": "DNK",
+      "name": "Denmark",
+      "names": [
+        "Denmark",
+        "Kingdom of Denmark",
+        "Den."
+      ]
+    },
+    {
+      "isoA2": "GB",
+      "isoA3": "GBR",
+      "name": "United Kingdom",
+      "names": [
+        "United Kingdom",
+        "United Kingdom of Great Britain and Northern Ireland",
+        "U.K."
+      ]
+    },
+    {
+      "isoA2": "IS",
+      "isoA3": "ISL",
+      "name": "Iceland",
+      "names": [
+        "Iceland",
+        "Republic of Iceland"
+      ]
+    },
+    {
+      "isoA2": "AZ",
+      "isoA3": "AZE",
+      "name": "Azerbaijan",
+      "names": [
+        "Azerbaijan",
+        "Republic of Azerbaijan",
+        "Aze."
+      ]
+    },
+    {
+      "isoA2": "GE",
+      "isoA3": "GEO",
+      "name": "Georgia",
+      "names": [
+        "Georgia",
+        "Geo."
+      ]
+    },
+    {
+      "isoA2": "PH",
+      "isoA3": "PHL",
+      "name": "Philippines",
+      "names": [
+        "Philippines",
+        "Republic of the Philippines",
+        "Phil."
+      ]
+    },
+    {
+      "isoA2": "MY",
+      "isoA3": "MYS",
+      "name": "Malaysia",
+      "names": [
+        "Malaysia",
+        "Malay."
+      ]
+    },
+    {
+      "isoA2": "BN",
+      "isoA3": "BRN",
+      "name": "Brunei",
+      "names": [
+        "Brunei",
+        "Brunei Darussalam",
+        "Negara Brunei Darussalam"
+      ]
+    },
+    {
+      "isoA2": "SI",
+      "isoA3": "SVN",
+      "name": "Slovenia",
+      "names": [
+        "Slovenia",
+        "Republic of Slovenia",
+        "Slo."
+      ]
+    },
+    {
+      "isoA2": "FI",
+      "isoA3": "FIN",
+      "name": "Finland",
+      "names": [
+        "Finland",
+        "Republic of Finland",
+        "Fin."
+      ]
+    },
+    {
+      "isoA2": "SK",
+      "isoA3": "SVK",
+      "name": "Slovakia",
+      "names": [
+        "Slovakia",
+        "Slovak Republic",
+        "Svk."
+      ]
+    },
+    {
+      "isoA2": "CZ",
+      "isoA3": "CZE",
+      "name": "Czech Republic",
+      "names": [
+        "Czech Republic",
+        "Czechia",
+        "Cz."
+      ]
+    },
+    {
+      "isoA2": "ER",
+      "isoA3": "ERI",
+      "name": "Eritrea",
+      "names": [
+        "Eritrea",
+        "State of Eritrea",
+        "Erit."
+      ]
+    },
+    {
+      "isoA2": "JP",
+      "isoA3": "JPN",
+      "name": "Japan",
+      "names": [
+        "Japan"
+      ]
+    },
+    {
+      "isoA2": "PY",
+      "isoA3": "PRY",
+      "name": "Paraguay",
+      "names": [
+        "Paraguay",
+        "Republic of Paraguay",
+        "Para."
+      ]
+    },
+    {
+      "isoA2": "YE",
+      "isoA3": "YEM",
+      "name": "Yemen",
+      "names": [
+        "Yemen",
+        "Republic of Yemen",
+        "Yem.",
+        "Yemen, Rep."
+      ]
+    },
+    {
+      "isoA2": "SA",
+      "isoA3": "SAU",
+      "name": "Saudi Arabia",
+      "names": [
+        "Saudi Arabia",
+        "Kingdom of Saudi Arabia",
+        "Saud."
+      ]
+    },
+    {
+      "isoA2": "AQ",
+      "isoA3": "ATA",
+      "name": "Antarctica",
+      "names": [
+        "Antarctica",
+        "Ant."
+      ]
+    },
+    {
+      "isoA2": null,
+      "isoA3": null,
+      "name": "Turkish Republic of Northern Cyprus",
+      "names": [
+        "Turkish Republic of Northern Cyprus",
+        "N. Cyprus",
+        "Northern Cyprus",
+        "N. Cy.",
+        "Cyprus, Northern"
+      ]
+    },
+    {
+      "isoA2": "CY",
+      "isoA3": "CYP",
+      "name": "Cyprus",
+      "names": [
+        "Cyprus",
+        "Republic of Cyprus",
+        "Cyp."
+      ]
+    },
+    {
+      "isoA2": "MA",
+      "isoA3": "MAR",
+      "name": "Morocco",
+      "names": [
+        "Morocco",
+        "Kingdom of Morocco",
+        "Mor."
+      ]
+    },
+    {
+      "isoA2": "EG",
+      "isoA3": "EGY",
+      "name": "Egypt",
+      "names": [
+        "Egypt",
+        "Arab Republic of Egypt",
+        "Egypt, Arab Rep."
+      ]
+    },
+    {
+      "isoA2": "LY",
+      "isoA3": "LBY",
+      "name": "Libya",
+      "names": [
+        "Libya"
+      ]
+    },
+    {
+      "isoA2": "ET",
+      "isoA3": "ETH",
+      "name": "Ethiopia",
+      "names": [
+        "Ethiopia",
+        "Federal Democratic Republic of Ethiopia",
+        "Eth."
+      ]
+    },
+    {
+      "isoA2": "DJ",
+      "isoA3": "DJI",
+      "name": "Djibouti",
+      "names": [
+        "Djibouti",
+        "Republic of Djibouti",
+        "Dji."
+      ]
+    },
+    {
+      "isoA2": null,
+      "isoA3": null,
+      "name": "Somaliland",
+      "names": [
+        "Somaliland",
+        "Republic of Somaliland",
+        "Solnd."
+      ]
+    },
+    {
+      "isoA2": "UG",
+      "isoA3": "UGA",
+      "name": "Uganda",
+      "names": [
+        "Uganda",
+        "Republic of Uganda",
+        "Uga."
+      ]
+    },
+    {
+      "isoA2": "RW",
+      "isoA3": "RWA",
+      "name": "Rwanda",
+      "names": [
+        "Rwanda",
+        "Republic of Rwanda",
+        "Rwa."
+      ]
+    },
+    {
+      "isoA2": "BA",
+      "isoA3": "BIH",
+      "name": "Bosnia and Herzegovina",
+      "names": [
+        "Bosnia and Herzegovina",
+        "Bosnia and Herz.",
+        "B.H."
+      ]
+    },
+    {
+      "isoA2": "MK",
+      "isoA3": "MKD",
+      "name": "North Macedonia",
+      "names": [
+        "North Macedonia",
+        "Republic of North Macedonia",
+        "N. Mac."
+      ]
+    },
+    {
+      "isoA2": "RS",
+      "isoA3": "SRB",
+      "name": "Serbia",
+      "names": [
+        "Serbia",
+        "Republic of Serbia",
+        "Serb."
+      ]
+    },
+    {
+      "isoA2": "ME",
+      "isoA3": "MNE",
+      "name": "Montenegro",
+      "names": [
+        "Montenegro",
+        "Mont."
+      ]
+    },
+    {
+      "isoA2": "XK",
+      "isoA3": null,
+      "name": "Kosovo",
+      "names": [
+        "Kosovo",
+        "Republic of Kosovo",
+        "Kos."
+      ]
+    },
+    {
+      "isoA2": "TT",
+      "isoA3": "TTO",
+      "name": "Trinidad and Tobago",
+      "names": [
+        "Trinidad and Tobago",
+        "Republic of Trinidad and Tobago",
+        "Tr.T."
+      ]
+    },
+    {
+      "isoA2": "SS",
+      "isoA3": "SSD",
+      "name": "South Sudan",
+      "names": [
+        "South Sudan",
+        "S. Sudan",
+        "Republic of South Sudan",
+        "S. Sud."
+      ]
+    }
+  ]
+}

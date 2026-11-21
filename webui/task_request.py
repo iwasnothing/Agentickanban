@@ -107,8 +107,8 @@ def build_superagent_prompt(req: dict, marker: str) -> str:
         "   - Acceptance criteria: concrete unchecked checkboxes (`- [ ] ...`).",
         "   - Visualization: leave `# Visualization` at status pending (ticket_create already adds it). "
         "Add a requirement — not an official AC checkbox — that the worker must, as the last step, "
-        "call ticket_submit_visualization with a valid A2UI v1.0 snapshot (AgGrid, GraphicWalker, or "
-        "GanttChart) or skip with a reason if there is no natural visual.",
+        "call ticket_submit_visualization with a valid A2UI v1.0 snapshot (AgGrid, GraphicWalker, "
+        "GeoMap, GanttChart, or MermaidDiagram) or skip with a reason if there is no natural visual.",
         "   Official acceptance-criteria boxes are human-in-the-loop: NEVER tick them, even after you "
         "review the work or move the card. Moving to Done is not acceptance.",
         "2. Call mcp__kanban-tickets__ticket_create ONCE with those Superagent-authored fields "
