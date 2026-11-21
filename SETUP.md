@@ -265,11 +265,12 @@ export AIBOTS_WORKSPACES_ROOT="${AIBOTS_WORKSPACES_ROOT:-$KANBAN_ROOT/aibots/wor
 # export KANBAN_WEBUI_ENV_FILE="$KANBAN_SECRETS_DIR/kanban-webui.env"
 ```
 
-**OpenMausBot** (headless, loopback). The reference deployment runs the CLI outside tmux; a tmux session is a good idea on a fresh box:
+**OpenMausBot** (headless, loopback). Use this repo's wrapper. It always exports `OPENROUTER_API_KEY` from the key file, overriding any inherited value: a stale key in the box or tmux global environment otherwise reaches every `opencode acp` worker and fails with HTTP 401 "User not found". It tees to `.state/openmausbot-serve.log`:
 
 ```sh
-# CLI install:
-tmux new-session -d -s openmausbot "openmausbot serve --local --no-open --no-pair --port 8799"
+# CLI install (recommended):
+tmux new-session -d -s openmausbot "$AIBOTS_CONTROL_ROOT/scripts/start_openmausbot.sh"
+# Do not keep a key in the tmux global env: tmux set-environment -gu OPENROUTER_API_KEY
 # or from the pinned checkout:
 # tmux new-session -d -s openmausbot -c "$KANBAN_ROOT/OpenMausBot" "pnpm dev:server"
 ```
@@ -319,6 +320,8 @@ curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3082
 # OpenMausBot
 curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8799
 openmausbot status     # or: openmausbot doctor --host
+# Worker key: fingerprints only (never prints the key), plus a free-model OpenCode AUTH_OK
+"$AIBOTS_CONTROL_ROOT/scripts/check_openrouter_key.sh" --auth
 
 # Create a ticket in the control plane
 cd "$AIBOTS_CONTROL_ROOT"
@@ -338,7 +341,10 @@ A scripted loop that does not need the LLM is `.venv/bin/python scripts/e2e_smok
 - Approve a gated command by hand: `bin/gate approve --bot bot-001 -- "pip install requests"`. Check first with `bin/gate check --bot bot-001 -- "<cmd>"`.
 - Run the watchdog once without applying: `bin/watchdog once --no-apply`.
 - Tests: `.venv/bin/python -m pytest -q`.
-- GitHub sync: set `github.repo` / `github.project` in `superagent.yaml` or `GITHUB_REPO` / `GITHUB_PROJECT`. Markdown tickets stay authoritative.
+- GitHub sync: set `github.repo` / `github.project` in `superagent.yaml` or `GITHUB_REPO` / `GITHUB_PROJECT`. Markdown tickets stay authoritative. The sync sets the Project **Status** first and then reopens or closes the issue. This matters because the Projects v2 built-in workflows ("Item closed → Done", "Status Done → close") otherwise re-close an issue moved out of Done. After a state change, the sync reads back the issue state and Status and repairs them up to `github.verify_attempts` times (default 3, `verify_delay_seconds` 2). A warning is logged if they still disagree.
+- Visualizations: the worker writes `.ticket/visualization.json` (`{ticket_id, component, reason, messages}` or a skip object) in its workspace. The control plane validates and publishes it after every turn. Superagent can also publish by path with `ticket_submit_visualization(ticket_id, messages_file=".ticket/visualization.json")`; the file must be in the bot workspace, `.json`, at most 1 MiB. Review notes that claim "published" while the section is not `published` get a guard line. Workers can self-check with `.venv/bin/python -m scripts.ticket_sync.check_snapshot <abs path>`.
+- Manual OpenCode checks: use `opencode run --standalone ...`. Without it, `run` attaches to a background `opencode serve --service` that keeps the environment it was first started with. Workers (`opencode acp`) always start a private server.
+- Restart OpenMausBot: `tmux kill-session -t openmausbot` and then start the wrapper again. Check first that no worker turn is running.
 - Official DSH hourly-check and upgrade procedures stay in upstream `docs/006-deployment.md`.
 - More operation detail (MCP tool names, sandbox, runbooks) is in `README.md`.
 

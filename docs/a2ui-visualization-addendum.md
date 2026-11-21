@@ -32,7 +32,9 @@ Superagent requires a final-work visualization as the last worker step. The work
 
 1. During triage, Superagent adds a `# Visualization` section (status `pending`) and a requirement to publish or skip a visualization. It does **not** pick the component, and it does **not** add this as an official acceptance-criteria checkbox.
 2. The worker brief includes the catalog id, the catalog `instructions`, and the `ticket_submit_visualization` tool contract.
-3. After the substantive work, the worker chooses `AgGrid`, `GraphicWalker`, or `GanttChart` (or skips) and calls `ticket_submit_visualization`.
+3. After the substantive work, the worker chooses a component (or skips) and writes `.ticket/visualization.json` (`{ticket_id, component, reason, messages}` or `{ticket_id, skipped, skip_reason}`). Workers have no ticket tools.
+   After every turn, `BotManager` validates and publishes that file through `TicketStore.submit_visualization_file`. The file must be inside the assignee workspace, `.json`, at most 1 MiB, and its `ticket_id` must match. The file is de-duplicated by sha256 per session, and the result is logged in the Execution Log.
+   Superagent may call `ticket_submit_visualization(messages_file=...)` instead of pasting large JSON. A review note or Final Review that claims a chart is published while the status is not `published` gets a control-plane guard line. (Added 2026-11-21 after AK-12.)
 4. The tool validates the message list against A2UI v1.0 plus this catalog, redacts secrets, writes `attachments/<ticket-id>/a2ui-v1.json`, and updates the `# Visualization` section.
 5. The local board loads that snapshot into a render area in the ticket drawer. GitHub syncs only the short markdown section and the attachment file, not a live renderer.
 6. If the worker finishes without a submit, Superagent reminds once. If it is still missing, the ticket can move to In Review with status `missing`. Official AC stay unchecked.
