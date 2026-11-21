@@ -93,5 +93,9 @@ Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong 
 - Reviewed at 2026-11-21 22:20
 - Worker (MausBot / bot-001) failed to start due to OpenRouter authentication error: "OpenCode's OpenRouter key for this model is missing or was rejected. Fix it with `opencode auth login`, or choose another model." The bot's engine stopped unexpectedly (state: failed, activity: dead). No tool activity was recorded. The ticket remains in **in-progress** column. Blocker: worker host authentication — the assigned bot cannot run because its configured OpenRouter API key is missing/invalid for the free model (nvidia/nemotron-3-ultra-550b-a55b:free). This must be resolved by the platform operator (configure valid OpenRouter credentials or assign a bot with working auth) before work can proceed. No workaround invented; ticket stays in in-progress with this exact block recorded.
 
+## Turn 2 Review (superagent)
+- Reviewed at 2026-11-21 22:26
+- Worker auth blocker was fixed: OpenMausBot was restarted with a valid OpenRouter credential by the operator, and a tiny OpenCode run on openrouter/nvidia/nemotron-3-ultra-550b-a55b:free succeeded. Retrying the worker loop with a fresh session for bot-001.
+
 # Final Review
 - (filled when done)
