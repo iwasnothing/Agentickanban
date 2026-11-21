@@ -69,5 +69,29 @@ Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong 
 - Assigned to bot-001: highest score 2 (hits: api)
 - Moved to to-do
 
+## Session started (bot-001)
+- Session 65d6d699-4fdf-46f5-b1a2-2a64200dffc7 on branch bots/bot-001 at 2026-11-21 22:18
+- Attachments copied: none
+
+## Turn 1 (bot-001)
+- Prompt sent at 2026-11-21 22:18 (session 65d6d699-4fdf-46f5-b1a2-2a64200dffc7)
+- Prompt: Start by exploring HKO data sources and fetching the 2026 daily data. Document your progress in the ticket's Execution Log via the normal Kanban flow.
+
+## Turn 1 result (bot-001)
+- Status: failed at 2026-11-21 22:18 (5s elapsed)
+- In-progress activity: no tool calls recorded yet; turn finished.
+
+## Turn 2 (bot-001)
+- Prompt sent at 2026-11-21 22:19 (session 65d6d699-4fdf-46f5-b1a2-2a64200dffc7)
+- Prompt: Remember: Do NOT invent or interpolate values. Only use officially published HKO figures.
+
+## Turn 2 result (bot-001)
+- Status: failed at 2026-11-21 22:19 (0s elapsed)
+- In-progress activity: no tool calls recorded yet; turn finished.
+
+## Turn 2 Review (superagent)
+- Reviewed at 2026-11-21 22:20
+- Worker (MausBot / bot-001) failed to start due to OpenRouter authentication error: "OpenCode's OpenRouter key for this model is missing or was rejected. Fix it with `opencode auth login`, or choose another model." The bot's engine stopped unexpectedly (state: failed, activity: dead). No tool activity was recorded. The ticket remains in **in-progress** column. Blocker: worker host authentication — the assigned bot cannot run because its configured OpenRouter API key is missing/invalid for the free model (nvidia/nemotron-3-ultra-550b-a55b:free). This must be resolved by the platform operator (configure valid OpenRouter credentials or assign a bot with working auth) before work can proceed. No workaround invented; ticket stays in in-progress with this exact block recorded.
+
 # Final Review
 - (filled when done)
