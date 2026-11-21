@@ -195,6 +195,42 @@ function renderGantt(comp, model) {
   return wrap;
 }
 
+function agGridFilterForType(type) {
+  const t = String(type || "text").toLowerCase();
+  if (t === "number") return "agNumberColumnFilter";
+  if (t === "date") return "agDateColumnFilter";
+  return "agTextColumnFilter";
+}
+
+function agDateStringComparator(filterLocalDateAtMidnight, cellValue) {
+  if (cellValue == null || cellValue === "") return -1;
+  const raw = String(cellValue);
+  const iso = /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) + "T00:00:00" : raw;
+  const cellDate = new Date(iso);
+  if (Number.isNaN(cellDate.getTime())) return -1;
+  const cell = new Date(cellDate.getFullYear(), cellDate.getMonth(), cellDate.getDate()).getTime();
+  const filter = filterLocalDateAtMidnight.getTime();
+  if (cell < filter) return -1;
+  if (cell > filter) return 1;
+  return 0;
+}
+
+let agGridCommunityRegistered = false;
+
+function registerAgGridCommunityModules(mod) {
+  if (agGridCommunityRegistered) return;
+  const ModuleRegistry = mod.ModuleRegistry || mod.default?.ModuleRegistry;
+  const AllCommunityModule = mod.AllCommunityModule || mod.default?.AllCommunityModule;
+  if (!ModuleRegistry || typeof ModuleRegistry.registerModules !== "function") {
+    throw new Error("ag-grid-community ModuleRegistry.registerModules not found");
+  }
+  if (!AllCommunityModule) {
+    throw new Error("ag-grid-community AllCommunityModule not found");
+  }
+  ModuleRegistry.registerModules([AllCommunityModule]);
+  agGridCommunityRegistered = true;
+}
+
 async function renderAgGrid(comp, model, mount, teardowns) {
   ensureStylesheet(PINNED.agGridCss);
   ensureStylesheet(PINNED.agThemeCss);
@@ -211,18 +247,26 @@ async function renderAgGrid(comp, model, mount, teardowns) {
   mount.appendChild(host);
   try {
     const mod = await import(PINNED.agGrid);
+    registerAgGridCommunityModules(mod);
     const createGrid = mod.createGrid || (mod.ModuleRegistry && mod.createGrid) || mod.default?.createGrid;
     if (!createGrid) throw new Error("ag-grid-community createGrid not found");
     const editable = !!comp.editable;
     const grid = createGrid(host, {
-      columnDefs: columnDefs.map((c) => ({
-        field: c.field,
-        headerName: c.headerName || c.field,
-        editable: editable,
-        filter: true,
-        sortable: true,
-        resizable: true,
-      })),
+      columnDefs: columnDefs.map((c) => {
+        const typ = c.type;
+        const def = {
+          field: c.field,
+          headerName: c.headerName || c.field,
+          editable: editable,
+          filter: agGridFilterForType(typ),
+          sortable: true,
+          resizable: true,
+        };
+        if (String(typ || "").toLowerCase() === "date") {
+          def.filterParams = { comparator: agDateStringComparator };
+        }
+        return def;
+      }),
       rowData,
       pagination: true,
       paginationPageSize: Math.min(100, Math.max(5, comp.pageSize || 20)),

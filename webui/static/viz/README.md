@@ -20,6 +20,8 @@ The host JS and CSS in this folder are committed and served from `/static/viz/` 
 - `https://cdn.jsdelivr.net/npm/ag-grid-community@36.3.0/+esm` plus its official CSS
 - `https://esm.sh/@kanaries/graphic-walker@0.6.0?deps=react@19.2.0,react-dom@19.2.0` plus `style.css` from jsdelivr
 
+After importing AG Grid Community, the host registers `AllCommunityModule` once with `ModuleRegistry.registerModules` before `createGrid`. That is required for the 33+/36 ESM build; without it, header filter menus do not appear. Catalog column `type` values (`text`, `number`, `date`) are mapped to the matching community text, number, or date filter.
+
 The renderer does not follow URLs from the snapshot payload. Reviewer edits in GraphicWalker or an editable AgGrid stay in an in-memory copy; reloading the ticket restores the committed snapshot.
 
 There is no `node_modules` or frontend build step for v1. If you later vendor the libraries, add a `webui/viz/` package and a documented esbuild step, keep `node_modules/` gitignored, and point the import map at the local bundle.
