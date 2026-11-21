@@ -47,8 +47,8 @@ Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong 
 - (none)
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: missing
+- reason: The worker wrote an A2UI snapshot only in its own workspace and never called ticket_submit_visualization; nothing was published.
 
 # Execution Log
 ## Triage (superagent)
