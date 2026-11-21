@@ -1,0 +1,109 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_2026_11_21_a2ui_v2_visualization_test_fictional_geomap_of_a_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "chart"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Illustrative example data only — not official statistics or a real project.",
+          "variant": "caption"
+        },
+        {
+          "id": "chart",
+          "component": "GeoMap",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json",
+          "mode": "both",
+          "atlas": "countries-iso3166-1",
+          "colorScheme": "blues",
+          "title": "Illustrative regional example (fictional figures)",
+          "caption": "Example data only — not official statistics. Unmapped codes appear in the Unmapped list.",
+          "valueLegend": "Example units (fictional)",
+          "regions": {
+            "@path": "/regions"
+          },
+          "points": {
+            "@path": "/points"
+          }
+        }
+      ],
+      "dataModel": {
+        "regions": [
+          {
+            "regionCode": "US",
+            "value": 12,
+            "regionName": "United States",
+            "label": "12 (example)"
+          },
+          {
+            "regionCode": "FR",
+            "value": 8,
+            "regionName": "France",
+            "label": "8 (example)"
+          },
+          {
+            "regionCode": "JP",
+            "value": 15,
+            "regionName": "Japan",
+            "label": "15 (example)"
+          },
+          {
+            "regionCode": "BR",
+            "value": 6,
+            "regionName": "Brazil",
+            "label": "6 (example)"
+          },
+          {
+            "regionCode": "IN",
+            "value": 11,
+            "regionName": "India",
+            "label": "11 (example)"
+          },
+          {
+            "regionCode": "ZA",
+            "value": 4,
+            "regionName": "South Africa",
+            "label": "4 (example)"
+          },
+          {
+            "regionCode": "AU",
+            "value": 7,
+            "regionName": "Australia",
+            "label": "7 (example)"
+          },
+          {
+            "regionCode": "ZZ",
+            "value": 1,
+            "regionName": "Narnia",
+            "label": "unmapped example"
+          }
+        ],
+        "points": [
+          {
+            "lat": 48.86,
+            "lon": 2.35,
+            "label": "Example point: Paris (fictional value 8)",
+            "value": 8
+          },
+          {
+            "lat": 35.68,
+            "lon": 139.69,
+            "label": "Example point: Tokyo (fictional value 15)",
+            "value": 15
+          }
+        ]
+      }
+    }
+  }
+]
