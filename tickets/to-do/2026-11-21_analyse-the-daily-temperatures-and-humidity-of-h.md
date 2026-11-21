@@ -1,6 +1,6 @@
 ---
 id: 2026-11-21_analyse-the-daily-temperatures-and-humidity-of-h
-title: Analyse the daily Temperatures and humidity of Hong Kong in 2026, and give insight
+title: Analyse daily temperatures and humidity of Hong Kong in 2026 with insights
 status: to-do
 assignee_bot: bot-001
 github_issue: 12
@@ -12,10 +12,15 @@ updated_at: '2026-11-21'
 ---
 
 # Objective
-Superagent did not expand this request (fallback path). See Context for the user's high-level description.
+Fetch official 2026 daily temperature and humidity data for Hong Kong from Hong Kong Observatory (HKO), analyse trends and patterns, and produce actionable insights with a visual summary.
 
 # Requirements
-- (none)
+- Fetch daily maximum, minimum, and mean temperature (°C) and relative humidity (%) for Hong Kong for all published days in 2026 from official HKO sources (e.g., HKO Daily Weather Summary, HKO Open Data API, or CSV exports).
+- Do not invent or interpolate values for any day; only use officially published figures. If a day's data is not yet published (today is 2026-11-21 Asia/Hong_Kong), exclude it and note the gap.
+- Compute monthly aggregates: mean of daily mean temperatures, mean of daily max/min temperatures, and mean relative humidity per month.
+- Identify and report heat-stress days (daily max ≥ 33 °C or daily mean ≥ 29 °C with RH ≥ 80%) and cold-surge days (daily min ≤ 12 °C).
+- Produce a markdown report with: data source citations (URLs + access date), monthly summary table, notable events (heat stress, cold surges, record days), and 3–5 actionable insights (e.g., seasonal patterns, anomalies vs. climatology, public-health implications).
+- As the final step, publish an A2UI v1.0 visualization snapshot via ticket_submit_visualization using AgGrid (tabular monthly summary), GraphicWalker (interactive daily charts), or MermaidDiagram (trend chart); or skip with a reason if no natural visual exists.
 
 # Context
 - Requested via the Agentic Kanban web UI (webui-request:ef061fa788).
@@ -23,8 +28,20 @@ Superagent did not expand this request (fallback path). See Context for the user
 - High-level description:
 - Analyse the daily Temperatures and humidity of Hong Kong in 2026, and give insight
 
+**Sources & Constraints (added by Superagent expansion):**
+- Official 2026 Hong Kong weather figures MUST come from Hong Kong Observatory (HKO) official sources (e.g., https://www.hko.gov.hk/en/wxinfo/dailywx/dailywx.htm, HKO Open Data API, or HKO CSV exports).
+- Do NOT invent values and do NOT fill unpublished days.
+- Today is 2026-11-21 Asia/Hong_Kong; days after 2026-11-21 may not yet be published.
+- Worker must use existing box cb-00a9be6c1672 (name: main) via OpenMausBot's `box` MCP if a compute environment is needed.
+- As the last step, the worker MUST call ticket_submit_visualization with a valid A2UI v1.0 snapshot (component: AgGrid, GraphicWalker, GeoMap, GanttChart, or MermaidDiagram) or skip with a reason.
+
 # Acceptance Criteria
-- [ ] (to be defined)
+- [ ] Daily temperature (°C max/min/mean) and humidity (%) data fetched from official HKO source for all published 2026 days up to 2026-11-21
+- [ ] No invented or interpolated values; gaps for unpublished days explicitly noted
+- [ ] Monthly aggregate table computed correctly (mean temp, mean max, mean min, mean RH)
+- [ ] Heat-stress days (≥33 °C max or ≥29 °C mean with RH ≥80%) and cold-surge days (≤12 °C min) identified and listed
+- [ ] Markdown report produced with source citations, monthly table, notable events, and 3–5 actionable insights
+- [ ] A2UI v1.0 visualization snapshot published via ticket_submit_visualization (AgGraphicWalker/Grid/Mermaid) or skipped with reason
 
 # Attachments
 - (none)
