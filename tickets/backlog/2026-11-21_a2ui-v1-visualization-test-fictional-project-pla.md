@@ -26,13 +26,21 @@ This is an A2UI v1 board-visualization test ticket, not a real project assignmen
 - [ ] (to be defined)
 
 # Attachments
-- (none)
+- attachments/2026-11-21_a2ui-v1-visualization-test-fictional-project-pla/a2ui-v1.json
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: published
+- component: GanttChart
+- reason: Illustrative Gantt of an example Meadowlight Notes sprint (fixture schedule only, not a real project).
+- catalog_id: https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json
+- protocol_version: 1.0
+- surface_id: viz_2026_11_21_a2ui_v1_visualization_test_fictional_project_pla_final
+- artifact: attachments/2026-11-21_a2ui-v1-visualization-test-fictional-project-pla/a2ui-v1.json
+- published_at: 2026-11-21
 
 # Execution Log
+## Visualization
+- Visualization published: GanttChart
 
 # Final Review
 - (filled when done)

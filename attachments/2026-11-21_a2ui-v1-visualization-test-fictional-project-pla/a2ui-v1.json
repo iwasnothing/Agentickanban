@@ -1,0 +1,115 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_2026_11_21_a2ui_v1_visualization_test_fictional_project_pla_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "chart"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Example project plan (illustrative only, not a real schedule or customer plan)"
+        },
+        {
+          "id": "chart",
+          "component": "GanttChart",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v1/catalog.json",
+          "title": "Illustrative example sprint plan for Meadowlight Notes (fixture data only, not a real project)",
+          "tasks": {
+            "@path": "/tasks"
+          }
+        }
+      ],
+      "dataModel": {
+        "tasks": [
+          {
+            "id": "kickoff",
+            "name": "Example kickoff (milestone)",
+            "start": "2026-12-01",
+            "end": "2026-12-01",
+            "milestone": true,
+            "progress": 100
+          },
+          {
+            "id": "requirements",
+            "name": "Draft example requirements",
+            "start": "2026-12-01",
+            "end": "2026-12-03",
+            "progress": 100
+          },
+          {
+            "id": "design",
+            "name": "Sketch the example UI",
+            "start": "2026-12-03",
+            "end": "2026-12-05",
+            "dependsOn": [
+              "requirements"
+            ],
+            "progress": 80
+          },
+          {
+            "id": "implement",
+            "name": "Build core example features",
+            "start": "2026-12-05",
+            "end": "2026-12-11",
+            "dependsOn": [
+              "design"
+            ],
+            "progress": 40
+          },
+          {
+            "id": "tests",
+            "name": "Write illustrative tests",
+            "start": "2026-12-09",
+            "end": "2026-12-12",
+            "dependsOn": [
+              "implement"
+            ],
+            "progress": 10
+          },
+          {
+            "id": "staging",
+            "name": "Example staging review (milestone)",
+            "start": "2026-12-13",
+            "end": "2026-12-13",
+            "milestone": true,
+            "dependsOn": [
+              "tests"
+            ],
+            "progress": 0
+          },
+          {
+            "id": "polish",
+            "name": "Polish and wrap-up (example)",
+            "start": "2026-12-13",
+            "end": "2026-12-17",
+            "dependsOn": [
+              "staging"
+            ],
+            "progress": 0
+          },
+          {
+            "id": "launch",
+            "name": "Example launch checkpoint (milestone)",
+            "start": "2026-12-18",
+            "end": "2026-12-18",
+            "milestone": true,
+            "dependsOn": [
+              "polish"
+            ],
+            "progress": 0
+          }
+        ]
+      }
+    }
+  }
+]
