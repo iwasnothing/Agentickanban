@@ -24,13 +24,21 @@ Local board test of the kanban-viz/v2 MermaidDiagram widget. All figures and nam
 - [ ] (to be defined)
 
 # Attachments
-- (none)
+- attachments/2026-11-21_a2ui-v2-visualization-test-fictional-mermaid-flo/a2ui-v1.json
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: published
+- component: MermaidDiagram
+- reason: Illustrative Mermaid flowchart of a fictional process; reviewers may edit the wording and Save.
+- catalog_id: https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json
+- protocol_version: 1.0
+- surface_id: viz_2026_11_21_a2ui_v2_visualization_test_fictional_mermaid_flo_final
+- artifact: attachments/2026-11-21_a2ui-v2-visualization-test-fictional-mermaid-flo/a2ui-v1.json
+- published_at: 2026-11-21
 
 # Execution Log
+## Visualization
+- Visualization published: MermaidDiagram
 
 # Final Review
 - (filled when done)

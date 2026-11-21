@@ -1,0 +1,40 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_2026_11_21_a2ui_v2_visualization_test_fictional_mermaid_flo_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "chart"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Illustrative example data only — not official statistics or a real project.",
+          "variant": "caption"
+        },
+        {
+          "id": "chart",
+          "component": "MermaidDiagram",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json",
+          "title": "Illustrative fictional process flow (not a production architecture)",
+          "source": {
+            "@path": "/source"
+          },
+          "diagramType": "flowchart",
+          "editable": true
+        }
+      ],
+      "dataModel": {
+        "source": "flowchart TD\n  Intake[Ticket intake] --> Triage[Triage]\n  Triage --> Worker[Worker implements]\n  Worker --> Viz[Publish visualization]\n  Viz --> Review[Human review]\n  Review --> Done[Done]\n"
+      }
+    }
+  }
+]
