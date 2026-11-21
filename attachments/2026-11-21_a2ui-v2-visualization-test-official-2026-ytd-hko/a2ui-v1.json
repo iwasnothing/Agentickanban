@@ -1,0 +1,5886 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "viz_2026_11_21_a2ui_v2_visualization_test_official_2026_ytd_hko_final",
+      "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+      "sendDataModel": false,
+      "components": [
+        {
+          "id": "root",
+          "component": "Column",
+          "children": [
+            "title",
+            "caption",
+            "chart"
+          ]
+        },
+        {
+          "id": "title",
+          "component": "Text",
+          "text": "Official HKO daily max / mean / min temperatures (°C), Hong Kong Observatory, 1 January–19 November 2026 (year-to-date, latest published)"
+        },
+        {
+          "id": "caption",
+          "component": "Text",
+          "text": "Official Hong Kong Observatory observations of daily maximum, mean and minimum temperatures (°C) at the Hong Kong Observatory station, 1 January 2026 to 19 November 2026 inclusive (latest day published at retrieval). Retrieved 21 November 2026, 11:31–11:32 HKT (Asia/Hong_Kong). 1 January–31 October 2026: HKO Climate Open Data API on data.weather.gov.hk (CLMMAXT, CLMTEMP, CLMMINT; station HKO; all 304 days flagged complete; listed on the data.gov.hk daily-temperature dataset). 1–19 November 2026: official HKO Daily Extract (Climate Information Service; file last-modified 20 November 2026, 10:30:37 HKT). 20 November and 21 November 2026 (today) were not yet published in either official feed and are not included; no days were interpolated or forecast. The Climate API year-2026 feed had not yet released November at retrieval (that API is updated monthly). The HKO Daily Extract file for July 2026 omits 31 July; that official day is included here from the Climate API (max 27.6, mean 26.0, min 23.9 °C, completeness C). This is a 2026 year-to-date observation series, not a forecast and not 2027 data.",
+          "variant": "caption"
+        },
+        {
+          "id": "chart",
+          "component": "GraphicWalker",
+          "@catalogId": "https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json",
+          "data": {
+            "@path": "/rows"
+          },
+          "fields": {
+            "@path": "/fields"
+          },
+          "chart": {
+            "mark": "line",
+            "x": "date",
+            "y": "temperature_c",
+            "color": "series",
+            "aggregation": "none"
+          }
+        }
+      ],
+      "dataModel": {
+        "fields": [
+          {
+            "name": "date",
+            "type": "temporal"
+          },
+          {
+            "name": "month",
+            "type": "nominal"
+          },
+          {
+            "name": "series",
+            "type": "nominal"
+          },
+          {
+            "name": "temperature_c",
+            "type": "quantitative"
+          }
+        ],
+        "rows": [
+          {
+            "date": "2026-01-01",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 21.7
+          },
+          {
+            "date": "2026-01-01",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.8
+          },
+          {
+            "date": "2026-01-01",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 16.5
+          },
+          {
+            "date": "2026-01-02",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 17.7
+          },
+          {
+            "date": "2026-01-02",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 15.0
+          },
+          {
+            "date": "2026-01-02",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 12.8
+          },
+          {
+            "date": "2026-01-03",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 16.5
+          },
+          {
+            "date": "2026-01-03",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 14.3
+          },
+          {
+            "date": "2026-01-03",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 11.4
+          },
+          {
+            "date": "2026-01-04",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.3
+          },
+          {
+            "date": "2026-01-04",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 17.0
+          },
+          {
+            "date": "2026-01-04",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 14.1
+          },
+          {
+            "date": "2026-01-05",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 22.1
+          },
+          {
+            "date": "2026-01-05",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.3
+          },
+          {
+            "date": "2026-01-05",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 15.1
+          },
+          {
+            "date": "2026-01-06",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 16.8
+          },
+          {
+            "date": "2026-01-06",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 14.0
+          },
+          {
+            "date": "2026-01-06",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 11.8
+          },
+          {
+            "date": "2026-01-07",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 16.4
+          },
+          {
+            "date": "2026-01-07",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 13.4
+          },
+          {
+            "date": "2026-01-07",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 10.9
+          },
+          {
+            "date": "2026-01-08",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 18.1
+          },
+          {
+            "date": "2026-01-08",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 14.9
+          },
+          {
+            "date": "2026-01-08",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 11.8
+          },
+          {
+            "date": "2026-01-09",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 18.9
+          },
+          {
+            "date": "2026-01-09",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 15.7
+          },
+          {
+            "date": "2026-01-09",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 13.0
+          },
+          {
+            "date": "2026-01-10",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.6
+          },
+          {
+            "date": "2026-01-10",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 17.1
+          },
+          {
+            "date": "2026-01-10",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 14.2
+          },
+          {
+            "date": "2026-01-11",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.7
+          },
+          {
+            "date": "2026-01-11",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-01-11",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 14.7
+          },
+          {
+            "date": "2026-01-12",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.6
+          },
+          {
+            "date": "2026-01-12",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-01-12",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 15.7
+          },
+          {
+            "date": "2026-01-13",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 22.5
+          },
+          {
+            "date": "2026-01-13",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.9
+          },
+          {
+            "date": "2026-01-13",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 15.9
+          },
+          {
+            "date": "2026-01-14",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 21.2
+          },
+          {
+            "date": "2026-01-14",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.8
+          },
+          {
+            "date": "2026-01-14",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 17.0
+          },
+          {
+            "date": "2026-01-15",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 23.1
+          },
+          {
+            "date": "2026-01-15",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 19.2
+          },
+          {
+            "date": "2026-01-15",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 16.2
+          },
+          {
+            "date": "2026-01-16",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-01-16",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 19.9
+          },
+          {
+            "date": "2026-01-16",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 16.9
+          },
+          {
+            "date": "2026-01-17",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 24.8
+          },
+          {
+            "date": "2026-01-17",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 20.7
+          },
+          {
+            "date": "2026-01-17",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 17.6
+          },
+          {
+            "date": "2026-01-18",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 22.4
+          },
+          {
+            "date": "2026-01-18",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 20.2
+          },
+          {
+            "date": "2026-01-18",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 18.9
+          },
+          {
+            "date": "2026-01-19",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 21.9
+          },
+          {
+            "date": "2026-01-19",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-01-19",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 18.1
+          },
+          {
+            "date": "2026-01-20",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.1
+          },
+          {
+            "date": "2026-01-20",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.6
+          },
+          {
+            "date": "2026-01-20",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 17.6
+          },
+          {
+            "date": "2026-01-21",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 18.1
+          },
+          {
+            "date": "2026-01-21",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 15.7
+          },
+          {
+            "date": "2026-01-21",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 14.9
+          },
+          {
+            "date": "2026-01-22",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 16.3
+          },
+          {
+            "date": "2026-01-22",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 14.2
+          },
+          {
+            "date": "2026-01-22",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 12.9
+          },
+          {
+            "date": "2026-01-23",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-01-23",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 14.5
+          },
+          {
+            "date": "2026-01-23",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 12.3
+          },
+          {
+            "date": "2026-01-24",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-01-24",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 16.8
+          },
+          {
+            "date": "2026-01-24",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 14.7
+          },
+          {
+            "date": "2026-01-25",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.1
+          },
+          {
+            "date": "2026-01-25",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.2
+          },
+          {
+            "date": "2026-01-25",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 16.6
+          },
+          {
+            "date": "2026-01-26",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 22.6
+          },
+          {
+            "date": "2026-01-26",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 19.7
+          },
+          {
+            "date": "2026-01-26",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 17.8
+          },
+          {
+            "date": "2026-01-27",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 24.8
+          },
+          {
+            "date": "2026-01-27",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 21.1
+          },
+          {
+            "date": "2026-01-27",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 18.9
+          },
+          {
+            "date": "2026-01-28",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 21.3
+          },
+          {
+            "date": "2026-01-28",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.8
+          },
+          {
+            "date": "2026-01-28",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 17.9
+          },
+          {
+            "date": "2026-01-29",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 19.9
+          },
+          {
+            "date": "2026-01-29",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.2
+          },
+          {
+            "date": "2026-01-29",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 16.8
+          },
+          {
+            "date": "2026-01-30",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 20.4
+          },
+          {
+            "date": "2026-01-30",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 19.2
+          },
+          {
+            "date": "2026-01-30",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 17.6
+          },
+          {
+            "date": "2026-01-31",
+            "month": "January",
+            "series": "Maximum",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-01-31",
+            "month": "January",
+            "series": "Mean",
+            "temperature_c": 18.2
+          },
+          {
+            "date": "2026-01-31",
+            "month": "January",
+            "series": "Minimum",
+            "temperature_c": 16.0
+          },
+          {
+            "date": "2026-02-01",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 19.7
+          },
+          {
+            "date": "2026-02-01",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 15.8
+          },
+          {
+            "date": "2026-02-01",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 12.0
+          },
+          {
+            "date": "2026-02-02",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 21.0
+          },
+          {
+            "date": "2026-02-02",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-02-02",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 15.2
+          },
+          {
+            "date": "2026-02-03",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 20.2
+          },
+          {
+            "date": "2026-02-03",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 17.8
+          },
+          {
+            "date": "2026-02-03",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 16.5
+          },
+          {
+            "date": "2026-02-04",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 22.1
+          },
+          {
+            "date": "2026-02-04",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 18.8
+          },
+          {
+            "date": "2026-02-04",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 16.6
+          },
+          {
+            "date": "2026-02-05",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-02-05",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 20.9
+          },
+          {
+            "date": "2026-02-05",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.1
+          },
+          {
+            "date": "2026-02-06",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-02-06",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 22.1
+          },
+          {
+            "date": "2026-02-06",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.9
+          },
+          {
+            "date": "2026-02-07",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 21.2
+          },
+          {
+            "date": "2026-02-07",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-02-07",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.3
+          },
+          {
+            "date": "2026-02-08",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 18.4
+          },
+          {
+            "date": "2026-02-08",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 16.5
+          },
+          {
+            "date": "2026-02-08",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 14.9
+          },
+          {
+            "date": "2026-02-09",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 16.4
+          },
+          {
+            "date": "2026-02-09",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 15.5
+          },
+          {
+            "date": "2026-02-09",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 14.1
+          },
+          {
+            "date": "2026-02-10",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-02-10",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 17.9
+          },
+          {
+            "date": "2026-02-10",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 16.4
+          },
+          {
+            "date": "2026-02-11",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-02-11",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 21.0
+          },
+          {
+            "date": "2026-02-11",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.0
+          },
+          {
+            "date": "2026-02-12",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 19.9
+          },
+          {
+            "date": "2026-02-12",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 18.4
+          },
+          {
+            "date": "2026-02-12",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 17.6
+          },
+          {
+            "date": "2026-02-13",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 24.5
+          },
+          {
+            "date": "2026-02-13",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 20.2
+          },
+          {
+            "date": "2026-02-13",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 17.7
+          },
+          {
+            "date": "2026-02-14",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 25.8
+          },
+          {
+            "date": "2026-02-14",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 21.8
+          },
+          {
+            "date": "2026-02-14",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.5
+          },
+          {
+            "date": "2026-02-15",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-02-15",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 22.9
+          },
+          {
+            "date": "2026-02-15",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 20.9
+          },
+          {
+            "date": "2026-02-16",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-02-16",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-02-16",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 22.0
+          },
+          {
+            "date": "2026-02-17",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 22.4
+          },
+          {
+            "date": "2026-02-17",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 19.5
+          },
+          {
+            "date": "2026-02-17",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.2
+          },
+          {
+            "date": "2026-02-18",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-02-18",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-02-18",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 17.9
+          },
+          {
+            "date": "2026-02-19",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 22.4
+          },
+          {
+            "date": "2026-02-19",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-02-19",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 17.8
+          },
+          {
+            "date": "2026-02-20",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 24.6
+          },
+          {
+            "date": "2026-02-20",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 20.9
+          },
+          {
+            "date": "2026-02-20",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 18.6
+          },
+          {
+            "date": "2026-02-21",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 23.4
+          },
+          {
+            "date": "2026-02-21",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 21.0
+          },
+          {
+            "date": "2026-02-21",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 19.2
+          },
+          {
+            "date": "2026-02-22",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-02-22",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-02-22",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 20.2
+          },
+          {
+            "date": "2026-02-23",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-02-23",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 21.4
+          },
+          {
+            "date": "2026-02-23",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 20.8
+          },
+          {
+            "date": "2026-02-24",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-02-24",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-02-24",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 19.5
+          },
+          {
+            "date": "2026-02-25",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-02-25",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 22.7
+          },
+          {
+            "date": "2026-02-25",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 21.3
+          },
+          {
+            "date": "2026-02-26",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 21.9
+          },
+          {
+            "date": "2026-02-26",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 20.5
+          },
+          {
+            "date": "2026-02-26",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 19.0
+          },
+          {
+            "date": "2026-02-27",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 22.8
+          },
+          {
+            "date": "2026-02-27",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 21.4
+          },
+          {
+            "date": "2026-02-27",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 20.4
+          },
+          {
+            "date": "2026-02-28",
+            "month": "February",
+            "series": "Maximum",
+            "temperature_c": 21.8
+          },
+          {
+            "date": "2026-02-28",
+            "month": "February",
+            "series": "Mean",
+            "temperature_c": 20.0
+          },
+          {
+            "date": "2026-02-28",
+            "month": "February",
+            "series": "Minimum",
+            "temperature_c": 19.0
+          },
+          {
+            "date": "2026-03-01",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 21.1
+          },
+          {
+            "date": "2026-03-01",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.8
+          },
+          {
+            "date": "2026-03-01",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 18.7
+          },
+          {
+            "date": "2026-03-02",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 23.9
+          },
+          {
+            "date": "2026-03-02",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 22.5
+          },
+          {
+            "date": "2026-03-02",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 21.0
+          },
+          {
+            "date": "2026-03-03",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 22.8
+          },
+          {
+            "date": "2026-03-03",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.8
+          },
+          {
+            "date": "2026-03-03",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 17.0
+          },
+          {
+            "date": "2026-03-04",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-03-04",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 16.5
+          },
+          {
+            "date": "2026-03-04",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 15.4
+          },
+          {
+            "date": "2026-03-05",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-03-05",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.3
+          },
+          {
+            "date": "2026-03-05",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 16.2
+          },
+          {
+            "date": "2026-03-06",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 23.6
+          },
+          {
+            "date": "2026-03-06",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 20.0
+          },
+          {
+            "date": "2026-03-06",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 17.4
+          },
+          {
+            "date": "2026-03-07",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-03-07",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.5
+          },
+          {
+            "date": "2026-03-07",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 18.3
+          },
+          {
+            "date": "2026-03-08",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 22.4
+          },
+          {
+            "date": "2026-03-08",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.1
+          },
+          {
+            "date": "2026-03-08",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 16.8
+          },
+          {
+            "date": "2026-03-09",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 22.8
+          },
+          {
+            "date": "2026-03-09",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.7
+          },
+          {
+            "date": "2026-03-09",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 17.9
+          },
+          {
+            "date": "2026-03-10",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-03-10",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 17.7
+          },
+          {
+            "date": "2026-03-10",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 16.3
+          },
+          {
+            "date": "2026-03-11",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 20.7
+          },
+          {
+            "date": "2026-03-11",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 18.8
+          },
+          {
+            "date": "2026-03-11",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 17.6
+          },
+          {
+            "date": "2026-03-12",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 24.5
+          },
+          {
+            "date": "2026-03-12",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 20.3
+          },
+          {
+            "date": "2026-03-12",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-03-13",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 21.8
+          },
+          {
+            "date": "2026-03-13",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 18.8
+          },
+          {
+            "date": "2026-03-13",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 17.2
+          },
+          {
+            "date": "2026-03-14",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 24.3
+          },
+          {
+            "date": "2026-03-14",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 19.4
+          },
+          {
+            "date": "2026-03-14",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 16.0
+          },
+          {
+            "date": "2026-03-15",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-03-15",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 20.7
+          },
+          {
+            "date": "2026-03-15",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 18.2
+          },
+          {
+            "date": "2026-03-16",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-03-16",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 20.8
+          },
+          {
+            "date": "2026-03-16",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 18.7
+          },
+          {
+            "date": "2026-03-17",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-03-17",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 21.2
+          },
+          {
+            "date": "2026-03-17",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 20.0
+          },
+          {
+            "date": "2026-03-18",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-03-18",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 23.4
+          },
+          {
+            "date": "2026-03-18",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 20.8
+          },
+          {
+            "date": "2026-03-19",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-03-19",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 24.1
+          },
+          {
+            "date": "2026-03-19",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 21.1
+          },
+          {
+            "date": "2026-03-20",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 23.3
+          },
+          {
+            "date": "2026-03-20",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 21.5
+          },
+          {
+            "date": "2026-03-20",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 20.5
+          },
+          {
+            "date": "2026-03-21",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-03-21",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 21.4
+          },
+          {
+            "date": "2026-03-21",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 20.6
+          },
+          {
+            "date": "2026-03-22",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-03-22",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-03-22",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 20.8
+          },
+          {
+            "date": "2026-03-23",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-03-23",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 23.4
+          },
+          {
+            "date": "2026-03-23",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 21.1
+          },
+          {
+            "date": "2026-03-24",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-03-24",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-03-24",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 22.4
+          },
+          {
+            "date": "2026-03-25",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-03-25",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-03-25",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 22.2
+          },
+          {
+            "date": "2026-03-26",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-03-26",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-03-26",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 23.4
+          },
+          {
+            "date": "2026-03-27",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-03-27",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 24.2
+          },
+          {
+            "date": "2026-03-27",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-03-28",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-03-28",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 24.5
+          },
+          {
+            "date": "2026-03-28",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 22.9
+          },
+          {
+            "date": "2026-03-29",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 25.8
+          },
+          {
+            "date": "2026-03-29",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 23.6
+          },
+          {
+            "date": "2026-03-29",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 22.2
+          },
+          {
+            "date": "2026-03-30",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-03-30",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-03-30",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 22.1
+          },
+          {
+            "date": "2026-03-31",
+            "month": "March",
+            "series": "Maximum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-03-31",
+            "month": "March",
+            "series": "Mean",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-03-31",
+            "month": "March",
+            "series": "Minimum",
+            "temperature_c": 24.6
+          },
+          {
+            "date": "2026-04-01",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 27.3
+          },
+          {
+            "date": "2026-04-01",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 24.5
+          },
+          {
+            "date": "2026-04-01",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 22.4
+          },
+          {
+            "date": "2026-04-02",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-04-02",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-04-02",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 22.0
+          },
+          {
+            "date": "2026-04-03",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-04-03",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-04-03",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-04-04",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-04-04",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-04-04",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-04-05",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-04-05",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-04-05",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.1
+          },
+          {
+            "date": "2026-04-06",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-04-06",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-04-06",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-04-07",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-04-07",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-04-07",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-04-08",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-04-08",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 23.4
+          },
+          {
+            "date": "2026-04-08",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-04-09",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-04-09",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-04-09",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.3
+          },
+          {
+            "date": "2026-04-10",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-04-10",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-04-10",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-04-11",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-04-11",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.6
+          },
+          {
+            "date": "2026-04-11",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-04-12",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-04-12",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-04-12",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-04-13",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-04-13",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-04-13",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-04-14",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-04-14",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-04-14",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-04-15",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-04-15",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-04-15",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-04-16",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-04-16",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-04-16",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-04-17",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-04-17",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-04-17",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-04-18",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-04-18",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-04-18",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-04-19",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-04-19",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-04-19",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 24.4
+          },
+          {
+            "date": "2026-04-20",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-04-20",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-04-20",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-04-21",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-04-21",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-04-21",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 24.4
+          },
+          {
+            "date": "2026-04-22",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 29.4
+          },
+          {
+            "date": "2026-04-22",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-04-22",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-04-23",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-04-23",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.8
+          },
+          {
+            "date": "2026-04-23",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.5
+          },
+          {
+            "date": "2026-04-24",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 23.7
+          },
+          {
+            "date": "2026-04-24",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 21.1
+          },
+          {
+            "date": "2026-04-24",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 19.7
+          },
+          {
+            "date": "2026-04-25",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-04-25",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-04-25",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 20.1
+          },
+          {
+            "date": "2026-04-26",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-04-26",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.1
+          },
+          {
+            "date": "2026-04-26",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 22.8
+          },
+          {
+            "date": "2026-04-27",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-04-27",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-04-27",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 23.5
+          },
+          {
+            "date": "2026-04-28",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 29.4
+          },
+          {
+            "date": "2026-04-28",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-04-28",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 24.8
+          },
+          {
+            "date": "2026-04-29",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-04-29",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 24.8
+          },
+          {
+            "date": "2026-04-29",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 22.3
+          },
+          {
+            "date": "2026-04-30",
+            "month": "April",
+            "series": "Maximum",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-04-30",
+            "month": "April",
+            "series": "Mean",
+            "temperature_c": 22.7
+          },
+          {
+            "date": "2026-04-30",
+            "month": "April",
+            "series": "Minimum",
+            "temperature_c": 20.2
+          },
+          {
+            "date": "2026-05-01",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-05-01",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-05-01",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 22.1
+          },
+          {
+            "date": "2026-05-02",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-05-02",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-05-02",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 24.1
+          },
+          {
+            "date": "2026-05-03",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-05-03",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 25.1
+          },
+          {
+            "date": "2026-05-03",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 22.8
+          },
+          {
+            "date": "2026-05-04",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-05-04",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 23.7
+          },
+          {
+            "date": "2026-05-04",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 21.9
+          },
+          {
+            "date": "2026-05-05",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-05-05",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 21.3
+          },
+          {
+            "date": "2026-05-05",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 19.7
+          },
+          {
+            "date": "2026-05-06",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 24.6
+          },
+          {
+            "date": "2026-05-06",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 23.3
+          },
+          {
+            "date": "2026-05-06",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 21.6
+          },
+          {
+            "date": "2026-05-07",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 29.3
+          },
+          {
+            "date": "2026-05-07",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-05-07",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-05-08",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-05-08",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-05-08",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 24.7
+          },
+          {
+            "date": "2026-05-09",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-05-09",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 23.7
+          },
+          {
+            "date": "2026-05-09",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 23.0
+          },
+          {
+            "date": "2026-05-10",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-05-10",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-05-10",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 23.4
+          },
+          {
+            "date": "2026-05-11",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-05-11",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-05-11",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-05-12",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 31.6
+          },
+          {
+            "date": "2026-05-12",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-05-12",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-05-13",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 31.1
+          },
+          {
+            "date": "2026-05-13",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-05-13",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-05-14",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-05-14",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-05-14",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-05-15",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-05-15",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-05-15",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-05-16",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-05-16",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 24.6
+          },
+          {
+            "date": "2026-05-16",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 23.9
+          },
+          {
+            "date": "2026-05-17",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-05-17",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 24.3
+          },
+          {
+            "date": "2026-05-17",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 23.3
+          },
+          {
+            "date": "2026-05-18",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-05-18",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-05-18",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 24.7
+          },
+          {
+            "date": "2026-05-19",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-05-19",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-05-19",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-05-20",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-05-20",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-05-20",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-05-21",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 31.5
+          },
+          {
+            "date": "2026-05-21",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-05-21",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-05-22",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 31.4
+          },
+          {
+            "date": "2026-05-22",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-05-22",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-05-23",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-05-23",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-05-23",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-05-24",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 31.5
+          },
+          {
+            "date": "2026-05-24",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-05-24",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 28.6
+          },
+          {
+            "date": "2026-05-25",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 32.0
+          },
+          {
+            "date": "2026-05-25",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 29.8
+          },
+          {
+            "date": "2026-05-25",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-05-26",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 32.0
+          },
+          {
+            "date": "2026-05-26",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-05-26",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-05-27",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 33.7
+          },
+          {
+            "date": "2026-05-27",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-05-27",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-05-28",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 33.4
+          },
+          {
+            "date": "2026-05-28",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-05-28",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-05-29",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 34.1
+          },
+          {
+            "date": "2026-05-29",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-05-29",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-05-30",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 32.6
+          },
+          {
+            "date": "2026-05-30",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 29.3
+          },
+          {
+            "date": "2026-05-30",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 27.3
+          },
+          {
+            "date": "2026-05-31",
+            "month": "May",
+            "series": "Maximum",
+            "temperature_c": 30.9
+          },
+          {
+            "date": "2026-05-31",
+            "month": "May",
+            "series": "Mean",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-05-31",
+            "month": "May",
+            "series": "Minimum",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-06-01",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 32.3
+          },
+          {
+            "date": "2026-06-01",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-06-01",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-06-02",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 33.3
+          },
+          {
+            "date": "2026-06-02",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-06-02",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-06-03",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 34.3
+          },
+          {
+            "date": "2026-06-03",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.5
+          },
+          {
+            "date": "2026-06-03",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-06-04",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 34.2
+          },
+          {
+            "date": "2026-06-04",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.8
+          },
+          {
+            "date": "2026-06-04",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-06-05",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 34.6
+          },
+          {
+            "date": "2026-06-05",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-06-05",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-06-06",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 30.4
+          },
+          {
+            "date": "2026-06-06",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-06-06",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-06-07",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 32.0
+          },
+          {
+            "date": "2026-06-07",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-06-07",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.8
+          },
+          {
+            "date": "2026-06-08",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 30.9
+          },
+          {
+            "date": "2026-06-08",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-06-08",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-06-09",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-06-09",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-06-09",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-06-10",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 28.6
+          },
+          {
+            "date": "2026-06-10",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-06-10",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-06-11",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-06-11",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-06-11",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-06-12",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 30.4
+          },
+          {
+            "date": "2026-06-12",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-06-12",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-06-13",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-06-13",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-06-13",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-06-14",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 29.5
+          },
+          {
+            "date": "2026-06-14",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-06-14",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 26.6
+          },
+          {
+            "date": "2026-06-15",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-06-15",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.3
+          },
+          {
+            "date": "2026-06-15",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-06-16",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-06-16",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-06-16",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-06-17",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-06-17",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-06-17",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-06-18",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-06-18",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-06-18",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 24.2
+          },
+          {
+            "date": "2026-06-19",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 31.3
+          },
+          {
+            "date": "2026-06-19",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 29.3
+          },
+          {
+            "date": "2026-06-19",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-06-20",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 31.5
+          },
+          {
+            "date": "2026-06-20",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-06-20",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-06-21",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 33.1
+          },
+          {
+            "date": "2026-06-21",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-06-21",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-06-22",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 33.0
+          },
+          {
+            "date": "2026-06-22",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-06-22",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-06-23",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-06-23",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.4
+          },
+          {
+            "date": "2026-06-23",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-06-24",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 32.8
+          },
+          {
+            "date": "2026-06-24",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-06-24",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-06-25",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 32.9
+          },
+          {
+            "date": "2026-06-25",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 30.8
+          },
+          {
+            "date": "2026-06-25",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-06-26",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 31.6
+          },
+          {
+            "date": "2026-06-26",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-06-26",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-06-27",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-06-27",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-06-27",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-06-28",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-06-28",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-06-28",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-06-29",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 31.6
+          },
+          {
+            "date": "2026-06-29",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-06-29",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-06-30",
+            "month": "June",
+            "series": "Maximum",
+            "temperature_c": 32.1
+          },
+          {
+            "date": "2026-06-30",
+            "month": "June",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-06-30",
+            "month": "June",
+            "series": "Minimum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-07-01",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.5
+          },
+          {
+            "date": "2026-07-01",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-07-01",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-07-02",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-07-02",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-07-02",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-07-03",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 31.0
+          },
+          {
+            "date": "2026-07-03",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-07-03",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-07-04",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 32.6
+          },
+          {
+            "date": "2026-07-04",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-07-04",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-07-05",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.0
+          },
+          {
+            "date": "2026-07-05",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-07-05",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-07-06",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 31.6
+          },
+          {
+            "date": "2026-07-06",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-07-06",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-07-07",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 28.6
+          },
+          {
+            "date": "2026-07-07",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-07-07",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-07-08",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-07-08",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-07-08",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.3
+          },
+          {
+            "date": "2026-07-09",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-07-09",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 29.4
+          },
+          {
+            "date": "2026-07-09",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-07-10",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.1
+          },
+          {
+            "date": "2026-07-10",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 29.8
+          },
+          {
+            "date": "2026-07-10",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 26.6
+          },
+          {
+            "date": "2026-07-11",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 34.2
+          },
+          {
+            "date": "2026-07-11",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.4
+          },
+          {
+            "date": "2026-07-11",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-07-12",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 34.5
+          },
+          {
+            "date": "2026-07-12",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 31.1
+          },
+          {
+            "date": "2026-07-12",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-07-13",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.8
+          },
+          {
+            "date": "2026-07-13",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.5
+          },
+          {
+            "date": "2026-07-13",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-07-14",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-07-14",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-07-14",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-07-15",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-07-15",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-07-15",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-07-16",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-07-16",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-07-16",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-07-17",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-07-17",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-07-17",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.8
+          },
+          {
+            "date": "2026-07-18",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 30.5
+          },
+          {
+            "date": "2026-07-18",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 29.1
+          },
+          {
+            "date": "2026-07-18",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-07-19",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-07-19",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 29.3
+          },
+          {
+            "date": "2026-07-19",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-07-20",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-07-20",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-07-20",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-07-21",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 30.9
+          },
+          {
+            "date": "2026-07-21",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-07-21",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-07-22",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.4
+          },
+          {
+            "date": "2026-07-22",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-07-22",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-07-23",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.4
+          },
+          {
+            "date": "2026-07-23",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-07-23",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-07-24",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 33.7
+          },
+          {
+            "date": "2026-07-24",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-07-24",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-07-25",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 34.5
+          },
+          {
+            "date": "2026-07-25",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-07-25",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-07-26",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-07-26",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-07-26",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 24.6
+          },
+          {
+            "date": "2026-07-27",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-07-27",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-07-27",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-07-28",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 29.5
+          },
+          {
+            "date": "2026-07-28",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-07-28",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 25.1
+          },
+          {
+            "date": "2026-07-29",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-07-29",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-07-29",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-07-30",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-07-30",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-07-30",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 24.6
+          },
+          {
+            "date": "2026-07-31",
+            "month": "July",
+            "series": "Maximum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-07-31",
+            "month": "July",
+            "series": "Mean",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-07-31",
+            "month": "July",
+            "series": "Minimum",
+            "temperature_c": 23.9
+          },
+          {
+            "date": "2026-08-01",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-08-01",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-08-01",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-08-02",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-08-02",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-08-02",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 25.1
+          },
+          {
+            "date": "2026-08-03",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-08-03",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-08-03",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-08-04",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.5
+          },
+          {
+            "date": "2026-08-04",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-08-04",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-08-05",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 33.1
+          },
+          {
+            "date": "2026-08-05",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.1
+          },
+          {
+            "date": "2026-08-05",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-08-06",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 34.4
+          },
+          {
+            "date": "2026-08-06",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-08-06",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-08-07",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 33.8
+          },
+          {
+            "date": "2026-08-07",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-08-07",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-08-08",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 34.7
+          },
+          {
+            "date": "2026-08-08",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 31.6
+          },
+          {
+            "date": "2026-08-08",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-08-09",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 36.9
+          },
+          {
+            "date": "2026-08-09",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 32.9
+          },
+          {
+            "date": "2026-08-09",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-08-10",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 35.4
+          },
+          {
+            "date": "2026-08-10",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 32.3
+          },
+          {
+            "date": "2026-08-10",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-08-11",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 35.1
+          },
+          {
+            "date": "2026-08-11",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-08-11",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-08-12",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 34.5
+          },
+          {
+            "date": "2026-08-12",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 31.7
+          },
+          {
+            "date": "2026-08-12",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-08-13",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 33.8
+          },
+          {
+            "date": "2026-08-13",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 31.4
+          },
+          {
+            "date": "2026-08-13",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-08-14",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-08-14",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-08-14",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.6
+          },
+          {
+            "date": "2026-08-15",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-08-15",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-08-15",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-08-16",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 33.6
+          },
+          {
+            "date": "2026-08-16",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 30.5
+          },
+          {
+            "date": "2026-08-16",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-08-17",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.3
+          },
+          {
+            "date": "2026-08-17",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-08-17",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-08-18",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-08-18",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-08-18",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-08-19",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.8
+          },
+          {
+            "date": "2026-08-19",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-08-19",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-08-20",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-08-20",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-08-20",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-08-21",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 31.5
+          },
+          {
+            "date": "2026-08-21",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-08-21",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-08-22",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-08-22",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.3
+          },
+          {
+            "date": "2026-08-22",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-08-23",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.0
+          },
+          {
+            "date": "2026-08-23",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-08-23",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.6
+          },
+          {
+            "date": "2026-08-24",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 33.0
+          },
+          {
+            "date": "2026-08-24",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-08-24",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-08-25",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 31.1
+          },
+          {
+            "date": "2026-08-25",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.8
+          },
+          {
+            "date": "2026-08-25",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-08-26",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-08-26",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-08-26",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-08-27",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-08-27",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-08-27",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-08-28",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-08-28",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-08-28",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.6
+          },
+          {
+            "date": "2026-08-29",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 32.8
+          },
+          {
+            "date": "2026-08-29",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-08-29",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-08-30",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-08-30",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 29.1
+          },
+          {
+            "date": "2026-08-30",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 28.1
+          },
+          {
+            "date": "2026-08-31",
+            "month": "August",
+            "series": "Maximum",
+            "temperature_c": 29.5
+          },
+          {
+            "date": "2026-08-31",
+            "month": "August",
+            "series": "Mean",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-08-31",
+            "month": "August",
+            "series": "Minimum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-09-01",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-09-01",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-09-01",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 26.3
+          },
+          {
+            "date": "2026-09-02",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-09-02",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-09-02",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-09-03",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-09-03",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-09-03",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-09-04",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.0
+          },
+          {
+            "date": "2026-09-04",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-09-04",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-09-05",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-09-05",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-09-05",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-09-06",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-09-06",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-09-06",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-09-07",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-09-07",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-09-07",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-09-08",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.7
+          },
+          {
+            "date": "2026-09-08",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-09-08",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-09-09",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-09-09",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.1
+          },
+          {
+            "date": "2026-09-09",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-09-10",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.9
+          },
+          {
+            "date": "2026-09-10",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-09-10",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-09-11",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.6
+          },
+          {
+            "date": "2026-09-11",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.4
+          },
+          {
+            "date": "2026-09-11",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-09-12",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 33.1
+          },
+          {
+            "date": "2026-09-12",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.1
+          },
+          {
+            "date": "2026-09-12",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-09-13",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.7
+          },
+          {
+            "date": "2026-09-13",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-09-13",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-09-14",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-09-14",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-09-14",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-09-15",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.4
+          },
+          {
+            "date": "2026-09-15",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-09-15",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-09-16",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.5
+          },
+          {
+            "date": "2026-09-16",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-09-16",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-09-17",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.4
+          },
+          {
+            "date": "2026-09-17",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-09-17",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-09-18",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.7
+          },
+          {
+            "date": "2026-09-18",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-09-18",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-09-19",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 33.2
+          },
+          {
+            "date": "2026-09-19",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-09-19",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-09-20",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 33.1
+          },
+          {
+            "date": "2026-09-20",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.5
+          },
+          {
+            "date": "2026-09-20",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-09-21",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 33.0
+          },
+          {
+            "date": "2026-09-21",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-09-21",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.8
+          },
+          {
+            "date": "2026-09-22",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-09-22",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.6
+          },
+          {
+            "date": "2026-09-22",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-09-23",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 31.9
+          },
+          {
+            "date": "2026-09-23",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.9
+          },
+          {
+            "date": "2026-09-23",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-09-24",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.2
+          },
+          {
+            "date": "2026-09-24",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-09-24",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.3
+          },
+          {
+            "date": "2026-09-25",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.5
+          },
+          {
+            "date": "2026-09-25",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-09-25",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-09-26",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.1
+          },
+          {
+            "date": "2026-09-26",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-09-26",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-09-27",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.7
+          },
+          {
+            "date": "2026-09-27",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.3
+          },
+          {
+            "date": "2026-09-27",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 27.1
+          },
+          {
+            "date": "2026-09-28",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 32.5
+          },
+          {
+            "date": "2026-09-28",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 29.9
+          },
+          {
+            "date": "2026-09-28",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-09-29",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 33.1
+          },
+          {
+            "date": "2026-09-29",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-09-29",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-09-30",
+            "month": "September",
+            "series": "Maximum",
+            "temperature_c": 34.2
+          },
+          {
+            "date": "2026-09-30",
+            "month": "September",
+            "series": "Mean",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-09-30",
+            "month": "September",
+            "series": "Minimum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-10-01",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 33.6
+          },
+          {
+            "date": "2026-10-01",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 30.4
+          },
+          {
+            "date": "2026-10-01",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-10-02",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.7
+          },
+          {
+            "date": "2026-10-02",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-10-02",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-10-03",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.6
+          },
+          {
+            "date": "2026-10-03",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.3
+          },
+          {
+            "date": "2026-10-03",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-10-04",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-10-04",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-10-04",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-10-05",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.2
+          },
+          {
+            "date": "2026-10-05",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-10-05",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.1
+          },
+          {
+            "date": "2026-10-06",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-10-06",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-10-06",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 23.3
+          },
+          {
+            "date": "2026-10-07",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 28.8
+          },
+          {
+            "date": "2026-10-07",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-10-07",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 23.5
+          },
+          {
+            "date": "2026-10-08",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-10-08",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-10-08",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-10-09",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.6
+          },
+          {
+            "date": "2026-10-09",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-10-09",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.7
+          },
+          {
+            "date": "2026-10-10",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.1
+          },
+          {
+            "date": "2026-10-10",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-10-10",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-10-11",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.0
+          },
+          {
+            "date": "2026-10-11",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-10-11",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-10-12",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.3
+          },
+          {
+            "date": "2026-10-12",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-10-12",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-10-13",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.0
+          },
+          {
+            "date": "2026-10-13",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-10-13",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-10-14",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.0
+          },
+          {
+            "date": "2026-10-14",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.0
+          },
+          {
+            "date": "2026-10-14",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-10-15",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-10-15",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-10-15",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.6
+          },
+          {
+            "date": "2026-10-16",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.8
+          },
+          {
+            "date": "2026-10-16",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-10-16",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.2
+          },
+          {
+            "date": "2026-10-17",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-10-17",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-10-17",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-10-18",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.5
+          },
+          {
+            "date": "2026-10-18",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-10-18",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-10-19",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.9
+          },
+          {
+            "date": "2026-10-19",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.5
+          },
+          {
+            "date": "2026-10-19",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-10-20",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.8
+          },
+          {
+            "date": "2026-10-20",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-10-20",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-10-21",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 32.5
+          },
+          {
+            "date": "2026-10-21",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-10-21",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 26.8
+          },
+          {
+            "date": "2026-10-22",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.7
+          },
+          {
+            "date": "2026-10-22",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-10-22",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-10-23",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 32.3
+          },
+          {
+            "date": "2026-10-23",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.7
+          },
+          {
+            "date": "2026-10-23",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 23.8
+          },
+          {
+            "date": "2026-10-24",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 31.9
+          },
+          {
+            "date": "2026-10-24",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 28.2
+          },
+          {
+            "date": "2026-10-24",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-10-25",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.5
+          },
+          {
+            "date": "2026-10-25",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-10-25",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 24.3
+          },
+          {
+            "date": "2026-10-26",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-10-26",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.5
+          },
+          {
+            "date": "2026-10-26",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.6
+          },
+          {
+            "date": "2026-10-27",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.7
+          },
+          {
+            "date": "2026-10-27",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-10-27",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 24.5
+          },
+          {
+            "date": "2026-10-28",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-10-28",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 26.0
+          },
+          {
+            "date": "2026-10-28",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 24.8
+          },
+          {
+            "date": "2026-10-29",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.0
+          },
+          {
+            "date": "2026-10-29",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 26.5
+          },
+          {
+            "date": "2026-10-29",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.2
+          },
+          {
+            "date": "2026-10-30",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 30.2
+          },
+          {
+            "date": "2026-10-30",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-10-30",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.0
+          },
+          {
+            "date": "2026-10-31",
+            "month": "October",
+            "series": "Maximum",
+            "temperature_c": 29.2
+          },
+          {
+            "date": "2026-10-31",
+            "month": "October",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-10-31",
+            "month": "October",
+            "series": "Minimum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-11-01",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 29.5
+          },
+          {
+            "date": "2026-11-01",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-11-01",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-11-02",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 31.1
+          },
+          {
+            "date": "2026-11-02",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 27.9
+          },
+          {
+            "date": "2026-11-02",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-11-03",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 28.3
+          },
+          {
+            "date": "2026-11-03",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 26.9
+          },
+          {
+            "date": "2026-11-03",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-11-04",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 28.7
+          },
+          {
+            "date": "2026-11-04",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-11-04",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-11-05",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 30.3
+          },
+          {
+            "date": "2026-11-05",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-11-05",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-11-06",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 30.1
+          },
+          {
+            "date": "2026-11-06",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 27.6
+          },
+          {
+            "date": "2026-11-06",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 26.4
+          },
+          {
+            "date": "2026-11-07",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 27.0
+          },
+          {
+            "date": "2026-11-07",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-11-07",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 24.5
+          },
+          {
+            "date": "2026-11-08",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-11-08",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 25.8
+          },
+          {
+            "date": "2026-11-08",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 24.2
+          },
+          {
+            "date": "2026-11-09",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 26.1
+          },
+          {
+            "date": "2026-11-09",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 23.5
+          },
+          {
+            "date": "2026-11-09",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 19.8
+          },
+          {
+            "date": "2026-11-10",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 22.7
+          },
+          {
+            "date": "2026-11-10",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 19.6
+          },
+          {
+            "date": "2026-11-10",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 17.5
+          },
+          {
+            "date": "2026-11-11",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-11-11",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 21.5
+          },
+          {
+            "date": "2026-11-11",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 18.0
+          },
+          {
+            "date": "2026-11-12",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-11-12",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 24.4
+          },
+          {
+            "date": "2026-11-12",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 21.9
+          },
+          {
+            "date": "2026-11-13",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 26.7
+          },
+          {
+            "date": "2026-11-13",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 24.9
+          },
+          {
+            "date": "2026-11-13",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 23.8
+          },
+          {
+            "date": "2026-11-14",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 25.5
+          },
+          {
+            "date": "2026-11-14",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 24.1
+          },
+          {
+            "date": "2026-11-14",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 23.1
+          },
+          {
+            "date": "2026-11-15",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 25.9
+          },
+          {
+            "date": "2026-11-15",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 24.0
+          },
+          {
+            "date": "2026-11-15",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 22.1
+          },
+          {
+            "date": "2026-11-16",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 27.2
+          },
+          {
+            "date": "2026-11-16",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 24.8
+          },
+          {
+            "date": "2026-11-16",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 23.2
+          },
+          {
+            "date": "2026-11-17",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 27.4
+          },
+          {
+            "date": "2026-11-17",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 25.4
+          },
+          {
+            "date": "2026-11-17",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 24.4
+          },
+          {
+            "date": "2026-11-18",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 27.3
+          },
+          {
+            "date": "2026-11-18",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 24.4
+          },
+          {
+            "date": "2026-11-18",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 21.9
+          },
+          {
+            "date": "2026-11-19",
+            "month": "November",
+            "series": "Maximum",
+            "temperature_c": 22.0
+          },
+          {
+            "date": "2026-11-19",
+            "month": "November",
+            "series": "Mean",
+            "temperature_c": 20.5
+          },
+          {
+            "date": "2026-11-19",
+            "month": "November",
+            "series": "Minimum",
+            "temperature_c": 19.4
+          }
+        ]
+      }
+    }
+  }
+]

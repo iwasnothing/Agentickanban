@@ -31,13 +31,21 @@ This is an A2UI v2 board-visualization test ticket, not a real climate-research 
 - [ ] (to be defined)
 
 # Attachments
-- (none)
+- attachments/2026-11-21_a2ui-v2-visualization-test-official-2026-ytd-hko/a2ui-v1.json
 
 # Visualization
-- status: pending
-- (worker publishes a catalog snapshot, or skips with a reason)
+- status: published
+- component: GraphicWalker
+- reason: Official GraphicWalker time series of HKO daily maximum, mean and minimum temperatures (°C) at the Hong Kong Observatory, 1 January–19 November 2026 (latest published day at retrieval on 21 November 2026). Official observations only; not a forecast and not 2027 data.
+- catalog_id: https://github.com/iwasnothing/Agentickanban/catalogs/kanban-viz/v2/catalog.json
+- protocol_version: 1.0
+- surface_id: viz_2026_11_21_a2ui_v2_visualization_test_official_2026_ytd_hko_final
+- artifact: attachments/2026-11-21_a2ui-v2-visualization-test-official-2026-ytd-hko/a2ui-v1.json
+- published_at: 2026-11-21
 
 # Execution Log
+## Visualization
+- Visualization published: GraphicWalker
 
 # Final Review
 - (filled when done)
