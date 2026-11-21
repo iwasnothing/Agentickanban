@@ -5,6 +5,8 @@ Markdown is authoritative. Mapping:
   body sections        -> issue body
   labels               -> issue labels (+ status/<column>, bot/<bot-id>, priority/<p>)
   status (folder)      -> Projects v2 "Status" single-select option; done -> issue closed
+                          (Status is written before the issue is reopened/closed, then both are
+                          read back and repaired; see GitHubSync.sync)
   assignee_bot         -> Projects v2 "Bot" single-select custom field
   priority             -> Projects v2 "Priority" single-select custom field
 
@@ -23,6 +25,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime
@@ -85,6 +88,10 @@ class GitHubSync:
         self.cache_path = s.state_dir / "github-project-cache.json"
         self.actions: list[str] = []
         self.warnings: list[str] = []
+        # Read-back/repair after an open<->closed change (GitHub project automation is async).
+        self.verify_attempts = int(gh.get("verify_attempts", 3))
+        self.verify_delay = float(gh.get("verify_delay_seconds", 2.0))
+        self._sleep = time.sleep
 
     # ---------- helpers ----------
     def _log(self, msg: str) -> None:
@@ -183,31 +190,85 @@ class GitHubSync:
                       "itemId:$i,fieldId:$f,value:{singleSelectOptionId:$o}}){ projectV2Item{ id } } }",
                       {"p": pmeta["id"], "i": item_id, "f": f["id"], "o": opt})
 
+    # ---------- project item status (read back) ----------
+    def _project_status(self, item_id: str) -> str | None:
+        """Current single-select value of the Status field on a Projects v2 item (None if unset)."""
+        d = self._gql("query($i:ID!,$f:String!){ node(id:$i){ ... on ProjectV2Item { "
+                      "fieldValueByName(name:$f){ ... on ProjectV2ItemFieldSingleSelectValue { name } } } } }",
+                      {"i": item_id, "f": self.status_field})
+        val = ((d.get("node") or {}).get("fieldValueByName") or {})
+        return val.get("name")
+
+    def _issue_state(self, number: int) -> str | None:
+        return (self._req("GET", f"/repos/{self.repo}/issues/{number}") or {}).get("state")
+
+    def _verify_and_repair(self, number: int, item_id: str | None, pmeta: dict | None,
+                           state: str, status: str) -> None:
+        """Read back issue state + Project Status and repair a bounded number of times.
+
+        GitHub Projects' built-in workflows ("Item closed" -> Done, "Auto-close issue"
+        when Status = Done) run asynchronously a second or two after our writes and can
+        flip the result (seen on AK-12 when moving a ticket out of Done). Markdown is
+        authoritative, so we re-apply the target until both read back correctly.
+        """
+        for attempt in range(self.verify_attempts):
+            if self.verify_delay:
+                self._sleep(self.verify_delay)
+            cur_state = self._issue_state(number)
+            cur_status = self._project_status(item_id) if (pmeta and item_id) else None
+            status_ok = not (pmeta and item_id) or _norm(cur_status or "") == _norm(status)
+            if cur_state == state and status_ok:
+                if attempt:
+                    self._log(f"issue #{number}: verified state={state}, {self.status_field}={status} "
+                              f"after {attempt} repair(s)")
+                return
+            self._log(f"issue #{number}: read back state={cur_state}, {self.status_field}={cur_status}; "
+                      f"repairing to state={state}, {self.status_field}={status} (attempt {attempt + 1})")
+            # Status first, then issue state (same ordering rule as the main sync).
+            if not status_ok:
+                self._set_single_select(pmeta, item_id, self.status_field, status)
+            if cur_state != state:
+                self._req("PATCH", f"/repos/{self.repo}/issues/{number}",
+                          {"state": state, **({"state_reason": "completed"} if state == "closed" else {})})
+        cur_state = self._issue_state(number)
+        cur_status = self._project_status(item_id) if (pmeta and item_id) else None
+        if cur_state != state or ((pmeta and item_id) and _norm(cur_status or "") != _norm(status)):
+            self.warnings.append(f"issue #{number} still reads state={cur_state}, {self.status_field}={cur_status} "
+                                 f"after {self.verify_attempts} repair attempts (wanted {state}/{status}); "
+                                 "check the project's built-in workflows")
+
     # ---------- main ----------
     def sync(self, ticket_id: str, event: str = "update") -> dict:
+        """Sync one ticket.
+
+        Ordering rule (prevents the move-out-of-Done re-close loop): the Projects v2
+        Status field is written BEFORE the issue is reopened or closed. Reopening an
+        issue whose item still says Done lets the project's "auto-close" workflow close
+        it again; closing first and setting Done afterwards is harmless but we keep one
+        rule for both directions. When the open/closed state changes we read both values
+        back and repair with a short bounded retry.
+        """
         t = self.store.get(ticket_id)
         meta = t["metadata"]
         title, body, labels = meta.get("title", ticket_id), self.issue_body(t), self.labels_for(meta)
         state = "closed" if meta["status"] == "done" else "open"
         number, node_id, item_id = meta.get("github_issue"), None, meta.get("github_project_item_id")
         target = self.repo or "<GITHUB_REPO unset>"
+        prev_state = None
+        pmeta = None
 
         if not number:
             self._log(f"{ticket_id} ({event}): create issue in {target}: title={title!r} labels={labels}")
             if not self.dry_run:
                 data = self._req("POST", f"/repos/{self.repo}/issues", {"title": title, "body": body, "labels": labels})
                 number, node_id = data["number"], data["node_id"]
+                prev_state = "open"
                 self.store.set_meta_quiet(ticket_id, github_issue=number)
-                if state == "closed":
-                    self._req("PATCH", f"/repos/{self.repo}/issues/{number}", {"state": "closed"})
-        else:
-            self._log(f"{ticket_id} ({event}): update issue #{number} in {target}: state={state} labels={labels}")
-            if not self.dry_run:
-                data = self._req("PATCH", f"/repos/{self.repo}/issues/{number}",
-                                 {"title": title, "body": body, "labels": labels, "state": state,
-                                  **({"state_reason": "completed"} if state == "closed" else {})})
-                node_id = data.get("node_id")
+        elif not self.dry_run:
+            cur = self._req("GET", f"/repos/{self.repo}/issues/{number}") or {}
+            prev_state, node_id = cur.get("state"), cur.get("node_id")
 
+        # 1) Project fields first (Status before any reopen/close).
         if self.project:
             if self.dry_run:
                 self._log(f"{ticket_id}: project {self.project}: ensure item; set {self.status_field}={meta['status']}, "
@@ -227,6 +288,16 @@ class GitHubSync:
                 self._set_single_select(pmeta, item_id, self.priority_field, meta.get("priority"))
         elif not self.dry_run:
             self.warnings.append("GITHUB_PROJECT not set: only the issue was synced")
+
+        # 2) Then the issue itself (title/body/labels and open/closed state).
+        self._log(f"{ticket_id} ({event}): update issue #{number or '?'} in {target}: state={state} labels={labels}")
+        if not self.dry_run:
+            self._req("PATCH", f"/repos/{self.repo}/issues/{number}",
+                      {"title": title, "body": body, "labels": labels, "state": state,
+                       **({"state_reason": "completed"} if state == "closed" else {})})
+            # 3) Read back + bounded repair when the open/closed state changed.
+            if prev_state != state:
+                self._verify_and_repair(number, item_id, pmeta, state, meta["status"])
 
         for w in self.warnings:
             self._log(f"WARNING {ticket_id}: {w}")
