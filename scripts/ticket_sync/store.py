@@ -375,7 +375,11 @@ class TicketStore:
         if final:
             with self._lock():
                 meta, body = self._read(path)
-                body = md.set_section(body, "Final Review", note.strip())
+                text = note.strip()
+                guard = self._visualization_claim_guard(body, note)
+                if guard:
+                    text += "\n- " + guard
+                body = md.set_section(body, "Final Review", text)
                 meta["updated_at"] = md.today()
                 self._write(path, meta, body)
             extra = self._after(ticket_id, "update", f"tickets: final review {ticket_id}")
@@ -383,7 +387,22 @@ class TicketStore:
         turn = turn or max(md.count_turns(body), 1)
         lines = [l.rstrip() for l in note.strip().splitlines() if l.strip()]
         lines.insert(0, f"Reviewed at {md.now_stamp()}")
+        guard = self._visualization_claim_guard(body, note)
+        if guard:
+            lines.append(guard)
         return self.add_log(ticket_id, f"Turn {turn} Review (superagent)", lines)
+
+    @staticmethod
+    def _visualization_claim_guard(body: str, note: str) -> str | None:
+        """A review note may only say a visualization is published if the section says so."""
+        if not viz.claims_published(note):
+            return None
+        status = viz.visualization_from_body(body).get("status")
+        if status == "published":
+            return None
+        return (f"Guard (control plane): this note says a visualization was published, but the ticket's "
+                f"Visualization status is `{status}`. Nothing is published until ticket_submit_visualization "
+                f"succeeds; treat the claim above as unconfirmed.")
 
     def list(self, status: str | None = None, assignee_bot: str | None = None) -> list[dict]:
         cols = [self._validate_column(status)] if status else self.s.columns
@@ -566,6 +585,79 @@ class TicketStore:
             "surface_id": result.surface_id, "redacted": result.redacted or r1,
             **extra,
         }
+
+    def bot_workspace(self, bot_id: str) -> Path:
+        reg = self.s.registry() or {}
+        info = reg.get(bot_id) or {}
+        if reg and bot_id not in reg:
+            raise TicketError(f"unknown bot {bot_id!r}")
+        return Path(info.get("workspace") or (self.s.workspaces_root / bot_id))
+
+    def submit_visualization_file(
+        self,
+        ticket_id: str,
+        path: str | None = None,
+        *,
+        component: str | None = None,
+        reason: str | None = None,
+        bot_id: str | None = None,
+        require_ticket_match: bool = False,
+    ) -> dict:
+        """Publish (or skip) a visualization from a snapshot file in the assigned bot's workspace.
+
+        ``path`` is relative to the bot workspace (default ``.ticket/visualization.json``) or an
+        absolute path inside it. The resolved file must stay inside that workspace, be a regular
+        ``.json`` file, and be at most ``MAX_SUBMIT_FILE_BYTES``. The file holds either a JSON array
+        of A2UI messages (then ``component``/``reason`` are required) or an object
+        ``{ticket_id?, component, reason, messages}`` / ``{ticket_id?, skipped: true, skip_reason}``.
+        Validation, redaction, artifact writing and sync are the same as submit_visualization.
+        """
+        tmeta = self.get(ticket_id)["metadata"]
+        bot_id = bot_id or tmeta.get("assignee_bot")
+        if not bot_id:
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["ticket has no assignee_bot; cannot resolve a workspace"]}
+        try:
+            ws = self.bot_workspace(bot_id).resolve()
+        except TicketError as e:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [str(e)]}
+        rel = path or viz.WORKER_SNAPSHOT_RELPATH
+        cand = Path(rel)
+        full = (cand if cand.is_absolute() else ws / cand).resolve()
+        if full != ws and ws not in full.parents:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [f"path is outside the {bot_id} workspace"]}
+        if full.suffix.lower() != ".json":
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["snapshot file must be a .json file"]}
+        if not full.is_file():
+            return {"ok": False, "ticket_id": ticket_id, "errors": [f"no snapshot file at {full.relative_to(ws)}"]}
+        size = full.stat().st_size
+        if size > viz.MAX_SUBMIT_FILE_BYTES:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [
+                f"snapshot file is {size} bytes; limit is {viz.MAX_SUBMIT_FILE_BYTES} (aggregate or sample the data)"]}
+        try:
+            data = json.loads(full.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+            return {"ok": False, "ticket_id": ticket_id, "errors": [f"snapshot file is not valid JSON: {e}"]}
+        src = str(full.relative_to(ws))
+        if isinstance(data, dict):
+            fid = data.get("ticket_id")
+            if fid and fid != ticket_id:
+                return {"ok": False, "ticket_id": ticket_id, "errors": [f"snapshot file is for ticket {fid!r}"]}
+            if require_ticket_match and not fid:
+                return {"ok": False, "ticket_id": ticket_id, "errors": ["snapshot file has no ticket_id"]}
+            if data.get("skipped"):
+                res = self.submit_visualization(ticket_id, skipped=True, skip_reason=data.get("skip_reason"))
+                return {**res, "source": src}
+            messages = data.get("messages")
+            component = component or data.get("component")
+            reason = reason or data.get("reason")
+        elif isinstance(data, list):
+            if require_ticket_match:
+                return {"ok": False, "ticket_id": ticket_id, "errors": ["snapshot file has no ticket_id"]}
+            messages = data
+        else:
+            return {"ok": False, "ticket_id": ticket_id, "errors": ["snapshot file must be a JSON array or object"]}
+        res = self.submit_visualization(ticket_id, messages=messages, component=component, reason=reason)
+        return {**res, "source": src}
 
     def update_visualization(
         self,

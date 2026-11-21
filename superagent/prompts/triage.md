@@ -18,9 +18,10 @@ You are the manager of a team of coding bots. Triage ticket `{ticket_id}`.
 
 6. Ensure the ticket has a `# Visualization` section with `status: pending` (new
    tickets already include it). Add this as a **requirement** (not an official
-   acceptance-criteria checkbox): “As the last step, call `ticket_submit_visualization`
-   with a valid A2UI v1.0 snapshot of the final work, choosing AgGrid, GraphicWalker,
-   GeoMap, GanttChart, or MermaidDiagram, or skip with a reason if there is no natural visual.”
+   acceptance-criteria checkbox): “As the last step, write a valid A2UI v1.0 snapshot of
+   the final work to `.ticket/visualization.json` (AgGrid, GraphicWalker, GeoMap,
+   GanttChart, or MermaidDiagram; under ~200 KB), or a skip object with a reason if
+   there is no natural visual. The control plane validates and publishes it.”
    Include the `visualization_prompt` catalog instructions and catalog id in the
    worker brief. Do not pick the component yourself, and do not tick official AC.
 

@@ -122,7 +122,7 @@ def ticket_triage(ticket_id: str, apply: bool = False) -> dict:
 @mcp.tool()
 def ticket_submit_visualization(ticket_id: str, skipped: bool = False, skip_reason: str | None = None,
                                 messages: list | str | None = None, component: str | None = None,
-                                reason: str | None = None) -> dict:
+                                reason: str | None = None, messages_file: str | None = None) -> dict:
     """Publish or skip the ticket's A2UI v1.0 final-work visualization.
 
     If skipped is true, skip_reason is required and no messages are stored.
@@ -138,7 +138,17 @@ def ticket_submit_visualization(ticket_id: str, skipped: bool = False, skip_reas
     # Visualization section, and syncs GitHub (dry-run without a token).
     A failed validation does not overwrite a previously published snapshot.
     Official acceptance criteria are not changed.
+
+    Prefer messages_file for worker snapshots: pass a path relative to the assigned bot's
+    workspace (usually ".ticket/visualization.json", the conventional file workers write).
+    The server reads, size-limits (1 MiB), and validates the file itself, so you do not
+    have to paste large JSON. The file may be a message array (then give component and
+    reason) or {ticket_id, component, reason, messages} / {ticket_id, skipped, skip_reason}.
+    The path must stay inside that bot's workspace. Writing a file is not publishing;
+    only an ok result from this tool publishes.
     """
+    if messages_file:
+        return store().submit_visualization_file(ticket_id, messages_file, component=component, reason=reason)
     return store().submit_visualization(
         ticket_id, skipped=skipped, skip_reason=skip_reason,
         messages=messages, component=component, reason=reason,

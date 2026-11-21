@@ -49,11 +49,32 @@ PENDING_SECTION = (
     "- status: pending\n"
     "- (worker publishes a catalog snapshot, or skips with a reason)"
 )
+# Conventional path (relative to the bot workspace) where a worker writes its snapshot.
+# Workers do not have ticket tools; BotManager auto-publishes this file after each turn
+# (and Superagent can publish it with ticket_submit_visualization(messages_file=...)).
+WORKER_SNAPSHOT_RELPATH = ".ticket/visualization.json"
+MAX_SUBMIT_FILE_BYTES = 1024 * 1024  # snapshot files read from a workspace (keep them small)
 VISUALIZATION_REQUIREMENT = (
-    "As the last step, call ticket_submit_visualization with a valid A2UI v1.0 "
-    "snapshot of the final work, choosing AgGrid, GraphicWalker, GeoMap, "
-    "GanttChart, or MermaidDiagram, or skip with a reason if there is no natural visual."
+    "As the last step, publish a valid A2UI v1.0 snapshot of the final work "
+    "(AgGrid, GraphicWalker, GeoMap, GanttChart, or MermaidDiagram), or skip with a "
+    "reason if there is no natural visual. Workers write it to "
+    f"`{WORKER_SNAPSHOT_RELPATH}` as {{\"ticket_id\", \"component\", \"reason\", \"messages\"}} "
+    "(or {\"ticket_id\", \"skipped\": true, \"skip_reason\"}); the control plane validates and "
+    "publishes it after the turn. Writing any other file is not publishing."
 )
+_CLAIM_RE = re.compile(r"(visuali[sz]ation|chart|snapshot|graphicwalker|aggrid|geomap|ganttchart|mermaiddiagram)"
+                       r"(?:[^.\n]|\.(?=\d)){0,80}\bpublished\b|\bpublished\b(?:[^.\n]|\.(?=\d)){0,80}"
+                       r"(visuali[sz]ation|chart|snapshot|graphicwalker|aggrid|geomap|ganttchart|mermaiddiagram)", re.I)
+_NEGATION_RE = re.compile(r"\b(not|never|no|missing|unpublished|failed|without|wrongly|isn't|wasn't|did not|"
+                          r"didn't|instead of|until|unless|guard)\b", re.I)
+
+
+def claims_published(text: str) -> bool:
+    """True if some sentence of ``text`` asserts a visualization was published (no negation)."""
+    for sentence in re.split(r"(?<=[!?])\s+|(?<=\.)\s+(?=[A-Z0-9*_(`-])|\n+", text or ""):
+        if _CLAIM_RE.search(sentence) and not _NEGATION_RE.search(sentence):
+            return True
+    return False
 TASK_ID_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_\-]*$")
 ISO_DATETIME_RE = re.compile(
     r"^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d{1,6})?)?(?:Z|[+-]\d{2}:?\d{2})?)?$"

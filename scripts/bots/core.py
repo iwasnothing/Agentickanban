@@ -6,6 +6,8 @@ whose working folder is the worktree. Turn bookkeeping lives in .state/sessions.
 """
 from __future__ import annotations
 
+import hashlib
+
 import json
 import time
 import os
@@ -19,6 +21,7 @@ from scripts.config import Settings, load_settings
 from scripts.omb.client import OpenMausBot, format_activity
 from scripts.permission_gate.gate import PermissionGate, UNKNOWN_HOST_RE, normalize_host, redact, scrubbed_env
 from scripts.ticket_sync import md_utils as md
+from scripts.ticket_sync import visualization as viz
 from scripts.ticket_sync.store import TicketStore
 
 MAX_FILE_BYTES = 512_000
@@ -236,10 +239,49 @@ class BotManager:
                     result_lines.append("No finished text reply yet; the turn was still running when the wait ended.")
             else:
                 result_lines.append("No tool activity or text reply recorded.")
+            vis = self._auto_publish_visualization(sess, bot_id)
+            if vis:
+                out["visualization"] = vis
+                result_lines.append(vis["log"])
             self.store.add_log(sess["ticket_id"], f"Turn {turn} result ({bot_id})", result_lines, sync=False)
         else:
             out["status"] = "dispatched"
         return out
+
+    def _auto_publish_visualization(self, sess: dict, bot_id: str) -> dict | None:
+        """After a turn, publish the worker's conventional snapshot file if it is new.
+
+        Workers have no ticket tools, so they write ``.ticket/visualization.json``
+        (with a matching ``ticket_id``). We validate and publish it through the same
+        store path as ticket_submit_visualization. The file hash is remembered per
+        session so an unchanged file is not re-published every turn.
+        """
+        ticket_id = sess["ticket_id"]
+        f = Path(sess["workspace"]) / viz.WORKER_SNAPSHOT_RELPATH
+        if not f.is_file():
+            return None
+        try:
+            digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        except OSError:
+            return None
+        if sess.get("viz_published_sha") == digest:
+            return None
+        try:
+            res = self.store.submit_visualization_file(ticket_id, viz.WORKER_SNAPSHOT_RELPATH, bot_id=bot_id,
+                                                       require_ticket_match=True)
+        except Exception as e:  # never fail the turn because of the snapshot
+            res = {"ok": False, "errors": [redact(str(e))[:300]]}
+        if res.get("ok"):
+            self._update_session(sess["session_id"], viz_published_sha=digest)
+            what = (f"published {res.get('component')}" if res.get("status") == "published"
+                    else f"skipped ({res.get('skip_reason', '')[:120]})")
+            log = f"Visualization auto-publish: {what} from {viz.WORKER_SNAPSHOT_RELPATH} (validated by the control plane)."
+        else:
+            errs = "; ".join(str(e) for e in (res.get("errors") or []))[:400]
+            log = (f"Visualization auto-publish FAILED for {viz.WORKER_SNAPSHOT_RELPATH}: {errs}. "
+                   "Nothing was published; ask the worker to fix the file.")
+        return {"ok": bool(res.get("ok")), "status": res.get("status"), "component": res.get("component"),
+                "errors": res.get("errors"), "log": log}
 
     def _activity_snapshot(self, omb_id: str, session_id: str) -> dict:
         fn = getattr(self.omb, "activity_snapshot", None)

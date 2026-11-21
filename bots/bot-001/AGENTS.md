@@ -24,5 +24,22 @@ sends you tickets; you implement them and the manager reviews every turn.
 - the change would require a new dependency, network access, or a schema change,
 - you would need to modify files outside the ticket's scope.
 
+## Visualization (final-work chart)
+- You do not have ticket tools. To publish a chart, write ONE JSON object to
+  `.ticket/visualization.json`:
+  `{"ticket_id": "<id from .ticket/TICKET.md>", "component": "GraphicWalker|AgGrid|GeoMap|GanttChart|MermaidDiagram",
+  "reason": "<one sentence>", "messages": [<A2UI v1.0 agent_to_renderer messages>]}`
+  or `{"ticket_id": "<id>", "skipped": true, "skip_reason": "<why there is no natural visual>"}`.
+- After your turn the control plane validates that exact file and publishes it.
+  Writing any other file (e.g. `viz/foo.json`) is NOT publishing.
+- Keep it small: at most 1 MiB, preferably under ~200 KB. Aggregate or sample
+  (e.g. monthly rows, or a few hundred daily rows with only the needed columns)
+  instead of dumping raw data. Use only this ticket's own data; never invent figures.
+- Optional self-check before you finish (read-only):
+  `/workspace/ai-bot-system/.venv/bin/python -m scripts.ticket_sync.check_snapshot .ticket/visualization.json`
+  run from `/workspace/ai-bot-system` with the absolute path, or ask the manager.
+- Never say the chart "is published" — say "written to .ticket/visualization.json";
+  the result of publishing is recorded in the ticket's Execution Log.
+
 ## End of turn
 Reply with: files changed, tests run + result, anything left undone.

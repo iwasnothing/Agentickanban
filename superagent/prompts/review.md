@@ -15,12 +15,19 @@ Review turn {turn} of bot `{bot_id}` on ticket `{ticket_id}` (session `{session_
 
 7. Visualization is required as the last worker step, but it is **not** an official
    acceptance-criteria item. If `# Visualization` is still `pending` or missing and
-   you have not already reminded the worker, send one reminder to call
-   `ticket_submit_visualization` (or skip with a reason), then continue. If it is
+   you have not already reminded the worker, check the last turn result's
+   `visualization` field / `Visualization auto-publish` log line. If auto-publish
+   FAILED, send the errors to the worker once; if the worker wrote no file, remind
+   it once to write `.ticket/visualization.json` (or a skip object). You may also
+   call `ticket_submit_visualization(ticket_id, messages_file=".ticket/visualization.json")`
+   yourself — never paste large JSON into the call. Then continue. If it is
    still absent after that reminder, set the short `# Visualization` metadata list
    to `status: missing` (do not dump JSON; do not use ticket_update to write A2UI
    messages). A missing or invalid visualization must not by itself fail the ticket
-   or block a move to In Review / Done. Do not treat a published visualization as
+   or block a move to In Review / Done.
+   Only write that a visualization "is published" if `ticket_get` shows
+   `# Visualization` with `status: published`. The control plane appends a guard
+   line to any review note that claims otherwise. Do not treat a published visualization as
    acceptance of the official criteria. Official AC stay unchecked.
 
 Never tell the worker that a command, host, or package install "has been
